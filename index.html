@@ -217,7 +217,9 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#0A8A87;box-shado
    <label>إعداد<input id="prep"></label>
    <label>مدير المدرسة<input id="principal"></label><label>عدد الواجبات (المعلمون)<input id="hw" type="number" min="0" inputmode="numeric"></label><label>عدد الإثراءات (المعلمون)<input id="enr" type="number" min="0" inputmode="numeric"></label><label>تفعيل صفحات الشواهد<select id="evOn"><option value="0">متوقف</option><option value="1">مفعّل</option></select></label><label>قسم التدريب في الشواهد<select id="trOn"><option value="0">مخفي</option><option value="1">ظاهر</option></select></label><label id="trLWrap" hidden>عدد حصص التدريب المنفذة<input id="trLessons" type="number" min="0" inputmode="numeric"></label>
   </div>
-  <h3 style="margin:18px 0 8px;color:#15445A;font-size:16px">تفاصيل إضافية (اختيارية — تظهر في صفحة مستقلة بالتقرير)</h3>
+  <h3 style="margin:18px 0 8px;color:#15445A;font-size:16px">تفاصيل إضافية (اختيارية — تظهر في صفحة مستقلة بالتقرير عند التفعيل)</h3>
+  <div class="grid" style="grid-template-columns:1fr"><label>تفعيل التفاصيل الإضافية<select id="xOn"><option value="0">متوقف</option><option value="1">مفعّل</option></select></label></div>
+  <div id="xBox" hidden style="margin-top:12px">
   <div class="grid">
    <label>غياب بسبب المرض (طلاب)<input id="xIll" type="number" min="0" inputmode="numeric"></label>
    <label>غياب لظروف أسرية (طلاب)<input id="xFam" type="number" min="0" inputmode="numeric"></label>
@@ -230,6 +232,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#0A8A87;box-shado
    <label>وصف المشكلات التقنية<textarea id="xTechTxt" placeholder="مثال: بطء المنصة أثناء الحصة الثالثة"></textarea></label>
    <label>إنجاز أو مبادرة مميزة اليوم<input id="xHigh" placeholder="مثال: تكريم الطلاب المتميزين في الحصة الأولى"></label>
    <label>ملاحظات ومعوقات ومقترحات<textarea id="xObs"></textarea></label>
+  </div>
   </div>
   <div class="hint" id="xWarn" style="color:#C23B3B;font-weight:700"></div>
   <div class="hint" id="msg" role="status"></div>
@@ -1145,12 +1148,15 @@ function sigBlock(){return ''}
 
 /* ===== حقول إضافية في التقرير اليومي ===== */
 const XF={xIll:'abIll',xFam:'abFam',xTech:'abTech',xUnk:'abUnk',xInt:'inter',xTechN:'techN',xTechTxt:'techTxt',xHigh:'high',xObs:'obs'};
-function xSync(){for(const id in XF){const e=gE(id);if(e)e.value=S[XF[id]]==null?'':S[XF[id]]}xWarn()}
+function xOnV(){return S.xOn!=null&&S.xOn!==''?String(S.xOn):(xData()?'1':'0')}
+function xSync(){const o=gE('xOn');if(o){o.value=xOnV();gE('xBox').hidden=o.value!=='1'}for(const id in XF){const e=gE(id);if(e)e.value=S[XF[id]]==null?'':S[XF[id]]}xWarn()}
 function xWarn(){const t=num(S.total),a=t-Math.min(num(S.present),t),sm=num(S.abIll)+num(S.abFam)+num(S.abTech)+num(S.abUnk);say('xWarn',sm>a?'تنبيه: مجموع أسباب الغياب ('+ar(sm)+') أكبر من عدد الغائبين ('+ar(a)+').':'')}
+gE('xOn').addEventListener('input',e=>{S.xOn=e.target.value;gE('xBox').hidden=S.xOn!=='1';xWarn();save();render()});
 for(const id in XF)gE(id).addEventListener('input',e=>{S[XF[id]]=e.target.value;xWarn();save();render()});
 {const _sy=sync;sync=function(){_sy();xSync()}}
 xSync();
-function xHas(){return['abIll','abFam','abTech','abUnk','inter','techN','techTxt','high','obs'].some(k=>String(S[k]==null?'':S[k]).trim()!=='')}
+function xHas(){return xOnV()==='1'&&xData()}
+function xData(){return['abIll','abFam','abTech','abUnk','inter','techN','techTxt','high','obs'].some(k=>String(S[k]==null?'':S[k]).trim()!=='')}
 function xPage(pages,a){if(!xHas())return;
  const rs=[['مرض',num(S.abIll),'#C23B3B'],['ظروف أسرية',num(S.abFam),'#C8641A'],['أسباب تقنية',num(S.abTech),'#15445A'],['بلا عذر / غير معروف',num(S.abUnk),'#9B2C2C']],sm=rs.reduce((q,x)=>q+x[1],0),un=Math.max(0,a-sm);if(un&&sm)rs.push(['غير مصنّف',un,'#9DB1AB']);
  const mx=Math.max(1,...rs.map(x=>x[1])),top=rs.filter(x=>x[0]!=='غير مصنّف').sort((x,y)=>y[1]-x[1])[0];
