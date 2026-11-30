@@ -178,6 +178,33 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#0A8A87;box-shado
 /* منع تكبير الخطوط التلقائي في iOS (سبب اختلاف حجم الفقرات) */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .p,.pg,.pgi,.pgc,.wsheet,.pg *,.wsheet *{-webkit-text-size-adjust:none;text-size-adjust:none}
+
+/* غلاف التقارير */
+.pg.cv{padding:0;gap:0;position:relative;background:#fff}
+.cv .top{position:absolute;left:0;right:0;top:0;height:650px;background:linear-gradient(135deg,#5B1FD1 0%,#4A33B8 38%,#12917D 74%,#0BA76A 100%);overflow:hidden}
+.cv .top i{position:absolute;display:block;border-radius:30px;transform:rotate(28deg)}
+.cv .t1{left:-70px;top:-60px;width:260px;height:260px;background:linear-gradient(135deg,rgba(11,167,106,.85),rgba(255,255,255,.1))}
+.cv .t2{left:-110px;top:190px;width:300px;height:300px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(91,31,209,.1))}
+.cv .t3{right:-120px;bottom:-130px;width:340px;height:340px;border-radius:50%;transform:none;background:rgba(255,255,255,.08)}
+.cv .t4{right:60px;top:-50px;width:110px;height:110px;background:rgba(255,255,255,.1)}
+.cv .lg{position:absolute;top:58px;left:50%;margin-left:-95px;width:190px;height:120px;background:#fff center/72% no-repeat;border-radius:26px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.cv .tt{position:absolute;top:262px;left:40px;right:40px;text-align:center;color:#fff}
+.cv .tt .k1{font-size:23px;font-weight:500;color:#E4F6EE}
+.cv .tt h1{margin:14px 0 0;font-size:78px;line-height:1.25;font-weight:800;color:#fff;letter-spacing:0}
+.cv .tt .bar{width:150px;height:6px;border-radius:6px;margin:22px auto 0;background:linear-gradient(90deg,#4ADE80,#C1B489)}
+.cv .tt .k2{margin-top:20px;font-size:24px;font-weight:700;color:#fff}
+.cv .per{position:absolute;top:570px;left:90px;right:90px;height:136px;background:#fff;border-radius:26px;box-shadow:0 8px 26px rgba(21,68,90,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid #D5E0DE}
+.cv .per span{font-size:17px;color:#4F6B77;font-weight:700}.cv .per b{font-size:27px;line-height:1.5;text-align:center;color:#15445A;font-weight:800;white-space:nowrap}
+.cv .sc{position:absolute;top:760px;left:60px;right:60px;text-align:center}
+.cv .sc small{display:block;font-size:17px;color:#4F6B77;font-weight:700}
+.cv .sc .sn{display:block;white-space:nowrap;margin:8px 0 10px;font-size:30px;font-weight:800;color:#15445A}
+.cv .sc div{font-size:19px;color:#4F6B77;line-height:1.7}
+.cv .nm{position:absolute;left:60px;right:60px;bottom:70px;display:flex;gap:30px}
+.cv .nm div{flex:1;text-align:center;border-top:3px solid #D5E0DE;padding-top:12px}
+.cv .nm span{display:block;font-size:16px;color:#4F6B77;font-weight:700}.cv .nm b{display:block;font-size:22px;color:#15445A;margin-top:4px}
+.cv .bt{position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,#07A869 0 25%,#3D7EB9 25% 50%,#0DA9A6 50% 75%,#C1B489 75% 100%)}
+@media print{.pg.cv{box-shadow:none}}
+#cfgT,#cfgCv{height:52px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -274,7 +301,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  <section id="v-month" hidden><div class="panel"><h2>التقرير الشهري / الفترة</h2><div class="grid"><label>من تاريخ<input type="date" id="mFrom"></label><label>إلى تاريخ<input type="date" id="mTo"></label></div><div class="btns"><button class="sec2" id="mCur">الشهر الميلادي الحالي</button><button class="sec2" id="mPrev">الشهر الميلادي السابق</button><button class="sec2" id="mHij">الشهر الهجري الحالي</button><button class="sec2" id="m30">آخر ٣٠ يوماً</button><button class="sec2" id="mAll">كل التقارير</button></div><div class="btns"><button id="mPdf">حفظ PDF</button><button class="sec2" id="mPng">حفظ PNG</button><button class="sec2" id="shM">مشاركة PDF</button></div><div class="hint" id="mmsg" role="status"></div></div><div id="mWrap" style="overflow-x:auto"></div></section>
  <section id="v-evid" hidden><div class="panel"><h2>ملف الشواهد</h2><div class="hint">يجمع صور الشواهد والتدريب من تقاريرك المحفوظة في ملف A4 جاهز للإرسال أو الأرشفة.</div><div class="grid"><label>من تاريخ<input type="date" id="eFrom"></label><label>إلى تاريخ<input type="date" id="eTo"></label><label>نوع الشواهد<select id="eKind"><option value="all">الشواهد والتدريب</option><option value="ev">الشواهد فقط</option><option value="tr">التدريب فقط</option></select></label></div><div class="btns"><button class="sec2" id="eWeek">هذا الأسبوع</button><button class="sec2" id="eMon">هذا الشهر</button><button class="sec2" id="eAll">كل الفترة</button></div><div class="btns"><button id="ePdf">حفظ PDF</button><button class="sec2" id="ePng">حفظ PNG</button><button class="sec2" id="shE">مشاركة PDF</button></div><div class="hint" id="emsg" role="status"></div></div><div id="eWrap" style="overflow-x:auto"></div></section>
  <section id="v-set" hidden>
-  <div class="panel"><h2>الإعدادات والأهداف</h2><div class="grid"><label>نسبة الحضور المستهدفة (٪)<input type="number" id="cfgT" min="50" max="100" inputmode="numeric"></label></div><div class="hint">تُستخدم لتقييم مستوى الأداء في التقارير: «ممتاز» عند المستهدف + ٢ فأكثر، و«جيد» عند المستهدف، وما دونه «يحتاج إلى متابعة».</div><div class="hint" id="cfgMsg" role="status"></div></div>
+  <div class="panel"><h2>الإعدادات والأهداف</h2><div class="grid"><label>الحضور المستهدف (٪)<input type="number" id="cfgT" min="50" max="100" inputmode="numeric"></label><label>غلاف التقارير<select id="cfgCv"><option value="1">مفعّل</option><option value="0">متوقف</option></select></label></div><div class="hint">تُستخدم لتقييم مستوى الأداء في التقارير: «ممتاز» عند المستهدف + ٢ فأكثر، و«جيد» عند المستهدف، وما دونه «يحتاج إلى متابعة».</div><div class="hint" id="cfgMsg" role="status"></div></div>
   <div class="panel"><h2>أيام الإجازة والتعطيل</h2><div class="grid"><label>من تاريخ<input type="date" id="hA"></label><label>إلى تاريخ<input type="date" id="hB"></label><label>السبب<input id="hW" placeholder="مثال: إجازة منتصف الفصل"></label></div><div class="btns"><button id="hAdd">إضافة إجازة</button></div><div id="hList" style="margin-top:10px"></div><div class="hint">لا تُحسب أيام الإجازة ضمن الأيام الناقصة، ولا تقطع سلسلة الأيام الموثّقة.</div></div>
   <div class="panel"><h2>النسخ الاحتياطي</h2><div id="bkInfo" style="font-size:15px;line-height:1.8"></div><div class="btns"><button class="sec2" id="bkGo">فتح السجل لتصدير نسخة</button></div></div>
  </section>
@@ -546,9 +573,39 @@ Object.assign(IC,{home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-
  document.querySelectorAll('#nav button,#snav button').forEach(b=>{b.insertAdjacentHTML('afterbegin',ic(m[b.dataset.t],20));b.setAttribute('aria-label',b.textContent)});}
 
 /* اسم المدرسة في سطر واحد بحجم متكيّف */
-{let _ft=0;const fitSn=()=>{_ft=0;document.querySelectorAll('.hd .sn').forEach(e=>{if(!e.clientWidth)return;let z=26;e.style.setProperty('font-size',z+'px','important');while(e.scrollWidth>e.clientWidth+1&&z>11){z-=1;e.style.setProperty('font-size',z+'px','important')}})};
+{let _ft=0;const fitSn=()=>{_ft=0;document.querySelectorAll('.hd .sn,.cv .sn').forEach(e=>{if(!e.clientWidth)return;let z=26;e.style.setProperty('font-size',z+'px','important');while(e.scrollWidth>e.clientWidth+1&&z>11){z-=1;e.style.setProperty('font-size',z+'px','important')}})};
  new MutationObserver(()=>{if(!_ft)_ft=setTimeout(fitSn,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSn);window.fitSn=fitSn}
+
+/* غلاف التقارير */
+{const ids={sheet:'d',wkSheet:'w',mSheet:'m',eSheet:'e',plSheet:'p',sdSheet:'sd',swSheet:'sw'};
+ const T={d:['التقرير اليومي','التعليم عن بُعد عبر منصة مدرستي'],w:['التقرير الأسبوعي','التعليم عن بُعد عبر منصة مدرستي'],m:['التقرير الشهري','التعليم عن بُعد عبر منصة مدرستي'],e:['ملف الشواهد','شواهد تنفيذ التعليم عن بُعد'],p:['خطة التحسين','خطة تحسين الأداء والحضور'],sd:['تقرير المشرف اليومي','سير الدراسة عن بعد عبر منصة مدرستي'],sw:['تقرير المشرف الأسبوعي','سير الدراسة عن بعد عبر منصة مدرستي']};
+ const per=k=>{try{
+  if(k==='d')return[[S.day,S.gdate?'<bdi>'+gfmt(S.gdate)+'</bdi>':''].filter(Boolean).join(' — '),S.date?'<span style="font-size:21px;color:#4F6B77">الموافق <bdi>'+ar(S.date)+'</bdi> هـ</span>':''].filter(Boolean).join('<br>');
+  if(k==='w'){const v=gE('wStart').value;if(!v)return'';const w=sunday(v);return '<bdi>'+gfmt(w)+'</bdi> – <bdi>'+gfmt(addD(w,4))+'</bdi>'}
+  if(k==='sw'){const v=gE('swStart').value;if(!v)return'';const w=sunday(v);return '<bdi>'+gfmt(w)+'</bdi> – <bdi>'+gfmt(addD(w,4))+'</bdi>'}
+  if(k==='m'){const a=gE('mFrom').value,b=gE('mTo').value;return a&&b?'<bdi>'+gfmt(a)+'</bdi> – <bdi>'+gfmt(b)+'</bdi>':''}
+  if(k==='e'){const a=gE('eFrom').value,b=gE('eTo').value;return a&&b?gfmt(a)+' – '+gfmt(b):''}
+  if(k==='sd')return SD.gdate?SD.day+' — <bdi>'+gfmt(SD.gdate)+'</bdi>':''
+ }catch(e){}return''};
+ const cover=k=>{const sup=k==='sd'||k==='sw',p=per(k);
+  return '<div class="pg cv"><div class="top"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i></div><div class="lg" style="background-image:url('+LOGO+')"></div>'+
+  '<div class="tt"><div class="k1">'+esc(T[k][1])+'</div><h1>'+T[k][0]+'</h1><div class="bar"></div></div>'+
+  (p?'<div class="per"><span>الفترة</span><b>'+p+'</b></div>':'')+
+  '<div class="sc"><small>'+(sup?'قطاع':'المدرسة')+'</small><span class="sn">'+esc(sup?S.sector:S.school)+'</span><div>'+esc(S.dept)+'<br>'+esc(sup?'':S.sector)+'</div></div>'+
+  '<div class="nm">'+(sup?'<div><span>المشرف العام</span><b>'+esc(k==='sd'?SD.sup||'—':'—')+'</b></div>':'<div><span>إعداد</span><b>'+esc(S.prep)+'</b></div><div><span>مدير المدرسة</span><b>'+esc(S.principal)+'</b></div>')+'</div><div class="bt"></div></div>'};
+ let tm=0;
+ window.covAll=()=>{tm=0;const on=!(CFG.cover===0||CFG.cover==='0');
+  for(const id in ids){const el=document.getElementById(id);if(!el)continue;const f=el.firstElementChild,has=f&&f.classList.contains('cv');
+   if(!on){if(has)f.remove();continue}
+   if(!el.querySelector('.pg'))continue;
+   if(has)f.remove();el.insertAdjacentHTML('afterbegin',cover(ids[id]))}
+  try{fit()}catch(e){}try{fitAll()}catch(e){}try{fitSn()}catch(e){}};
+ const sched=()=>{if(tm)return;const on=!(CFG.cover===0||CFG.cover==='0');
+  let need=false;for(const id in ids){const el=document.getElementById(id);if(!el)continue;const f=el.firstElementChild,has=f&&f.classList.contains('cv');if(on&&!has&&el.querySelector('.pg')){need=true;break}}
+  if(need)tm=setTimeout(covAll,0)};
+ new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
+}
 drawAppHd();tab('home');
 
 try{localStorage.removeItem('madrasati_sup_v1');sessionStorage.removeItem('supok')}catch(e){}
@@ -1206,8 +1263,9 @@ function calHtml(){const t=todayG(),f=t.slice(0,8)+'01',last=new Date(+t.slice(0
   rows+=r}
  return '<div style="margin-top:8px;background:#fff;border:1px solid #D5E0DE;border-radius:14px;padding:10px 12px"><div style="font-weight:800;color:#15445A;margin-bottom:6px">تقويم '+nm+'</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;direction:rtl">'+DN.slice(0,5).map(x=>'<div style="text-align:center;font-size:12px;color:#4F6B77;font-weight:700">'+x+'</div>').join('')+rows+'</div><div style="font-size:11.5px;color:#4F6B77;margin-top:6px"><span style="color:#057A4D">■</span> موثّق ≥ المستهدف <span style="color:#C1B489">■</span> جيد <span style="color:#C23B3B">■</span> أقل <span style="color:#E8A27A">■</span> ناقص (اضغط لإنشائه)</div></div>'}
 /* ===== صفحة الإعدادات ===== */
-function setInit(){gE('cfgT').value=CFG.target;hDraw();let t=0;try{t=+localStorage.getItem('madrasati_bk_at')||0}catch(e){}
+function setInit(){gE('cfgT').value=CFG.target;gE('cfgCv').value=CFG.cover===0||CFG.cover==='0'?'0':'1';hDraw();let t=0;try{t=+localStorage.getItem('madrasati_bk_at')||0}catch(e){}
  gE('bkInfo').innerHTML='عدد التقارير المحفوظة: <b>'+ar(R.length)+'</b><br>آخر نسخة احتياطية: <b>'+(t?ar(new Date(t).toISOString().slice(0,10).replace(/-/g,'/')):'لم تُصدَّر بعد')+'</b>'}
+gE('cfgCv').addEventListener('input',e=>{CFG.cover=e.target.value;cfgSave();covAll();say('cfgMsg','تم حفظ خيار الغلاف.')});
 gE('cfgT').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>=50&&v<=100){CFG.target=v;cfgSave();say('cfgMsg','تم حفظ النسبة المستهدفة.')}else say('cfgMsg','أدخل رقماً بين ٥٠ و١٠٠.')});
 function hDraw(){const l=[...(CFG.hol||[])].sort((a,b)=>a.a.localeCompare(b.a));gE('hList').innerHTML=l.length?l.map((h,i)=>'<div class="it" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #D5E0DE"><div><b>'+esc(h.why||'إجازة')+'</b><br><small>'+ar(h.a.replace(/-/g,'/'))+(h.b!==h.a?' إلى '+ar(h.b.replace(/-/g,'/')):'')+'</small></div><button class="sec2" style="min-height:38px;padding:0 12px" data-hd="'+i+'">حذف</button></div>').join(''):'<div class="hint">لا توجد إجازات مضافة.</div>'}
 gE('hAdd').onclick=()=>{const a=gE('hA').value,b=gE('hB').value||a;if(!a||b<a){say('cfgMsg','اختر تاريخ بداية صحيحاً (ونهاية لا تسبقها).');return}CFG.hol.push({a,b,why:gE('hW').value.trim()});cfgSave();gE('hA').value=gE('hB').value=gE('hW').value='';hDraw();say('cfgMsg','أُضيفت الإجازة.')};
