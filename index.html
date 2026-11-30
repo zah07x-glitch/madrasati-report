@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#12365F">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منظومة تقارير التعليم عن بُعد – مدرستي</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
@@ -91,6 +92,7 @@ input.bad,select.bad{border-color:#B5530F;background:#FFF4EC}button:disabled{opa
 .cr{max-width:860px;margin:0 auto;padding:6px 12px 24px;text-align:center;font-size:14px;color:#5B6770;line-height:1.8}.cr b{color:#12365F}
 .it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #E3EBE8}.it small{color:#5B6770;line-height:1.7}.bt{display:flex;gap:6px;flex:none}.bt button{min-height:40px;padding:0 12px}
 .wsheet{width:794px;background:#F4F7F6;padding:24px 30px;display:flex;flex-direction:column;gap:12px;direction:rtl;font-family:'Tajawal',sans-serif;margin:0 auto}
+.mt{width:100%;border-collapse:collapse;background:#fff}.mt th{background:#12365F;color:#fff;padding:8px 4px;font-weight:700}.mt td{padding:7px 4px;border-bottom:1px solid #D5DEDB;text-align:center}
 .wsheet table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}.wsheet th{background:#12365F;color:#fff;padding:8px 4px;font-weight:700}.wsheet td{padding:8px 4px;border-bottom:1px solid #D5DEDB;text-align:center}
 @media print{
  @page{size:A4;margin:0}
@@ -104,7 +106,7 @@ input.bad,select.bad{border-color:#B5530F;background:#FFF4EC}button:disabled{opa
 <header id="appHd"></header>
 <div class="app">
  <div id="back" hidden style="margin-bottom:10px"><button class="sec2" data-go="home">← الرئيسية</button></div>
- <section id="v-home"><h2 style="margin:6px 0 2px;color:#064A37;font-size:22px;text-align:center">الصفحة الرئيسية</h2><div id="homeSchool" style="text-align:center;color:#5B6770;margin-bottom:4px"></div>
+ <section id="v-home"><h2 style="margin:6px 0 2px;color:#064A37;font-size:22px;text-align:center">الصفحة الرئيسية</h2><div id="homeSchool" style="text-align:center;color:#5B6770;margin-bottom:4px"></div><div id="homeDash"></div><div id="homeNews"></div>
   <div class="hsec">الخدمات</div>
   <div class="cardg">
    <button class="hb main" data-go="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg><b>تقارير منصة مدرستي</b><span>التقرير اليومي، السجل، الإحصائيات، والتقرير الأسبوعي</span></button>
@@ -125,7 +127,7 @@ input.bad,select.bad{border-color:#B5530F;background:#FFF4EC}button:disabled{opa
    <label style="margin-top:10px">العقبات المحتملة<textarea id="plObs"></textarea></label>
    <div class="btns"><button id="plGen">إنشاء الخطة من التقرير الأسبوعي</button></div><div class="hint" id="plMsg" role="status"></div></div>
   <div id="plItems"></div>
-  <div class="panel" id="plActs" hidden><div class="btns" style="margin-top:0"><button id="plSave">حفظ في السجل</button><button id="plPdf">حفظ PDF (متعدد الصفحات)</button><button class="sec2" id="plPng">حفظ الصفحات PNG</button><button class="sec2" id="plNew">خطة جديدة</button></div><div class="hint" id="plMsg2" role="status"></div></div>
+  <div class="panel" id="plActs" hidden><div class="btns" style="margin-top:0"><button id="plSave">حفظ في السجل</button><button id="plPdf">حفظ PDF (متعدد الصفحات)</button><button class="sec2" id="plPng">حفظ الصفحات PNG</button><button class="sec2" id="shPl">مشاركة PDF</button><button class="sec2" id="plNew">خطة جديدة</button></div><div class="hint" id="plMsg2" role="status"></div></div>
   <div class="panel"><h2>الخطط المحفوظة</h2><div id="plSaved"></div></div>
   <div id="plWrap" style="overflow-x:auto"></div>
  </section>
@@ -134,13 +136,13 @@ input.bad,select.bad{border-color:#B5530F;background:#FFF4EC}button:disabled{opa
  <section id="v-sdaily" hidden>
   <div class="panel"><h2>بيانات التقرير اليومي للمشرف</h2><div class="grid"><label>التاريخ<input type="date" id="sdDate"><span id="sdHij" style="font-weight:700;color:#12365F"></span></label><label>اليوم<select id="sdDay"><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option></select></label><label>المشرف العام<input id="sdSup"></label></div><label style="margin-top:10px">ملاحظة (اختيارية)<textarea id="sdNotes"></textarea></label><div class="hint">القيم المعبأة مسبقاً مأخوذة من الملف الذي أرسلته، عدّلها أو أفرغها بزر «تقرير جديد».</div></div>
   <div id="sdSchools"></div>
-  <div class="panel"><div class="btns" style="margin-top:0"><button class="sec2" id="sdAdd">+ إضافة مدرسة</button><button class="sec2" id="sdNew">تقرير جديد (إفراغ الأرقام)</button><button id="sdSave">حفظ في السجل</button><button id="sdPdf">حفظ PDF (متعدد الصفحات)</button><button class="sec2" id="sdPng">حفظ الصفحات PNG</button></div><div class="hint" id="sdMsg" role="status"></div><div class="hint">اترك الحقل فارغاً إذا لم يرد البيان في تقرير المدرسة، فيظهر في التقرير بعلامة (—).</div></div>
+  <div class="panel"><div class="btns" style="margin-top:0"><button class="sec2" id="sdAdd">+ إضافة مدرسة</button><button class="sec2" id="sdNew">تقرير جديد (إفراغ الأرقام)</button><button id="sdSave">حفظ في السجل</button><button id="sdPdf">حفظ PDF (متعدد الصفحات)</button><button class="sec2" id="sdPng">حفظ الصفحات PNG</button><button class="sec2" id="shSd">مشاركة PDF</button></div><div class="hint" id="sdMsg" role="status"></div><div class="hint">اترك الحقل فارغاً إذا لم يرد البيان في تقرير المدرسة، فيظهر في التقرير بعلامة (—).</div></div>
   <div id="sdWrap" style="overflow-x:auto"></div>
  </section>
  <section id="v-slog" hidden><div class="panel"><h2>سجل تقارير المشرف</h2><div id="slList"></div><div class="btns"><button class="sec2" id="slExp">تصدير نسخة احتياطية</button><label class="fbtn sec2">استيراد نسخة<input id="slImp" type="file" accept=".json,application/json"></label></div><div class="hint" id="slMsg" role="status"></div><div class="hint">التقارير تُحفظ في هذا المتصفح فقط. صدّر نسخة احتياطية للانتقال إلى جهاز آخر.</div></div></section>
  <section id="v-sstats" hidden><div class="panel"><h2>إحصائيات المدارس</h2><div class="grid"><label>من تاريخ<input type="date" id="ssFrom"></label><label>إلى تاريخ<input type="date" id="ssTo"></label></div></div><div id="ssOut"></div></section>
- <section id="v-sweek" hidden><div class="panel"><h2>التقرير الأسبوعي للمشرف</h2><div class="grid"><label>أي يوم داخل الأسبوع<input type="date" id="swStart"></label></div><div class="btns"><button class="sec2" id="swPrev">الأسبوع السابق</button><button class="sec2" id="swNext">الأسبوع التالي</button><button id="swPdf">حفظ PDF</button><button class="sec2" id="swPng">حفظ PNG</button></div><div class="hint" id="swMsg" role="status"></div></div><div id="swWrap" style="overflow-x:auto"></div></section>
- <nav id="nav" hidden><button data-t="daily" class="on">التقرير اليومي</button><button data-t="log">السجل</button><button data-t="stats">الإحصائيات</button><button data-t="week">التقرير الأسبوعي</button><button data-t="plan">خطة التحسين</button></nav>
+ <section id="v-sweek" hidden><div class="panel"><h2>التقرير الأسبوعي للمشرف</h2><div class="grid"><label>أي يوم داخل الأسبوع<input type="date" id="swStart"></label></div><div class="btns"><button class="sec2" id="swPrev">الأسبوع السابق</button><button class="sec2" id="swNext">الأسبوع التالي</button><button id="swPdf">حفظ PDF</button><button class="sec2" id="swPng">حفظ PNG</button><button class="sec2" id="shSw">مشاركة PDF</button></div><div class="hint" id="swMsg" role="status"></div></div><div id="swWrap" style="overflow-x:auto"></div></section>
+ <nav id="nav" hidden><button data-t="daily" class="on">التقرير اليومي</button><button data-t="log">السجل</button><button data-t="stats">الإحصائيات</button><button data-t="week">التقرير الأسبوعي</button><button data-t="month">التقرير الشهري</button><button data-t="evid">ملف الشواهد</button><button data-t="plan">خطة التحسين</button></nav>
  <section id="v-daily" hidden>
  <div class="panel">
   <h2>بيانات التقرير</h2>
@@ -159,20 +161,22 @@ input.bad,select.bad{border-color:#B5530F;background:#FFF4EC}button:disabled{opa
   <div class="hint">الغائبون ونسبة الحضور تُحسب تلقائياً. يُحوَّل التاريخ تلقائياً إلى الهجري (أم القرى) ويُحدَّد اليوم، ويمكنك تغيير اليوم يدوياً بعد ذلك.</div>
   <div class="hint" id="reqMsg" style="color:#B5530F;font-weight:700" role="alert"></div>
   <div class="btns">
-   <button id="saveRep">حفظ التقرير في السجل</button>
+   <button id="saveRep">حفظ التقرير في السجل</button><button class="sec2" id="cpPrev">نسخ بيانات آخر تقرير</button>
    <label class="fbtn">إضافة شواهد (صور)<input id="addEv" type="file" accept="image/*" multiple></label>
    <label class="fbtn sec2">إضافة شواهد التدريب<input id="addTr" type="file" accept="image/*" multiple></label>
    <input id="addLogo" type="file" hidden>
    <button id="pdf">حفظ PDF (متعدد الصفحات)</button>
-   <button class="sec2" id="png">حفظ الصفحات كصور PNG</button>
+   <button class="sec2" id="png">حفظ الصفحات كصور PNG</button><button class="sec2" id="shDaily">مشاركة PDF</button>
    <button class="sec2" id="reset">إعادة الضبط</button>
   </div>
  </div>
  <div id="wrap"><div class="p" id="sheet"></div></div>
  </section>
- <section id="v-log" hidden><div class="panel"><h2>سجل التقارير المحفوظة</h2><div id="logList"></div><div class="btns"><button class="sec2" id="bkExp">تصدير نسخة احتياطية</button><label class="fbtn sec2">استيراد نسخة<input id="bkImp" type="file" accept=".json,application/json"></label></div><div class="hint" id="lmsg" role="status"></div><div class="hint">التقارير تُحفظ في هذا المتصفح فقط. صدّر نسخة احتياطية للانتقال إلى جهاز آخر.</div></div><div class="panel"><h2>خطط التحسين المحفوظة</h2><div id="plLog"></div></div></section>
+ <section id="v-log" hidden><div class="panel"><h2>سجل التقارير المحفوظة</h2><div id="logList"></div><div class="btns"><button class="sec2" id="bkExp">تصدير نسخة احتياطية</button><button class="sec2" id="csvExp">تصدير Excel (CSV)</button><label class="fbtn sec2">استيراد نسخة<input id="bkImp" type="file" accept=".json,application/json"></label></div><div class="hint" id="lmsg" role="status"></div><div class="hint">التقارير تُحفظ في هذا المتصفح فقط. صدّر نسخة احتياطية للانتقال إلى جهاز آخر.</div></div><div class="panel"><h2>خطط التحسين المحفوظة</h2><div id="plLog"></div></div></section>
  <section id="v-stats" hidden><div class="panel"><h2>الإحصائيات</h2><div class="grid"><label>من تاريخ<input type="date" id="sFrom"></label><label>إلى تاريخ<input type="date" id="sTo"></label></div></div><div class="panel" id="stOut"></div></section>
- <section id="v-week" hidden><div class="panel"><h2>التقرير الأسبوعي</h2><div class="grid"><label>أي يوم داخل الأسبوع<input type="date" id="wStart"></label></div><div class="btns"><button class="sec2" id="wPrev">الأسبوع السابق</button><button class="sec2" id="wNext">الأسبوع التالي</button><button id="wPdf">حفظ PDF</button><button class="sec2" id="wPng">حفظ PNG</button></div><div class="hint" id="wmsg" role="status"></div></div><div id="wkWrap" style="overflow-x:auto"></div></section>
+ <section id="v-month" hidden><div class="panel"><h2>التقرير الشهري / الفترة</h2><div class="grid"><label>من تاريخ<input type="date" id="mFrom"></label><label>إلى تاريخ<input type="date" id="mTo"></label></div><div class="btns"><button class="sec2" id="mCur">الشهر الميلادي الحالي</button><button class="sec2" id="mPrev">الشهر الميلادي السابق</button><button class="sec2" id="mHij">الشهر الهجري الحالي</button><button class="sec2" id="m30">آخر ٣٠ يوماً</button><button class="sec2" id="mAll">كل التقارير</button></div><div class="btns"><button id="mPdf">حفظ PDF</button><button class="sec2" id="mPng">حفظ PNG</button><button class="sec2" id="shM">مشاركة PDF</button></div><div class="hint" id="mmsg" role="status"></div></div><div id="mWrap" style="overflow-x:auto"></div></section>
+ <section id="v-evid" hidden><div class="panel"><h2>ملف الشواهد</h2><div class="hint">يجمع صور الشواهد والتدريب من تقاريرك المحفوظة في ملف A4 جاهز للإرسال أو الأرشفة.</div><div class="grid"><label>من تاريخ<input type="date" id="eFrom"></label><label>إلى تاريخ<input type="date" id="eTo"></label><label>نوع الشواهد<select id="eKind"><option value="all">الشواهد والتدريب</option><option value="ev">الشواهد فقط</option><option value="tr">التدريب فقط</option></select></label></div><div class="btns"><button class="sec2" id="eWeek">هذا الأسبوع</button><button class="sec2" id="eMon">هذا الشهر</button><button class="sec2" id="eAll">كل الفترة</button></div><div class="btns"><button id="ePdf">حفظ PDF</button><button class="sec2" id="ePng">حفظ PNG</button><button class="sec2" id="shE">مشاركة PDF</button></div><div class="hint" id="emsg" role="status"></div></div><div id="eWrap" style="overflow-x:auto"></div></section>
+ <section id="v-week" hidden><div class="panel"><h2>التقرير الأسبوعي</h2><div class="grid"><label>أي يوم داخل الأسبوع<input type="date" id="wStart"></label></div><div class="btns"><button class="sec2" id="wPrev">الأسبوع السابق</button><button class="sec2" id="wNext">الأسبوع التالي</button><button id="wPdf">حفظ PDF</button><button class="sec2" id="wPng">حفظ PNG</button><button class="sec2" id="shW">مشاركة PDF</button></div><div class="hint" id="wmsg" role="status"></div></div><div id="wkWrap" style="overflow-x:auto"></div></section>
 </div>
 <footer class="cr">© 2026 <b dir="ltr">Abdullah Alzahrani</b> · جميع الحقوق محفوظة</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -280,11 +284,11 @@ const byId=(a,b)=>a.id.localeCompare(b.id);
 const addD=(g,n)=>{const d=new Date(g+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const sunday=g=>addD(g,-new Date(g+'T12:00:00').getDay());
 function tab(n){const SV=['sdaily','slog','sstats','sweek'];if(SV.includes(n)&&!unlocked)n='supgate';
- for(const v of ['home','soon','supgate','daily','log','stats','week','plan'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
- document.getElementById('nav').hidden=!['daily','log','stats','week','plan'].includes(n);document.getElementById('snav').hidden=!SV.includes(n);
+ for(const v of ['home','soon','supgate','daily','log','stats','week','month','evid','plan'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
+ document.getElementById('nav').hidden=!['daily','log','stats','week','month','evid','plan'].includes(n);document.getElementById('snav').hidden=!SV.includes(n);
  document.getElementById('back').hidden=n==='home';window.scrollTo(0,0);
  document.querySelectorAll('#nav button,#snav button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
- if(n==='daily')fit();if(n==='log')drawLog();if(n==='stats')drawStats();if(n==='week')drawWeek();if(n==='plan')plInit();
+ if(n==='daily')fit();if(n==='log')drawLog();if(n==='stats')drawStats();if(n==='week')drawWeek();if(n==='plan')plInit();if(n==='month')mInit();if(n==='evid')eInit();if(n==='home')drawHomeDash();
  if(n==='sdaily')sdInit();if(n==='slog')slDraw();if(n==='sstats')ssDraw();if(n==='sweek')swDraw()}
 document.getElementById('snav').addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(t)tab(t)});
 document.getElementById('nav').addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.t;if(t)tab(t)});
@@ -327,6 +331,7 @@ function drawStats(){
  const t=stats(d);
  o.innerHTML='<div class="kpis" style="flex-wrap:wrap">'+kp('أيام مسجلة',ar(d.length))+kp('متوسط حضور الطلاب',f1(t.A)+'٪')+kp('متوسط حضور المعلمين',f1(t.T)+'٪')+kp('إجمالي الغياب',ar(t.ab))+kp('إجمالي الحصص',ar(t.L))+kp('إجمالي الواجبات',ar(t.hw))+kp('إجمالي الإثراءات',ar(t.en))+kp('أعلى يوم ('+ar(t.hi.date)+')',f1(pc(t.hi))+'٪')+kp('أدنى يوم ('+ar(t.lo.date)+')',f1(pc(t.lo))+'٪')+'</div><h2 style="margin:16px 0 6px">نسبة حضور الطلاب يومياً</h2>'+chart(d)+
  '<div style="overflow-x:auto"><table class="wsheet" style="width:100%;padding:0;margin-top:10px"><tr><th>التاريخ</th><th>اليوم</th><th>الحصص</th><th>الحاضرون</th><th>الغائبون</th><th>الحضور</th></tr>'+d.map(r=>'<tr><td>'+esc(ar(r.date))+'</td><td>'+esc(r.day)+'</td><td>'+ar(r.lessons)+'</td><td>'+ar(r.present)+' / '+ar(r.total)+'</td><td>'+ar(abs(r))+'</td><td>'+f1(pc(r))+'٪</td></tr>').join('')+'</table></div>';
+ o.insertAdjacentHTML('afterbegin',insHtml(d,a,b));
 }
 ['sFrom','sTo'].forEach(i=>document.getElementById(i).addEventListener('input',drawStats));
 const hdr=t=>'<div class="hd"><div class="logo'+(LOGO?' has':'')+'">'+(LOGO?'<div class="li" style="background-image:url('+LOGO+');background-size:contain"></div>':'شعار الوزارة')+'</div><div class="dv"></div><div><small>'+esc(S.dept)+'<br>'+esc(S.sector)+'</small><h1 style="font-size:22px">'+t+'</h1></div></div>';
@@ -533,7 +538,7 @@ function missing(){const m=REQ.filter(x=>emp(x[0])).map(x=>x[1]);if(S.trOn==='1'
 function updateReq(){
  const m=missing(),tr=S.trOn==='1';document.getElementById('trLWrap').hidden=!tr;
  REQ.map(x=>x[0]).concat(['trLessons']).forEach(k=>{const el=document.getElementById(k);if(el)el.classList.toggle('bad',(k!=='trLessons'||tr)&&emp(k))});
- ['saveRep','pdf','png'].forEach(i=>document.getElementById(i).disabled=m.length>0);
+ ['saveRep','pdf','png','shDaily'].forEach(i=>document.getElementById(i).disabled=m.length>0);
  document.getElementById('reqMsg').textContent=m.length?'لا يمكن الحفظ قبل تعبئة: '+m.join('، '):'';
 }
 REQ.map(x=>x[0]).concat(['trLessons']).forEach(k=>{const el=document.getElementById(k);if(!el)return;el.required=true;const l=el.closest('label');if(l&&l.firstChild&&l.firstChild.nodeType===3&&!l.firstChild.textContent.includes('*'))l.firstChild.textContent+=' *'});
@@ -588,7 +593,7 @@ function svPages(r){
  const tot='<tr style="background:#E3EBE8;font-weight:800"><td style="text-align:right">الإجمالي</td><td>'+ar(T.tt)+'</td><td>'+ar(T.tp)+'</td><td>'+ar(T.ta)+'</td><td>'+f1(T.TP)+'٪</td><td>'+ar(T.t)+'</td><td>'+ar(T.p)+'</td><td>'+ar(T.a)+'</td><td>'+f1(T.P)+'٪</td><td>'+f1(T.t?100-T.P:0)+'٪</td><td>'+ar(T.L)+'</td></tr>';
  const fs='font-size:13.5px';
  pages.push(svSH('بيانات المدارس والمقارنة بينها',r)+
- '<div><div class="sec">الحضور والغياب لكل مدرسة</div><table class="big" style="'+fs+'"><tr><th rowspan="2" style="'+fs+'">المدرسة</th><th colspan="4" style="'+fs+'">المعلمون</th><th colspan="5" style="'+fs+'">الطلاب</th><th rowspan="2" style="'+fs+'">الحصص</th></tr><tr>'+['العدد','الحضور','الغياب','نسبة الحضور','العدد','الحضور','الغياب','نسبة الحضور','نسبة الغياب'].map(h=>'<th style="'+fs+';background:#1E4A7A">'+h+'</th>').join('')+'</tr>'+tr1+tot+'</table><div style="font-size:13px;color:#5B6770;margin-top:6px">باللون البرتقالي: نسبة حضور أقل من ٩٥٪.</div></div>'+
+ '<div><div class="sec">الحضور والغياب لكل مدرسة</div><table class="big" style="'+fs+'"><tr><th rowspan="2" style="'+fs+'">المدرسة</th><th colspan="4" style="'+fs+'">المعلمون</th><th colspan="5" style="'+fs+'">الطلاب</th><th rowspan="2" style="'+fs+'">الحصص</th></tr><tr>'+['العدد','الحضور','الغياب','نسبة الحضور','العدد','الحضور','الغياب','نسبة الحضور','نسبة الغياب'].map(h=>'<th style="'+fs+';background:#3D7EB9">'+h+'</th>').join('')+'</tr>'+tr1+tot+'</table><div style="font-size:13px;color:#5B6770;margin-top:6px">باللون البرتقالي: نسبة حضور أقل من ٩٥٪.</div></div>'+
  '<div><div class="sec">الواجبات والإثراءات والتدريب ومديرو المدارس</div><table class="big" style="font-size:15px"><tr><th>المدرسة</th><th>الواجبات</th><th>الإثراءات</th><th>حصص التدريب</th><th>مدير المدرسة</th></tr>'+sc.map(x=>'<tr><td style="text-align:right;font-weight:700">'+esc(x.name)+'</td><td>'+dv(x.hw)+'</td><td>'+dv(x.enr)+'</td><td>'+dv(x.trL)+'</td><td>'+esc(x.principal||'—')+'</td></tr>').join('')+'<tr style="background:#E3EBE8;font-weight:800"><td style="text-align:right">الإجمالي (المذكور في التقارير)</td><td>'+ar(T.hw)+'</td><td>'+ar(T.en)+'</td><td>'+ar(T.tr)+'</td><td></td></tr></table><div style="font-size:13px;color:#5B6770;margin-top:6px">الرمز (—) يعني أن البيان لم يرد في تقرير المدرسة المرفق.</div></div>');
  const hz=(a,b,c,d,e)=>hb(a,b,c,d,e,1.2);
  // page 3 charts
@@ -626,7 +631,7 @@ function autoFit(root){root.querySelectorAll('.pg').forEach(pg=>{const pi=pg.que
 function pgWrap(pages,sup,left){const n=pages.length;return pages.map((h,i)=>'<div class="pg"><div class="pgi"><div class="pgc">'+h+'</div></div><div class="pf"><span style="text-align:right">المشرف العام: '+esc(sup)+'</span><span style="text-align:center">الصفحة '+ar(i+1)+' من '+ar(n)+'</span><span style="text-align:left">'+esc(left||'')+'</span></div></div>').join('')}
 function svWrap(pages,r){return pgWrap(pages,r.sup,r.gdate?r.day+' '+gfmt(r.gdate):'')}
 function fitBox(bid,sid){const b=document.getElementById(bid),e=document.getElementById(sid);if(!b||!e||!b.offsetParent)return;const k=Math.min(1,b.parentElement.clientWidth/794);e.style.transform='scale('+k+')';b.style.width=794*k+'px';b.style.height=e.offsetHeight*k+'px'}
-const fitAll=()=>{fitBox('sdBox','sdSheet');fitBox('swBox','swSheet');fitBox('wkBox','wkSheet');fitBox('plBox','plSheet')};addEventListener('resize',fitAll);
+const fitAll=()=>{fitBox('sdBox','sdSheet');fitBox('swBox','swSheet');fitBox('wkBox','wkSheet');fitBox('plBox','plSheet');fitBox('mBox','mSheet');fitBox('eBox','eSheet')};addEventListener('resize',fitAll);
 async function exportPgs(root,kind,name,mid){
  say(mid,'جارٍ التجهيز…');const keep=root.style.transform;root.style.transform='none';root.classList.add('exp');autoFit(root);
  try{const dl=await getDl();if(document.fonts)await document.fonts.ready;await new Promise(r=>setTimeout(r,250));
@@ -828,7 +833,7 @@ function plPages(pl){
  const wk=[];for(let k=1;k<=dur;k++)wk.push(k);
  const first=gaps.slice(0,3).map(g=>String(g.sol||'').split('\n').filter(Boolean)[0]).filter(Boolean);
  pages.push(SH('خارطة الطريق التنفيذية')+'<div><div class="sec">الجدول الزمني حسب الأولوية</div><table style="font-size:13px"><tr><th>#</th><th>المؤشر / أول إجراء / ما يحققه</th><th>المسؤول</th>'+wk.map(k=>'<th>أ'+ar(k)+'</th>').join('')+'</tr>'+gaps.map(g=>'<tr><td style="font-weight:800">'+ar(rk[g.k])+'</td><td style="text-align:right"><b>'+esc(g.sh)+'</b><br><span style="color:#5B6770">'+esc(String(g.sol||'').split('\n')[0]||'')+'</span><br><span style="color:#0E6B5C">← '+esc(g.out)+'</span></td><td>'+esc(g.owner)+'</td>'+wk.map(k=>'<td style="background:'+(k>=+g.when&&k<=+g.when+1?PSC[g.st]:'transparent')+'!important"></td>').join('')+'</tr>').join('')+'</table><div style="font-size:12px;color:#5B6770;margin-top:4px">أ = أسبوع التنفيذ. تمتد كل مبادرة أسبوعين من تاريخ بدئها.</div></div>'+
- '<div class="card" style="background:#E8F4EF;border:2px solid #0E6B5C"><div class="sec" style="color:#0A6B4F">أبسط طريقة للبدء (خلال ٤٨ ساعة)</div><ul style="font-size:16px;line-height:1.8"><li>'+(first[0]?esc(first[0])+' — لتحقيق: '+esc(gaps[0].out):'اعتمد المؤشرات المستهدفة مع فريق المدرسة.')+'</li>'+(first[1]?'<li>'+esc(first[1])+'</li>':'')+'<li>اعقد اجتماعاً قصيراً (١٥ دقيقة) لتحديد المسؤول عن كل مبادرة وموعد المراجعة الأسبوعية.</li></ul></div>');
+ '<div class="card" style="background:#E8F4EF;border:2px solid #0E6B5C"><div class="sec" style="color:#0E6B5C">أبسط طريقة للبدء (خلال ٤٨ ساعة)</div><ul style="font-size:16px;line-height:1.8"><li>'+(first[0]?esc(first[0])+' — لتحقيق: '+esc(gaps[0].out):'اعتمد المؤشرات المستهدفة مع فريق المدرسة.')+'</li>'+(first[1]?'<li>'+esc(first[1])+'</li>':'')+'<li>اعقد اجتماعاً قصيراً (١٥ دقيقة) لتحديد المسؤول عن كل مبادرة وموعد المراجعة الأسبوعية.</li></ul></div>');
  // 5 follow-up & impact
  const imp=it=>{if(String(it.after).trim()==='')return null;const a=parseFloat(it.after),g=it.dir>0?it.mtgt-it.act:it.act-it.mtgt,d=it.dir>0?a-it.act:it.act-a;return{a,d,c:g>0?Math.max(0,Math.min(100,d/g*100)):100}};
  const stT={'0':'لم يبدأ','1':'قيد التنفيذ','2':'منجز'},stP={'0':0,'1':50,'2':100};
@@ -854,6 +859,171 @@ document.getElementById('plSave').onclick=()=>{if(!PL||!PL.items||!PL.items.leng
 document.getElementById('plNew').onclick=()=>{if(!confirm('بدء خطة جديدة؟ (الخطط المحفوظة لا تتأثر)'))return;PL=null;try{localStorage.removeItem(PLD)}catch(e){}['plProblem','plAud','plRes','plObs'].forEach(i=>document.getElementById(i).value='');document.getElementById('plItems').innerHTML='';document.getElementById('plWrap').innerHTML='';document.getElementById('plActs').hidden=true;say('plMsg','')};
 const plX=k=>{const e=document.getElementById('plSheet');if(e)exportPgs(e,k,'خطة-تحسين-'+(PL&&PL.ws||''),'plMsg2');else say('plMsg2','أنشئ الخطة أولاً.')};
 document.getElementById('plPdf').onclick=()=>plX('pdf');document.getElementById('plPng').onclick=()=>plX('png');
+
+/* ===== لوحة اليوم ===== */
+function todayG(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function openDay(g){const ex=R.find(r=>r.id===g);if(ex){const c=JSON.parse(JSON.stringify(ex));delete c.id;delete c.saved;S=Object.assign({},DEF,c,{logo:S.logo})}else{S.gdate=g;S.date=hij(g);S.day=DN[new Date(g+'T12:00:00').getDay()]}save();sync();render();tab('daily')}
+function drawHomeDash(){try{drawHomeDash0()}catch(e){}}
+function drawHomeDash0(){const el=document.getElementById('homeDash');if(!el)return;
+ const t=todayG(),all=[...R].sort(byId),last=all[all.length-1];
+ const card=(l,v,sub)=>'<div style="flex:1;min-width:140px;background:#fff;border:1px solid #D5DEDB;border-radius:14px;padding:10px 12px;text-align:center"><div style="font-size:13px;color:#5B6770">'+l+'</div><div style="font-size:22px;font-weight:800;color:#12365F;margin:2px 0">'+v+'</div><div style="font-size:12px;color:#5B6770">'+(sub||'&nbsp;')+'</div></div>';
+ if(!all.length){el.innerHTML='<div class="hsec">لوحة اليوم</div><div style="background:#fff;border:1px solid #D5DEDB;border-radius:14px;padding:12px;color:#5B6770;text-align:center">لا توجد تقارير محفوظة بعد. ابدأ بتقرير اليوم من «تقارير منصة مدرستي».</div><button class="hb" style="margin:8px auto;min-height:0;width:auto;padding:8px 18px;align-items:center" data-md="'+t+'">إنشاء تقرير اليوم</button>';return}
+ const ws=sunday(t),wk=all.filter(r=>r.id>=ws&&r.id<=addD(ws,6)),wa=wk.length?wk.reduce((a,r)=>a+pc(r),0)/wk.length:null;
+ const today=R.find(r=>r.id===t);
+ let miss=[],from=addD(t,-14);if(all[0].id>from)from=all[0].id;
+ for(let g=from;g<t;g=addD(g,1)){const w=new Date(g+'T12:00:00').getDay();if(w<=4&&!R.some(r=>r.id===g))miss.push(g)}
+ miss=miss.reverse();
+ el.innerHTML='<div class="hsec">لوحة اليوم</div><div style="display:flex;gap:8px;flex-wrap:wrap">'+
+  card('آخر تقرير محفوظ',esc(last.day),esc(ar(last.date))+' · حضور '+f1(pc(last))+'٪')+
+  card('متوسط حضور هذا الأسبوع',wa==null?'—':f1(wa)+'٪',wk.length?ar(wk.length)+' تقرير':'لا تقارير بعد')+
+  card('أيام متتالية موثّقة',ar(streakN())+' 🔥','أيام دراسية بلا انقطاع')+
+  card('تقرير اليوم',today?'<span style="color:#0E6B5C">محفوظ ✓</span>':'<span style="color:#B5530F">لم يُحفظ</span>',DN[new Date(t+'T12:00:00').getDay()])+'</div>'+
+  '<div style="margin-top:8px;background:#fff;border:1px solid #D5DEDB;border-radius:14px;padding:10px 12px"><div style="font-weight:800;color:#12365F;margin-bottom:6px">'+(miss.length?'أيام دراسية بلا تقرير محفوظ ('+ar(miss.length)+')':'جميع الأيام الدراسية الأخيرة موثّقة ✓')+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+
+  (today?'':'<button class="hb" style="width:auto;padding:6px 12px;min-height:0" data-md="'+t+'">+ تقرير اليوم</button>')+
+  miss.slice(0,10).map(g=>'<button class="sec2" style="padding:6px 10px;min-height:0" data-md="'+g+'">'+DN[new Date(g+'T12:00:00').getDay()]+' '+ar(g.slice(5).replace('-','/'))+'</button>').join('')+'</div></div>'}
+document.getElementById('homeDash').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(b)openDay(b.dataset.md)});
+drawHomeDash();
+/* ===== المشاركة ===== */
+let shareMode=false,shFile=null;const baseGetDl=getDl;
+getDl=async function(){if(!shareMode)return baseGetDl();return{save:async({filename,data})=>{shFile=new File([data instanceof Blob?data:new Blob([data],{type:'application/pdf'})],filename,{type:'application/pdf'})}}};
+async function shareRun(fn,mid){shareMode=true;shFile=null;document.querySelectorAll('.shGo').forEach(x=>x.remove());
+ try{await fn()}finally{shareMode=false}
+ const m=document.getElementById(mid);if(!shFile||!m)return;const f=shFile;
+ say(mid,'الملف جاهز، اضغط الزر للمشاركة.');
+ const b=document.createElement('button');b.className='shGo';b.textContent='اضغط للمشاركة (واتساب وغيره)';b.style.marginTop='8px';
+ b.onclick=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:f.name});else{(await baseGetDl()).save({filename:f.name,data:f});say(mid,'المشاركة غير مدعومة في هذا المتصفح، تم تنزيل الملف.')}}catch(e){if(e&&e.name!=='AbortError')say(mid,'تعذّرت المشاركة.')}};
+ m.after(b)}
+const gE=i=>document.getElementById(i);
+gE('shDaily').onclick=()=>shareRun(()=>exportDaily('pdf'),'msg');
+gE('shW').onclick=()=>{const e=gE('wkSheet');if(e&&R.some(r=>r.id>=sunday(gE('wStart').value)))shareRun(()=>exportPgs(e,'pdf','تقرير-أسبوعي-'+gE('wStart').value,'wmsg'),'wmsg');else say('wmsg','لا يوجد تقرير للمشاركة.')};
+gE('shPl').onclick=()=>{const e=gE('plSheet');if(e)shareRun(()=>exportPgs(e,'pdf','خطة-تحسين-'+(PL&&PL.ws||''),'plMsg2'),'plMsg2');else say('plMsg2','أنشئ الخطة أولاً.')};
+gE('shSd').onclick=()=>{if(sdOk())shareRun(()=>exportPgs(gE('sdSheet'),'pdf','تقرير-المشرف-'+SD.gdate,'sdMsg'),'sdMsg')};
+gE('shSw').onclick=()=>{const e=gE('swSheet');if(e)shareRun(()=>exportPgs(e,'pdf','تقرير-المشرف-الأسبوعي-'+gE('swStart').value,'swMsg'),'swMsg')};
+/* ===== التقرير الشهري ===== */
+function hparts(g){const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(g+'T12:00:00'));const v=t=>+p.find(x=>x.type===t).value.replace(/\D/g,'');return{y:v('year'),m:v('month'),d:v('day')}}
+function mSet(a,b){gE('mFrom').value=a;gE('mTo').value=b;drawMonth()}
+function mInit(){if(!gE('mFrom').value){const t=todayG();mSet(t.slice(0,8)+'01',t)}else drawMonth()}
+gE('mCur').onclick=()=>{const t=todayG();const y=+t.slice(0,4),m=+t.slice(5,7);mSet(t.slice(0,8)+'01',new Date(y,m,0,12).toISOString().slice(0,10))};
+gE('mPrev').onclick=()=>{const t=todayG();let y=+t.slice(0,4),m=+t.slice(5,7)-1;if(m<1){m=12;y--}const a=y+'-'+String(m).padStart(2,'0')+'-01';mSet(a,new Date(y,m,0,12).toISOString().slice(0,10))};
+gE('mHij').onclick=()=>{try{const t=todayG(),h=hparts(t);let a=addD(t,-(h.d-1)),e=a;for(let i=0;i<31;i++){const n=addD(a,i+1);if(hparts(n).m!==h.m)break;e=n}if(hparts(addD(a,29)).m===h.m){e=addD(a,29);if(hparts(addD(a,30)).m===h.m)e=addD(a,30)}mSet(a,e)}catch(x){say('mmsg','تعذّر حساب الشهر الهجري.')}};
+['mFrom','mTo'].forEach(i=>gE(i).addEventListener('input',drawMonth));
+function mBar(rows,col,lo){lo=lo||0;const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>'<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><div style="width:120px;font-size:14px;font-weight:700;color:#12365F">'+r[0]+'</div><div style="flex:1;background:#EEF2F1;border-radius:6px;height:20px"><div style="width:'+Math.max(2,lo?Math.min(100,Math.max(0,(r[1]-lo)/(100-lo)*100)):r[1]/mx*100)+'%;height:100%;border-radius:6px;background:'+col(r[1])+'"></div></div><div style="width:64px;font-size:14px;font-weight:800;color:#12365F;text-align:left">'+r[2]+'</div></div>').join('')}
+function mAgg(d){const n=d.length;if(!n)return null;const sm=f=>d.reduce((a,r)=>a+f(r),0);return{n,A:sm(pc)/n,T:sm(tpc)/n,ab:sm(abs),L:sm(r=>num(r.lessons)),hw:sm(r=>num(r.hw)),en:sm(r=>num(r.enr)),tr:sm(r=>num(r.trLessons)),hi:d.reduce((m,r)=>pc(r)>pc(m)?r:m),lo:d.reduce((m,r)=>pc(r)<pc(m)?r:m)}}
+function mPages(d,a,b,hd){
+ const g=mAgg(d),rng=ar(a.replace(/-/g,'/'))+' م إلى '+ar(b.replace(/-/g,'/'))+' م  (' +hij(a)+' إلى '+hij(b)+' هـ)';
+ const kc=(l,v)=>'<div style="flex:1;min-width:120px;background:#fff;border:1px solid #D5DEDB;border-radius:14px;padding:10px;text-align:center"><div style="font-size:26px;font-weight:800;color:#12365F">'+v+'</div><div style="font-size:14px;color:#5B6770">'+l+'</div></div>';
+ const wks={};d.forEach(r=>{const w=sunday(r.id);(wks[w]=wks[w]||[]).push(r)});const wk=Object.keys(wks).sort();
+ const wrows=wk.map((w,i)=>{const x=mAgg(wks[w]);return{w,x,l:'أسبوع '+ar(i+1)}});
+ const p1=hd+'<div class="strip"><div class="chip" style="font-size:15px">الفترة: <b style="font-size:15px">'+rng+'</b></div></div>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">'+kc('أيام مسجلة',ar(g.n))+kc('متوسط حضور الطلاب',f1(g.A)+'٪')+kc('متوسط حضور المعلمين',f1(g.T)+'٪')+kc('إجمالي الغياب',ar(g.ab))+'</div>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px">'+kc('إجمالي الحصص',ar(g.L))+kc('الواجبات',ar(g.hw))+kc('الإثراءات',ar(g.en))+kc('حصص التدريب',ar(g.tr))+'</div>'+
+  '<div class="card"><div class="sec">اتجاه حضور الطلاب اليومي</div>'+chart(d)+'</div>'+
+  '<div class="card"><div class="sec">متوسط الحضور الأسبوعي</div>'+mBar(wrows.map(o=>[o.l,o.x.A,f1(o.x.A)+'٪']),pcol,80)+'</div>';
+ const p2=SH('التفصيل الأسبوعي')+'<div class="card" style="padding:0"><table class="mt" style="font-size:15px"><tr><th>الأسبوع</th><th>الأيام</th><th>حضور الطلاب</th><th>حضور المعلمين</th><th>الغياب</th><th>الحصص</th><th>واجبات</th><th>إثراءات</th></tr>'+
+  wrows.map(o=>'<tr><td>'+esc(ar(o.w.slice(5).replace('-','/')))+'</td><td>'+ar(o.x.n)+'</td><td>'+f1(o.x.A)+'٪</td><td>'+f1(o.x.T)+'٪</td><td>'+ar(o.x.ab)+'</td><td>'+ar(o.x.L)+'</td><td>'+ar(o.x.hw)+'</td><td>'+ar(o.x.en)+'</td></tr>').join('')+'</table></div>'+
+  '<div class="card"><div class="sec">الحصص حسب الأسبوع</div>'+mBar(wrows.map(o=>[o.l,o.x.L,ar(o.x.L)]),()=>'#12365F')+'</div>'+
+  '<div class="card"><div class="sec">الغياب حسب الأسبوع</div>'+mBar(wrows.map(o=>[o.l,o.x.ab,ar(o.x.ab)]),()=>'#B5530F')+'</div>'+
+  '<div class="card"><div class="sec">الواجبات والإثراءات حسب الأسبوع</div>'+mBar(wrows.map(o=>[o.l+' واجبات',o.x.hw,ar(o.x.hw)]),()=>'#0E6B5C')+mBar(wrows.map(o=>[o.l+' إثراء',o.x.en,ar(o.x.en)]),()=>'#B28A2E')+'</div>';
+ const byD={};d.forEach(r=>{const k=new Date(r.id+'T12:00:00').getDay();(byD[k]=byD[k]||[]).push(r)});
+ let cal='<table class="mt" style="font-size:14px"><tr><th>الأسبوع</th>'+DN.slice(0,5).map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+ const w0=sunday(a),w1=sunday(b);for(let w=w0;w<=w1;w=addD(w,7)){cal+='<tr><td>'+ar(w.slice(5).replace('-','/'))+'</td>';for(let i=0;i<5;i++){const gd=addD(w,i),r=d.find(x=>x.id===gd);if(gd<a||gd>b)cal+='<td></td>';else if(!r)cal+='<td style="background:#F3F3F3;color:#9AA">—</td>';else{const v=pc(r);cal+='<td style="background:'+(v>=97?'#CFEFE0':v>=95?'#F1EBD6':'#F6D9C6')+';font-weight:800">'+f1(v)+'٪</td>'}}cal+='</tr>'}cal+='</table><div style="font-size:12px;color:#5B6770;margin-top:4px">أخضر: ٩٧٪ فأكثر · بيج: ٩٥–٩٧٪ · برتقالي: أقل من ٩٥٪ · «—»: لا يوجد تقرير</div>';
+ const wd=[0,1,2,3,4].filter(k=>byD[k]).map(k=>[DN[k],byD[k].reduce((x,r)=>x+pc(r),0)/byD[k].length]);
+ const sorted=[...d].sort((x,y)=>pc(y)-pc(x)),top=sorted.slice(0,5),bot=sorted.slice(-5).reverse();
+ const lst=(t,c)=>t.map(r=>'<div style="display:flex;justify-content:space-between;font-size:15px;padding:3px 0;border-bottom:1px dashed #D9DEDC"><span>'+esc(r.day)+' '+esc(ar(r.date))+'</span><b>'+f1(pc(r))+'٪</b></div>').join('');
+ const p3=SH('التقويم والأنماط')+'<div class="card"><div class="sec">خريطة الحضور اليومي</div>'+cal+'</div><div class="card"><div class="sec">متوسط الحضور حسب اليوم</div>'+mBar(wd.map(x=>[x[0],x[1],f1(x[1])+'٪']),pcol,80)+'</div>'+
+  '<div style="display:flex;gap:10px"><div class="card" style="flex:1"><div class="sec">أعلى '+ar(top.length)+' أيام حضوراً</div>'+lst(top)+'</div><div class="card" style="flex:1"><div class="sec">أدنى '+ar(bot.length)+' أيام حضوراً</div>'+lst(bot)+'</div></div>';
+ const len=Math.round((new Date(b)-new Date(a))/864e5)+1,pe=addD(a,-1),ps=addD(a,-len),pg=mAgg(R.filter(r=>r.id>=ps&&r.id<=pe));
+ const dl=(x,y)=>{const z=x-y;return(z>=0?'▲ ':'▼ ')+f1(Math.abs(z))+' نقطة'};
+ const ind=['بلغ متوسط حضور الطلاب '+f1(g.A)+'٪ ومتوسط حضور المعلمين '+f1(g.T)+'٪ خلال '+ar(g.n)+' يوماً مسجلاً.','أعلى يوم حضوراً: '+esc(g.hi.day)+' '+esc(ar(g.hi.date))+' ('+f1(pc(g.hi))+'٪)، وأدناه: '+esc(g.lo.day)+' '+esc(ar(g.lo.date))+' ('+f1(pc(g.lo))+'٪).','نُفذت '+ar(g.L)+' حصة متزامنة، و'+ar(g.hw)+' واجباً، و'+ar(g.en)+' إثراءً'+(g.tr?'، و'+ar(g.tr)+' حصة تدريب.':'.'),'إجمالي غياب الطلاب '+ar(g.ab)+' طالب-يوم، بمعدل '+f1(g.ab/g.n)+' يومياً.',pg?'مقارنة بالفترة السابقة المماثلة: حضور الطلاب '+dl(g.A,pg.A)+'.':'لا توجد بيانات كافية للفترة السابقة للمقارنة.'];
+ const low=d.filter(r=>pc(r)<95).length;
+ const rec=[low?'معالجة أسباب تدني الحضور في '+ar(low)+' يوماً كان فيها الحضور أقل من ٩٥٪ والتواصل مع أولياء الأمور.':'المحافظة على مستوى الحضور المرتفع وتحفيز الطلاب المنتظمين.',wd.length>1?'تعزيز المتابعة يوم '+wd.reduce((m,x)=>x[1]<m[1]?x:m)[0]+' لأنه الأقل حضوراً في المتوسط.':'استمرار المتابعة اليومية.',(!g.hw||!g.en)?'رفع عدد الواجبات والإثراءات وتوثيقها في المنصة.':'تنويع الواجبات والإثراءات بما يناسب مستويات الطلاب.','استكمال تقارير الأيام الدراسية غير الموثقة وتوثيق الشواهد.'];
+ const sum='سار التعليم عن بعد عبر منصة مدرستي في '+esc(S.school)+' خلال الفترة من '+rng+' بصورة '+(g.A>=95?'منتظمة':'تحتاج إلى مزيد من المتابعة')+'، بمتوسط حضور طلاب '+f1(g.A)+'٪ ومعلمين '+f1(g.T)+'٪، وتنفيذ '+ar(g.L)+' حصة.';
+ const p4=SH('المؤشرات والتوصيات')+'<div class="card"><div class="sec">أبرز المؤشرات</div><ul style="font-size:16px;line-height:1.7">'+ind.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
+  (pg?'<div class="card"><div class="sec">مقارنة بالفترة السابقة</div>'+mBar([['الفترة الحالية',g.A,f1(g.A)+'٪'],['الفترة السابقة',pg.A,f1(pg.A)+'٪']],pcol,80)+'</div>':'')+
+  '<div class="card rec"><div class="sec">أبرز التوصيات</div><ul style="font-size:16px;line-height:1.7">'+rec.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="card"><div class="sec">خلاصة التقرير</div><div style="font-size:17px;line-height:1.9">'+sum+'</div></div>'+
+  '<div class="card" style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto"><div><div style="font-size:15px;color:#5B6770">مدير المدرسة</div><div style="font-size:20px;font-weight:800;color:#12365F">'+esc(S.principal)+'</div></div><div style="width:220px;text-align:center"><div style="border-bottom:2px solid #12365F;height:40px"></div><div style="font-size:15px;color:#5B6770;margin-top:4px">التوقيع</div></div></div>';
+ return[p1,p2,p3,p4]}
+function drawMonth(){const a=gE('mFrom').value,b=gE('mTo').value;if(!a||!b||a>b){gE('mWrap').innerHTML='';return}
+ const d=R.filter(r=>r.id>=a&&r.id<=b).sort(byId);
+ const hd=hdr('<span style="display:block;font-size:18px;white-space:nowrap">التقرير الشهري للتعليم عن بُعد عبر منصة مدرستي في</span><span class="sn" style="font-size:24px">'+esc(S.school)+'</span>');
+ const pages=d.length?mPages(d,a,b,hd):[hd+'<div class="card" style="font-size:18px;line-height:1.8">لا توجد تقارير محفوظة في هذه الفترة. احفظ تقاريرك اليومية أولاً.</div>'];
+ gE('mWrap').innerHTML='<div id="mBox" style="position:relative;margin:0 auto"><div class="p multi" id="mSheet" style="transform-origin:0 0">'+pgWrapG(pages,'إعداد: '+S.prep,'مدير المدرسة: '+S.principal)+'</div></div>';
+ const sh=gE('mSheet');autoFit(sh);fitBox('mBox','mSheet');if(document.fonts)document.fonts.ready.then(()=>{autoFit(sh);fitBox('mBox','mSheet')})}
+const mX=k=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE('mTo').value))return exportPgs(gE('mSheet'),k,'تقرير-شهري-'+a,'mmsg');say('mmsg','لا توجد تقارير في هذه الفترة.')};
+gE('mPdf').onclick=()=>mX('pdf');gE('mPng').onclick=()=>mX('png');
+gE('shM').onclick=()=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE('mTo').value))shareRun(()=>exportPgs(gE('mSheet'),'pdf','تقرير-شهري-'+a,'mmsg'),'mmsg');else say('mmsg','لا توجد تقارير في هذه الفترة.')};
+
+/* ===== جديد الموقع ===== */
+const NEWS=[
+ {id:11,d:'٣٠ نوفمبر ٢٠٢٦',t:'ملف الشواهد',x:'يجمع صور الشواهد والتدريب من تقاريرك في ملف A4 بغلاف وفهرس للأيام وصفحات معرض، لأي فترة، ويُحفظ PDF أو يُشارَك.'},
+ {id:10,d:'٣٠ نوفمبر ٢٠٢٦',t:'الرؤى الذكية في الإحصائيات',x:'ملاحظات تُكتب تلقائياً: نسبة التوثيق، اتجاه الحضور، أضعف أيام الأسبوع، الأيام الأقل من ٩٥٪، وما ينقص من واجبات وشواهد.'},
+ {id:9,d:'٣٠ نوفمبر ٢٠٢٦',t:'نسخ بيانات آخر تقرير وسلسلة الأيام',x:'زر في التقرير اليومي ينسخ أرقام آخر تقرير لتوفير الوقت، وبطاقة في الرئيسية تعرض عدد الأيام الدراسية المتتالية الموثّقة.'},
+ {id:8,d:'٣٠ نوفمبر ٢٠٢٦',t:'تصدير Excel وفترات سريعة',x:'تصدير جدول التقارير كاملاً بصيغة CSV يُفتح في Excel، وأزرار «آخر ٣٠ يوماً» و«كل التقارير» في التقرير الشهري.'},
+ {id:7,d:'٣٠ نوفمبر ٢٠٢٦',t:'لوحة اليوم في الصفحة الرئيسية',x:'تعرض آخر تقرير محفوظ ومتوسط حضور الأسبوع وحالة تقرير اليوم، مع أزرار سريعة لإنشاء تقارير الأيام الدراسية التي نُسي حفظها.'},
+ {id:6,d:'٣٠ نوفمبر ٢٠٢٦',t:'مشاركة التقارير',x:'زر «مشاركة PDF» بجانب أزرار الحفظ لإرسال التقرير مباشرة عبر واتساب أو أي تطبيق من هاتفك.'},
+ {id:5,d:'٣٠ نوفمبر ٢٠٢٦',t:'التقرير الشهري',x:'تقرير من ٤ صفحات A4 لأي فترة (شهر ميلادي أو هجري أو فترة مخصصة): مؤشرات ورسوم وتفصيل أسبوعي وخريطة حضور ومقارنة بالفترة السابقة.'},
+ {id:4,d:'سابقاً',t:'خطة تحسين التعلم عن بعد',x:'إنشاء خطة تحسين متعددة الصفحات تُحفظ في السجل وتُصدَّر PDF أو صوراً.'},
+ {id:3,d:'سابقاً',t:'قسم المشرف',x:'تقرير يومي وأسبوعي وسجل وإحصاءات للمدارس بكلمة مرور.'},
+ {id:2,d:'سابقاً',t:'تقارير A4 متعددة الصفحات',x:'تقرير يومي وأسبوعي بترويسة موحدة ورسوم بيانية وصفحة للشواهد والتدريب، مع تحقق من تعبئة جميع الحقول قبل الحفظ.'},
+ {id:1,d:'سابقاً',t:'سجل التقارير والإحصاءات',x:'حفظ التقارير واسترجاعها، ونسخ احتياطي واستيراد، وإحصاءات لأي فترة.'}];
+function drawNews(){const el=document.getElementById('homeNews');if(!el)return;
+ let seen=0;try{seen=+localStorage.getItem('madrasati_news_seen')||0}catch(e){}
+ const open=el.dataset.open==='1',list=open?NEWS:NEWS.slice(0,3),nw=NEWS.filter(n=>n.id>seen).length;
+ el.innerHTML='<div class="hsec">جديد الموقع'+(nw?' <span style="background:#B5530F;color:#fff;border-radius:999px;font-size:12px;padding:1px 9px;font-weight:700">'+ar(nw)+' جديد</span>':'')+'</div><div class="card" style="padding:6px 14px">'+
+  list.map(n=>'<div style="padding:9px 0;border-bottom:1px dashed #D5DEDB"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="color:#12365F;font-size:16px">'+(n.id>seen?'<span style="color:#B5530F">● </span>':'')+n.t+'</b><span style="font-size:12px;color:#5B6770;white-space:nowrap">'+n.d+'</span></div><div style="font-size:14px;color:#5B6770;line-height:1.7;margin-top:2px">'+n.x+'</div></div>').join('')+
+  '<button class="sec2" id="newsMore" style="margin:8px 0;min-height:38px;width:100%">'+(open?'عرض أقل':'عرض كل التحديثات')+'</button></div>'}
+document.getElementById('homeNews').addEventListener('click',e=>{if(!e.target.closest('#newsMore'))return;const el=e.currentTarget;el.dataset.open=el.dataset.open==='1'?'0':'1';try{localStorage.setItem('madrasati_news_seen',String(NEWS[0].id))}catch(x){}drawNews()});
+drawNews();
+
+/* ===== تطويرات: نسخ، رؤى، شواهد، CSV ===== */
+const isSchool=g=>new Date(g+'T12:00:00').getDay()<=4;
+function streakN(){let g=todayG(),n=0;if(!R.some(r=>r.id===g))g=addD(g,-1);for(let i=0;i<400;i++){if(!isSchool(g)){g=addD(g,-1);continue}if(R.some(r=>r.id===g)){n++;g=addD(g,-1)}else break}return n}
+function schoolDays(a,b){let n=0;for(let g=a;g<=b;g=addD(g,1))if(isSchool(g))n++;return n}
+function insHtml(d,a,b){
+ if(!d.length)return'';const it=[],t=todayG(),A=a||d[0].id,B=(b&&b<t)?b:t,exp=schoolDays(A,B>A?B:A),dc=d.length;
+ it.push(['📋','التوثيق','وُثّق '+ar(dc)+' من '+ar(exp)+' يوماً دراسياً ('+f1(Math.min(100,dc/Math.max(1,exp)*100))+'٪).'+(dc<exp?' بقي '+ar(exp-dc)+' يوماً بلا تقرير.':' ممتاز، جميع الأيام موثّقة.')]);
+ it.push(['🔥','الاستمرارية','سلسلة الأيام الدراسية المتتالية الموثّقة حالياً: '+ar(streakN())+' يوماً.']);
+ if(d.length>=6){const k=Math.min(5,Math.floor(d.length/2)),l=d.slice(-k),p=d.slice(-2*k,-k),av=x=>x.reduce((q,r)=>q+pc(r),0)/x.length,df=av(l)-av(p);
+  it.push([df>=0.3?'📈':df<=-0.3?'📉':'➖','الاتجاه','آخر '+ar(k)+' تقارير '+(Math.abs(df)<0.3?'مستقرة':(df>0?'أعلى':'أدنى')+' من السابقة بمقدار '+f1(Math.abs(df))+' نقطة')+' (متوسط '+f1(av(l))+'٪).'])}
+ const w={};d.forEach(r=>{const k=new Date(r.id+'T12:00:00').getDay();(w[k]=w[k]||[]).push(pc(r))});const wk=Object.keys(w).map(k=>[+k,w[k].reduce((x,y)=>x+y,0)/w[k].length]);
+ if(wk.length>1){const lo=wk.reduce((m,x)=>x[1]<m[1]?x:m),hi=wk.reduce((m,x)=>x[1]>m[1]?x:m);it.push(['📅','أيام الأسبوع','أعلى حضور يوم '+DN[hi[0]]+' ('+f1(hi[1])+'٪) وأدناه يوم '+DN[lo[0]]+' ('+f1(lo[1])+'٪).'])}
+ const low=d.filter(r=>pc(r)<95);it.push([low.length?'⚠️':'✅','الحضور',low.length?ar(low.length)+' يوماً حضوره أقل من ٩٥٪، أدناها '+esc(ar(low.reduce((m,r)=>pc(r)<pc(m)?r:m).date))+'.':'لا توجد أيام حضورها أقل من ٩٥٪.']);
+ const nw=d.filter(r=>!num(r.hw)&&!num(r.enr)).length;if(nw)it.push(['📝','الواجبات والإثراءات',ar(nw)+' يوماً بلا واجبات أو إثراءات مسجلة.']);
+ const ne=d.filter(r=>!(r.ev&&r.ev.length)&&!(r.tr&&r.tr.length)).length;if(ne)it.push(['🖼️','الشواهد',ar(ne)+' يوماً بلا شواهد مرفقة.']);
+ return '<div class="card" style="margin-bottom:10px"><div class="sec">رؤى ذكية</div>'+it.map(x=>'<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed #D5DEDB;line-height:1.7"><span style="font-size:20px">'+x[0]+'</span><div><b style="color:#12365F">'+x[1]+':</b> '+x[2]+'</div></div>').join('')+'</div>'}
+document.getElementById('cpPrev').onclick=()=>{const prev=[...R].filter(r=>r.id<(S.gdate||'9999')).sort(byId).pop()||[...R].sort(byId).pop();if(!prev){msg('لا يوجد تقرير محفوظ للنسخ منه.');return}
+ for(const k of ['lessons','total','present','tTotal','tPresent','hw','enr','trOn','trLessons'])S[k]=prev[k];save();sync();render();msg('نُسخت البيانات من تقرير '+(prev.day||'')+' '+ar(prev.date||'')+' (بدون الشواهد). عدّل ما يلزم ثم احفظ.')};
+document.getElementById('csvExp').onclick=async()=>{try{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',h=['التاريخ الميلادي','التاريخ الهجري','اليوم','الحصص','عدد الطلاب','الحاضرون','الغائبون','نسبة حضور الطلاب','عدد المعلمين','المعلمون الحاضرون','نسبة حضور المعلمين','الواجبات','الإثراءات','حصص التدريب','عدد الشواهد'];
+ const rows=[...R].sort(byId).map(r=>[r.id,r.date,r.day,r.lessons,r.total,r.present,abs(r),pc(r).toFixed(1),r.tTotal,r.tPresent,tpc(r).toFixed(1),r.hw,r.enr,r.trLessons,(r.ev||[]).length+(r.tr||[]).length]);
+ const csv='﻿'+[h].concat(rows).map(r=>r.map(q).join(',')).join('\r\n');const dl=await getDl();await dl.save({filename:'تقارير-مدرستي.csv',data:new Blob([csv],{type:'text/csv;charset=utf-8'})});say('lmsg','تم تصدير الجدول، يُفتح في Excel.')}catch(e){say('lmsg','تعذّر التصدير.')}};
+gE('m30').onclick=()=>{const t=todayG();mSet(addD(t,-29),t)};
+gE('mAll').onclick=()=>{const a=[...R].sort(byId);if(a.length)mSet(a[0].id,a[a.length-1].id);else say('mmsg','لا توجد تقارير.')};
+/* ملف الشواهد */
+function eItems(a,b,k){const o=[];R.filter(r=>r.id>=a&&r.id<=b).sort(byId).forEach(r=>{if(k!=='tr')(r.ev||[]).forEach(e=>o.push({src:e.src,cap:e.cap,r,kind:'شاهد'}));if(k!=='ev')(r.tr||[]).forEach(e=>o.push({src:e.src,cap:e.cap,r,kind:'تدريب'}))});return o}
+function eSet(a,b){gE('eFrom').value=a;gE('eTo').value=b;drawEv()}
+function eInit(){if(!gE('eFrom').value){const t=todayG();eSet(t.slice(0,8)+'01',t)}else drawEv()}
+gE('eWeek').onclick=()=>{const t=todayG();eSet(sunday(t),addD(sunday(t),6))};
+gE('eMon').onclick=()=>{const t=todayG();eSet(t.slice(0,8)+'01',t)};
+gE('eAll').onclick=()=>{const a=[...R].sort(byId);if(a.length)eSet(a[0].id,a[a.length-1].id)};
+['eFrom','eTo','eKind'].forEach(i=>gE(i).addEventListener('input',drawEv));
+function drawEv(){const a=gE('eFrom').value,b=gE('eTo').value,k=gE('eKind').value;if(!a||!b||a>b){gE('eWrap').innerHTML='';return}
+ const it=eItems(a,b,k),days=[...new Set(it.map(x=>x.r.id))],hd=hdr('<span style="display:block;font-size:18px;white-space:nowrap">ملف شواهد التعليم عن بُعد عبر منصة مدرستي في</span><span class="sn" style="font-size:24px">'+esc(S.school)+'</span>');
+ let pages;
+ if(!it.length)pages=[hd+'<div class="card" style="font-size:18px;line-height:1.8">لا توجد صور شواهد في تقارير هذه الفترة. أرفق الشواهد من التقرير اليومي ثم احفظه.</div>'];
+ else{const kc=(l,v)=>'<div style="flex:1;background:#fff;border:1px solid #D5DEDB;border-radius:14px;padding:12px;text-align:center"><div style="font-size:28px;font-weight:800;color:#12365F">'+v+'</div><div style="font-size:14px;color:#5B6770">'+l+'</div></div>';
+  const ne=it.filter(x=>x.kind==='شاهد').length,nt=it.length-ne;
+  const cover=hd+'<div class="strip"><div class="chip" style="font-size:15px">الفترة: <b style="font-size:15px">'+ar(a.replace(/-/g,'/'))+' م إلى '+ar(b.replace(/-/g,'/'))+' م</b></div></div><div style="display:flex;gap:10px;margin:12px 0">'+kc('إجمالي الصور',ar(it.length))+kc('شواهد',ar(ne))+kc('تدريب',ar(nt))+kc('أيام موثّقة',ar(days.length))+'</div>'+
+   '<div class="card" style="padding:0"><div class="sec" style="padding:10px 14px 0">فهرس الأيام</div><table class="mt" style="font-size:15px"><tr><th>اليوم</th><th>التاريخ الهجري</th><th>التاريخ الميلادي</th><th>شواهد</th><th>تدريب</th></tr>'+
+   days.map(id=>{const r=R.find(x=>x.id===id);return'<tr><td>'+esc(r.day)+'</td><td>'+esc(ar(r.date))+'</td><td>'+ar(id.replace(/-/g,'/'))+'</td><td>'+ar(it.filter(x=>x.r.id===id&&x.kind==='شاهد').length)+'</td><td>'+ar(it.filter(x=>x.r.id===id&&x.kind==='تدريب').length)+'</td></tr>'}).join('')+'</table></div>';
+  pages=[cover];
+  for(let i=0;i<it.length;i+=6){pages.push(SH('ملف الشواهد')+'<div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:10px;flex:1">'+it.slice(i,i+6).map(x=>'<div style="background:#fff;border:1px solid #D5DEDB;border-radius:12px;padding:6px;display:flex;flex-direction:column;min-height:0"><div style="flex:1;min-height:0;background:#F0F4F2 url('+x.src+') center/contain no-repeat;border-radius:8px"></div><div style="font-size:13px;color:#12365F;font-weight:700;margin-top:4px;line-height:1.5">'+esc(x.cap||'')+'</div><div style="font-size:12px;color:#5B6770">'+x.kind+' · '+esc(x.r.day)+' '+esc(ar(x.r.date))+' هـ</div></div>').join('')+'</div>')}}
+ gE('eWrap').innerHTML='<div id="eBox" style="position:relative;margin:0 auto"><div class="p multi" id="eSheet" style="transform-origin:0 0">'+pgWrapG(pages,'إعداد: '+S.prep,'مدير المدرسة: '+S.principal)+'</div></div>';
+ const sh=gE('eSheet');autoFit(sh);fitBox('eBox','eSheet');if(document.fonts)document.fonts.ready.then(()=>{autoFit(sh);fitBox('eBox','eSheet')})}
+const eHas=()=>eItems(gE('eFrom').value,gE('eTo').value,gE('eKind').value).length>0;
+gE('ePdf').onclick=()=>eHas()?exportPgs(gE('eSheet'),'pdf','ملف-الشواهد-'+gE('eFrom').value,'emsg'):say('emsg','لا توجد شواهد في هذه الفترة.');
+gE('ePng').onclick=()=>eHas()?exportPgs(gE('eSheet'),'png','ملف-الشواهد-'+gE('eFrom').value,'emsg'):say('emsg','لا توجد شواهد في هذه الفترة.');
+gE('shE').onclick=()=>eHas()?shareRun(()=>exportPgs(gE('eSheet'),'pdf','ملف-الشواهد-'+gE('eFrom').value,'emsg'),'emsg'):say('emsg','لا توجد شواهد في هذه الفترة.');
 
 render();
 </script>
