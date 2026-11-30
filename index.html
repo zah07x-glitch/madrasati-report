@@ -100,6 +100,33 @@ input.bad,select.bad{border-color:#B5530F;background:#FFF4EC}button:disabled{opa
  #wrap{width:auto!important;height:auto!important}.p{position:static;transform:none!important}
  .x{display:none}.ph .im:not(.f){border-color:#9DB1AB}
 }
+
+/* ===== حقول الإدخال العصرية ===== */
+label{min-width:0;gap:6px;font-size:13.5px;font-weight:700;color:#4A5A63}
+input:not([type=file]):not([type=checkbox]):not([type=radio]),select,textarea{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;height:50px;min-height:50px;margin:0;padding:0 14px;font:inherit;font-size:16px;font-weight:500;line-height:normal;color:#1F2A30;background-color:#F8FBFA;border:1.5px solid #CBD8D3;border-radius:12px;direction:rtl;text-align:right;transition:border-color .15s,box-shadow .15s,background-color .15s}
+input::placeholder,textarea::placeholder{color:#9AA7AE;font-weight:400}
+input:not([type=file]):hover,select:hover,textarea:hover{border-color:#9DB1AB}
+input:not([type=file]):focus,select:focus,textarea:focus{outline:0;border-color:#0E6B5C;background-color:#fff;box-shadow:0 0 0 4px rgba(14,107,92,.14)}
+input.bad,select.bad{border-color:#B5530F;background-color:#FFF4EC}input.bad:focus,select.bad:focus{box-shadow:0 0 0 4px rgba(181,83,15,.16)}
+input[type=number]{-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=date]{padding-left:44px;padding-right:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%230E6B5C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M3 10h18'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 13px center;background-size:22px;text-align:right}
+input[type=date]::-webkit-date-and-time-value{text-align:right;margin:0;min-height:1.4em}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;left:0;top:0;width:100%;height:100%;cursor:pointer}
+input[type=date]{position:relative}
+select{padding-left:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230E6B5C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:20px;cursor:pointer}
+textarea{height:auto;min-height:96px;padding:12px 14px;line-height:1.7;resize:vertical}
+input[type=password]{letter-spacing:.2em;text-align:center}
+.grid{gap:14px 12px;align-items:start}
+.btns>button,.btns>.fbtn{flex:1 1 150px;padding:0 10px;font-size:15px;min-height:48px;line-height:1.3;text-align:center}
+.panel{padding:16px}
+
+/* iOS: توسيط قيمة التاريخ رأسياً */
+input[type=date]{display:flex;align-items:center;justify-content:flex-start;line-height:1.2;padding-top:0;padding-bottom:0;-webkit-min-logical-height:50px}
+input[type=date]::-webkit-date-and-time-value{display:block;width:100%;height:auto;margin:0;padding:0;line-height:1.2;text-align:right}
+input[type=date]::-webkit-datetime-edit{padding:0;line-height:1.2;text-align:right}
+input[type=date]::-webkit-datetime-edit-fields-wrapper{padding:0}
+select{line-height:1.2;padding-top:0;padding-bottom:0;text-align-last:right}
 </style>
 </head>
 <body>
@@ -119,7 +146,7 @@ input.bad,select.bad{border-color:#B5530F;background:#FFF4EC}button:disabled{opa
  <section id="v-soon" hidden><div class="panel" style="text-align:center;padding:36px 16px"><svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="#B28A2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg><h2 id="soonT" style="font-size:22px;color:#064A37;margin:10px 0 4px"></h2><div style="font-size:32px;font-weight:800;color:#B28A2E">قريباً</div><p class="hint" style="font-size:15px">هذه الصفحة قيد الإعداد وستتوفر في التحديثات القادمة.</p></div></section>
  <section id="v-plan" hidden>
   <div class="panel"><h2>خطة تحسين التعليم عن بُعد</h2><div class="hint">تُبنى الخطة من التقرير الأسبوعي: مؤشرات، فجوات، مشكلات، حلول، متابعة تنفيذ، وقياس أثر.</div>
-   <div class="grid" style="margin-top:10px"><label>أسبوع التحليل (أي يوم داخله)<input type="date" id="plWeek"></label><label>مدة الخطة<select id="plDur"><option value="2">أسبوعان</option><option value="4" selected>٤ أسابيع</option><option value="6">٦ أسابيع</option><option value="8">٨ أسابيع</option></select></label></div></div>
+   <div class="grid" style="margin-top:10px"><label>أسبوع التحليل<input type="date" id="plWeek"></label><label>مدة الخطة<select id="plDur"><option value="2">أسبوعان</option><option value="4" selected>٤ أسابيع</option><option value="6">٦ أسابيع</option><option value="8">٨ أسابيع</option></select></label></div></div>
   <div class="panel"><h2>١. فحص الوضع قبل الخطة</h2>
    <label>المشكلة الرئيسية<textarea id="plProblem"></textarea></label>
    <label style="margin-top:10px">الجمهور المستهدف<textarea id="plAud"></textarea></label>
@@ -155,7 +182,7 @@ input.bad,select.bad{border-color:#B5530F;background:#FFF4EC}button:disabled{opa
    <label>عدد المعلمين<input id="tTotal" type="number" min="0" inputmode="numeric"></label>
    <label>المعلمون الحاضرون<input id="tPresent" type="number" min="0" inputmode="numeric"></label>
    <label>إعداد<input id="prep"></label>
-   <label>مدير المدرسة<input id="principal"></label><label>عدد الواجبات (المعلمون)<input id="hw" type="number" min="0" inputmode="numeric"></label><label>عدد الإثراءات (المعلمون)<input id="enr" type="number" min="0" inputmode="numeric"></label><label>تفعيل صفحات الشواهد<select id="evOn"><option value="0">متوقف</option><option value="1">مفعّل</option></select></label><label>قسم التدريب (ضمن صفحات الشواهد)<select id="trOn"><option value="0">مخفي</option><option value="1">ظاهر</option></select></label><label id="trLWrap" hidden>عدد حصص التدريب المنفذة<input id="trLessons" type="number" min="0" inputmode="numeric"></label>
+   <label>مدير المدرسة<input id="principal"></label><label>عدد الواجبات (المعلمون)<input id="hw" type="number" min="0" inputmode="numeric"></label><label>عدد الإثراءات (المعلمون)<input id="enr" type="number" min="0" inputmode="numeric"></label><label>تفعيل صفحات الشواهد<select id="evOn"><option value="0">متوقف</option><option value="1">مفعّل</option></select></label><label>قسم التدريب في الشواهد<select id="trOn"><option value="0">مخفي</option><option value="1">ظاهر</option></select></label><label id="trLWrap" hidden>عدد حصص التدريب المنفذة<input id="trLessons" type="number" min="0" inputmode="numeric"></label>
   </div>
   <div class="hint" id="msg" role="status"></div>
   <div class="hint">الغائبون ونسبة الحضور تُحسب تلقائياً. يُحوَّل التاريخ تلقائياً إلى الهجري (أم القرى) ويُحدَّد اليوم، ويمكنك تغيير اليوم يدوياً بعد ذلك.</div>
