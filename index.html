@@ -170,9 +170,10 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#0A8A87;box-shado
 .hd:after{content:"";position:absolute;z-index:2;right:22px;left:22px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#4ADE80,#C1B489)}
 .hd .logo.has{background:#fff;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
 .hd .dv{width:2px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.7),transparent)}
-.hd small{color:#E4F6EE;font-weight:500;letter-spacing:.2px}
-.hd h1{text-shadow:0 1px 2px rgba(0,0,0,.2)}
-.hd .sn{display:inline-block;margin-top:8px;background:#fff;color:#4A1FB8;border-radius:999px;padding:3px 20px 5px;font-size:23px!important;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.hd small{color:#E4F6EE;font-weight:500;letter-spacing:0}
+.hd h1{letter-spacing:0}
+.hd>div:last-child{flex:1;min-width:0}
+.hd .sn{display:block;white-space:nowrap;margin-top:6px;color:#fff;font-size:26px!important;font-weight:800;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -539,6 +540,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 Object.assign(IC,{home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',log:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',stats:'<path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/>',week:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h2M14 14h2"/>',month:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',plan:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',sup:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',test:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'});
 {const m={daily:'doc',log:'log',stats:'stats',week:'week',month:'month',evid:'img',plan:'plan',sdaily:'doc',slog:'log',sstats:'stats',sweek:'week'};
  document.querySelectorAll('#nav button,#snav button').forEach(b=>{b.insertAdjacentHTML('afterbegin',ic(m[b.dataset.t],20));b.setAttribute('aria-label',b.textContent)});}
+
+/* اسم المدرسة في سطر واحد بحجم متكيّف */
+{let _ft=0;const fitSn=()=>{_ft=0;document.querySelectorAll('.hd .sn').forEach(e=>{if(!e.clientWidth)return;let z=26;e.style.setProperty('font-size',z+'px','important');while(e.scrollWidth>e.clientWidth+1&&z>11){z-=1;e.style.setProperty('font-size',z+'px','important')}})};
+ new MutationObserver(()=>{if(!_ft)_ft=setTimeout(fitSn,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSn);window.fitSn=fitSn}
 drawAppHd();tab('home');
 
 try{localStorage.removeItem('madrasati_sup_v1');sessionStorage.removeItem('supok')}catch(e){}
