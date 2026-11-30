@@ -414,7 +414,7 @@ function wkPages(d,ws,we,rng,hd){
   'توثيق الشواهد أسبوعياً، واستمرار المتابعة الإشرافية.'].filter(Boolean);
  const sum='سار التعليم عن بعد عبر منصة مدرستي في '+esc(S.school)+' خلال الأسبوع من '+esc(rng)+' بصورة منتظمة؛ إذ نُفذت '+ar(Lt)+' حصة متزامنة في '+ar(n)+' من الأيام المسجلة، وبلغ متوسط حضور الطلاب '+f1(Pw)+'٪ ومتوسط حضور المعلمين '+f1(TPw)+'٪، فيما بلغ مجموع غياب الطلاب '+ar(a)+' طالب-يوم. '+(n>1?'وكان أعلى حضور يوم '+esc(d[ib].day)+' ('+f1(P[ib])+'٪) وأدناه يوم '+esc(d[iw].day)+' ('+f1(P[iw])+'٪). ':'')+'وأنجز المعلمون '+ar(hw)+' واجباً و'+ar(en)+' إثراءً'+(tr?' و'+ar(tr)+' حصة تدريب':'')+'، ما يستدعي '+(low||a?'تركيز المتابعة على الأيام والطلاب الأقل حضوراً مع الحفاظ على وتيرة التنفيذ.':'الحفاظ على هذا المستوى من الانتظام.');
  pages.push(SH('المؤشرات والتوصيات')+'<div class="card"><div class="sec">أبرز المؤشرات</div><ul style="font-size:16px;line-height:1.7">'+ind.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="card rec"><div class="sec">أبرز التوصيات</div><ul style="font-size:16px;line-height:1.7">'+rec.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="card"><div class="sec">خلاصة التقرير</div><div style="font-size:17px;line-height:1.9">'+sum+'</div></div>'+
-  '<div class="card" style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto"><div><div style="font-size:15px;color:#5B6770">مدير المدرسة</div><div style="font-size:20px;font-weight:800;color:#12365F">'+esc(S.principal)+'</div></div><div style="width:220px;text-align:center"><div style="border-bottom:2px solid #12365F;height:40px"></div><div style="font-size:15px;color:#5B6770;margin-top:4px">التوقيع</div></div></div>');
+  sigBlock());
  return pages}
 function drawWeek(){
  const wi=document.getElementById('wStart');
@@ -423,7 +423,7 @@ function drawWeek(){
  const hd=hdr('<span style="display:block;font-size:18px;white-space:nowrap">التقرير الأسبوعي للتعليم عن بُعد عبر منصة مدرستي في</span><span class="sn" style="font-size:24px">'+esc(S.school)+'</span>');
  const pages=d.length?wkPages(d,ws,we,rng,hd):[hd+'<div class="strip"><div class="chip">الأسبوع من <b style="font-size:19px">'+esc(rng)+'</b></div></div><div class="card" style="font-size:18px;line-height:1.8">لا توجد تقارير محفوظة لهذا الأسبوع. احفظ تقاريرك اليومية من تبويب «التقرير اليومي» أولاً.</div>'];
  document.getElementById('wkWrap').innerHTML='<div id="wkBox" style="position:relative;margin:0 auto"><div class="p multi" id="wkSheet" style="transform-origin:0 0">'+pgWrapG(pages,'إعداد: '+S.prep,'مدير المدرسة: '+S.principal)+'</div></div>';
- const sh=document.getElementById('wkSheet');autoFit(sh);fitWk();if(document.fonts)document.fonts.ready.then(()=>{autoFit(sh);fitWk()})}
+ const sh=document.getElementById('wkSheet');if(d.length)addChips(sh,weekChips(ws,d));autoFit(sh);fitWk();if(document.fonts)document.fonts.ready.then(()=>{autoFit(sh);fitWk()})}
 function fitWk(){fitBox('wkBox','wkSheet')}
 addEventListener('resize',fitWk);
 document.getElementById('wStart').addEventListener('input',drawWeek);
@@ -487,7 +487,7 @@ function drawPages(){
  const P=f1(pct),TP=f1(tpct),L=num(S.lessons),D=esc(ar(S.date)),ab=cnt(a,'طالب واحد','طالبان','طلاب','طالباً'),AP=f1(t?100-pct:0),pages=[];
  const C=2*Math.PI*62,len=C*pct/100,chk='<circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-7"/>';
  pages.push(hdr('التعليم عن بُعد عبر منصة مدرستي في<span class="sn" style="font-size:25px">'+esc(S.school)+'</span>')+
- '<div class="strip"><div class="chip">اليوم <b>'+esc(S.day)+'</b></div><div class="chip">التاريخ <b>'+D+' هـ</b></div><div class="chip big">الحصص المتزامنة <b>'+ar(L)+'</b><span class="u">حصة</span></div></div>'+
+ '<div class="strip"><div class="chip">اليوم <b>'+esc(S.day)+'</b></div><div class="chip">التاريخ <b>'+D+' هـ</b></div><div class="chip big">الحصص المتزامنة <b>'+ar(L)+'</b><span class="u">حصة</span></div></div>'+dayChips(pct)+
  '<div><div class="sec">المؤشرات الرئيسية</div><div class="kpis">'+
  '<div class="k">'+ICN('#12365F','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')+'<b style="color:#12365F">'+ar(t)+'</b><span>عدد الطلاب</span></div>'+
  '<div class="k">'+ICN('#0E6B5C',chk)+'<b style="color:#0E6B5C">'+ar(p)+'</b><span>الحاضرون</span></div>'+
@@ -504,10 +504,10 @@ function drawPages(){
  const cur=Object.assign({},S,{id:S.gdate||'9999'}),d=R.filter(r=>r.id!==cur.id).concat([cur]).sort(byId).slice(-7);
  const sum='نُفّذت يوم '+esc(S.day)+' '+D+' هـ عدد '+ar(L)+' حصة متزامنة عبر منصة مدرستي، بحضور '+ar(p)+' طالباً من أصل '+ar(t)+' بنسبة '+P+'٪، وحضور '+ar(tp)+' من '+ar(tt)+' معلماً بنسبة '+TP+'٪، '+(a?'مع غياب '+ab+' فقط':'دون تسجيل أي غياب بين الطلاب')+'. وبلغ عدد الواجبات '+ar(num(S.hw))+' وعدد الإثراءات '+ar(num(S.enr))+'.';
  pages.push(SH('التحليل والمؤشرات')+
- '<div class="card"><div class="sec">اتجاه نسبة حضور الطلاب</div>'+(d.length>1?chart(d):'<p style="font-size:17px;color:#5B6770;line-height:1.8">يظهر الرسم البياني عند وجود تقريرين على الأقل. احفظ تقاريرك اليومية في السجل ليتشكل الاتجاه.</p>')+'</div>'+
+ '<div class="card"><div class="sec">اتجاه نسبة حضور الطلاب</div>'+(d.length>1?'<div style="width:82%;margin:0 auto">'+chart(d)+'</div>':'<p style="font-size:17px;color:#5B6770;line-height:1.8">يظهر الرسم البياني عند وجود تقريرين على الأقل. احفظ تقاريرك اليومية في السجل ليتشكل الاتجاه.</p>')+'</div>'+
  '<div class="row"><div class="card" style="flex:1"><div class="sec">أبرز المؤشرات</div><ul><li>حضور الطلاب '+P+'٪ ('+ar(p)+' من '+ar(t)+' طالباً)</li><li>حضور المعلمين '+TP+'٪ ('+ar(tp)+' من '+ar(tt)+')</li><li>'+ar(L)+' حصة متزامنة عبر منصة مدرستي</li><li>'+(a?'الغياب: '+ab+' ('+AP+'٪)':'لا يوجد غياب بين الطلاب')+'</li><li>'+ar(num(S.hw))+' واجبات و'+ar(num(S.enr))+' إثراءات من المعلمين</li></ul></div>'+
  '<div class="card rec" style="flex:1"><div class="sec">أبرز التوصيات</div><ul><li>'+(a?'متابعة الطلاب الغائبين والتواصل مع أولياء أمورهم':'الحفاظ على مستوى الحضور المرتفع')+'</li><li>تعزيز التفاعل داخل الحصص المتزامنة</li><li>توثيق الشواهد أسبوعياً</li><li>استمرار المتابعة الإشرافية</li></ul></div></div>'+
- '<div class="card"><div class="sec">خلاصة التقرير</div><div style="font-size:18px;line-height:1.9">'+sum+'</div></div>');
+ '<div class="card"><div class="sec">خلاصة التقرير</div><div style="font-size:16.5px;line-height:1.75">'+sum+'</div></div>'+sigBlock());
  if(S.evOn==='1'||S.evOn===1){
   evPage(pages);
  }
@@ -969,20 +969,21 @@ function mPages(d,a,b,hd){
  const p4=SH('المؤشرات والتوصيات')+'<div class="card"><div class="sec">أبرز المؤشرات</div><ul style="font-size:16px;line-height:1.7">'+ind.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'+
   (pg?'<div class="card"><div class="sec">مقارنة بالفترة السابقة</div>'+mBar([['الفترة الحالية',g.A,f1(g.A)+'٪'],['الفترة السابقة',pg.A,f1(pg.A)+'٪']],pcol,80)+'</div>':'')+
   '<div class="card rec"><div class="sec">أبرز التوصيات</div><ul style="font-size:16px;line-height:1.7">'+rec.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="card"><div class="sec">خلاصة التقرير</div><div style="font-size:17px;line-height:1.9">'+sum+'</div></div>'+
-  '<div class="card" style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto"><div><div style="font-size:15px;color:#5B6770">مدير المدرسة</div><div style="font-size:20px;font-weight:800;color:#12365F">'+esc(S.principal)+'</div></div><div style="width:220px;text-align:center"><div style="border-bottom:2px solid #12365F;height:40px"></div><div style="font-size:15px;color:#5B6770;margin-top:4px">التوقيع</div></div></div>';
+  sigBlock();
  return[p1,p2,p3,p4]}
 function drawMonth(){const a=gE('mFrom').value,b=gE('mTo').value;if(!a||!b||a>b){gE('mWrap').innerHTML='';return}
  const d=R.filter(r=>r.id>=a&&r.id<=b).sort(byId);
  const hd=hdr('<span style="display:block;font-size:18px;white-space:nowrap">التقرير الشهري للتعليم عن بُعد عبر منصة مدرستي في</span><span class="sn" style="font-size:24px">'+esc(S.school)+'</span>');
  const pages=d.length?mPages(d,a,b,hd):[hd+'<div class="card" style="font-size:18px;line-height:1.8">لا توجد تقارير محفوظة في هذه الفترة. احفظ تقاريرك اليومية أولاً.</div>'];
  gE('mWrap').innerHTML='<div id="mBox" style="position:relative;margin:0 auto"><div class="p multi" id="mSheet" style="transform-origin:0 0">'+pgWrapG(pages,'إعداد: '+S.prep,'مدير المدرسة: '+S.principal)+'</div></div>';
- const sh=gE('mSheet');autoFit(sh);fitBox('mBox','mSheet');if(document.fonts)document.fonts.ready.then(()=>{autoFit(sh);fitBox('mBox','mSheet')})}
+ const sh=gE('mSheet');if(d.length)addChips(sh,monthChips(a,b,d));autoFit(sh);fitBox('mBox','mSheet');if(document.fonts)document.fonts.ready.then(()=>{autoFit(sh);fitBox('mBox','mSheet')})}
 const mX=k=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE('mTo').value))return exportPgs(gE('mSheet'),k,'تقرير-شهري-'+a,'mmsg');say('mmsg','لا توجد تقارير في هذه الفترة.')};
 gE('mPdf').onclick=()=>mX('pdf');gE('mPng').onclick=()=>mX('png');
 gE('shM').onclick=()=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE('mTo').value))shareRun(()=>exportPgs(gE('mSheet'),'pdf','تقرير-شهري-'+a,'mmsg'),'mmsg');else say('mmsg','لا توجد تقارير في هذه الفترة.')};
 
 /* ===== جديد الموقع ===== */
 const NEWS=[
+ {id:12,d:'٣٠ نوفمبر ٢٠٢٦',t:'تقارير أكثر شمولاً',x:'أُضيف إلى التقارير اليومية والأسبوعية والشهرية: مستوى الأداء (ممتاز / جيد / يحتاج متابعة)، ومقارنة الحضور بالفترة السابقة، وتاريخ إصدار التقرير.'},
  {id:11,d:'٣٠ نوفمبر ٢٠٢٦',t:'ملف الشواهد',x:'يجمع صور الشواهد والتدريب من تقاريرك في ملف A4 بغلاف وفهرس للأيام وصفحات معرض، لأي فترة، ويُحفظ PDF أو يُشارَك.'},
  {id:10,d:'٣٠ نوفمبر ٢٠٢٦',t:'الرؤى الذكية في الإحصائيات',x:'ملاحظات تُكتب تلقائياً: نسبة التوثيق، اتجاه الحضور، أضعف أيام الأسبوع، الأيام الأقل من ٩٥٪، وما ينقص من واجبات وشواهد.'},
  {id:9,d:'٣٠ نوفمبر ٢٠٢٦',t:'نسخ بيانات آخر تقرير وسلسلة الأيام',x:'زر في التقرير اليومي ينسخ أرقام آخر تقرير لتوفير الوقت، وبطاقة في الرئيسية تعرض عدد الأيام الدراسية المتتالية الموثّقة.'},
@@ -1051,6 +1052,23 @@ const eHas=()=>eItems(gE('eFrom').value,gE('eTo').value,gE('eKind').value).lengt
 gE('ePdf').onclick=()=>eHas()?exportPgs(gE('eSheet'),'pdf','ملف-الشواهد-'+gE('eFrom').value,'emsg'):say('emsg','لا توجد شواهد في هذه الفترة.');
 gE('ePng').onclick=()=>eHas()?exportPgs(gE('eSheet'),'png','ملف-الشواهد-'+gE('eFrom').value,'emsg'):say('emsg','لا توجد شواهد في هذه الفترة.');
 gE('shE').onclick=()=>eHas()?shareRun(()=>exportPgs(gE('eSheet'),'pdf','ملف-الشواهد-'+gE('eFrom').value,'emsg'),'emsg'):say('emsg','لا توجد شواهد في هذه الفترة.');
+
+/* ===== تحسينات إخراج التقارير ===== */
+function rate(v){return v>=97?{t:'ممتاز',c:'#0E6B5C',bg:'#DDF1EA'}:v>=95?{t:'جيد',c:'#8A6A12',bg:'#F4ECD3'}:{t:'يحتاج إلى متابعة',c:'#B5530F',bg:'#FBE7D8'}}
+function cmpTxt(cur,prev,lab){if(prev==null)return['لا توجد فترة سابقة للمقارنة','#5B6770'];const d=cur-prev;if(Math.abs(d)<0.05)return['مستقر مقارنة بـ'+lab,'#5B6770'];return[(d>0?'▲ ':'▼ ')+f1(Math.abs(d))+' نقطة عن '+lab,d>0?'#0E6B5C':'#B5530F']}
+function chipsRow(cur,prev,lab,extraL,extraV){const r=rate(cur),c=cmpTxt(cur,prev,lab),bx='flex:1;background:#fff;border:1px solid #D5DEDB;border-radius:14px;padding:6px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:62px';
+ return '<div class="chips3" style="display:flex;gap:8px;margin:4px 0">'+
+ '<div style="'+bx+'"><div style="font-size:12.5px;color:#5B6770">مستوى الأداء</div><div style="font-size:17px;font-weight:800;color:'+r.c+';background:'+r.bg+';border-radius:999px;padding:1px 10px;margin:3px auto 0">'+r.t+'</div></div>'+
+ '<div style="'+bx+'"><div style="font-size:12.5px;color:#5B6770">مقارنة الحضور</div><div style="font-size:14.5px;font-weight:800;color:'+c[1]+';margin-top:3px;line-height:1.35">'+c[0]+'</div></div>'+
+ '<div style="'+bx+'"><div style="font-size:12.5px;color:#5B6770">'+extraL+'</div><div style="font-size:17px;font-weight:800;color:#12365F;margin-top:3px">'+extraV+'</div></div></div>'}
+function dayChips(pct){try{const id=S.gdate||'9999',prev=[...R].filter(r=>r.id<id).sort(byId).pop(),ws=S.gdate?sunday(S.gdate):'',wk=R.filter(r=>r.id!==id&&r.id>=ws&&r.id<id).concat([S]),av=wk.reduce((a,r)=>a+pc(r),0)/wk.length;
+ return chipsRow(pct,prev?pc(prev):null,prev?'آخر تقرير ('+esc(prev.day)+')':'',  'متوسط الأسبوع حتى اليوم',f1(av)+'٪')}catch(e){return''}}
+function weekChips(ws,d){const cur=d.reduce((a,r)=>a+pc(r),0)/d.length,pv=R.filter(r=>r.id>=addD(ws,-7)&&r.id<ws);const prev=pv.length?pv.reduce((a,r)=>a+pc(r),0)/pv.length:null;
+ return chipsRow(cur,prev,'الأسبوع السابق','الأيام الموثّقة',ar(d.length)+' من ٥')}
+function monthChips(a,b,d){const cur=d.reduce((x,r)=>x+pc(r),0)/d.length,len=Math.round((new Date(b)-new Date(a))/864e5)+1,pv=R.filter(r=>r.id>=addD(a,-len)&&r.id<a);const prev=pv.length?pv.reduce((x,r)=>x+pc(r),0)/pv.length:null,ex=schoolDays(a,(b<todayG()?b:todayG()));
+ return chipsRow(cur,prev,'الفترة السابقة','نسبة التوثيق',f1(Math.min(100,d.length/Math.max(1,ex)*100))+'٪')}
+function addChips(sh,html){const st=sh.querySelector('.pg .strip');if(st)st.insertAdjacentHTML('afterend',html)}
+function sigBlock(){const t=todayG();return '<div style="text-align:center;font-size:13.5px;color:#5B6770;margin-top:auto;padding-top:6px">تاريخ إصدار التقرير: '+hij(t)+' هـ الموافق '+ar(t.replace(/-/g,'/'))+' م</div>'}
 
 render();
 </script>
