@@ -127,6 +127,7 @@ input[type=date]::-webkit-date-and-time-value{display:block;width:100%;height:au
 input[type=date]::-webkit-datetime-edit{padding:0;line-height:1.2;text-align:right}
 input[type=date]::-webkit-datetime-edit-fields-wrapper{padding:0}
 select{line-height:1.2;padding-top:0;padding-bottom:0;text-align-last:right}
+.pg>.sigd+.pf{margin-top:0}
 </style>
 </head>
 <body>
@@ -1068,7 +1069,7 @@ function weekChips(ws,d){const cur=d.reduce((a,r)=>a+pc(r),0)/d.length,pv=R.filt
 function monthChips(a,b,d){const cur=d.reduce((x,r)=>x+pc(r),0)/d.length,len=Math.round((new Date(b)-new Date(a))/864e5)+1,pv=R.filter(r=>r.id>=addD(a,-len)&&r.id<a);const prev=pv.length?pv.reduce((x,r)=>x+pc(r),0)/pv.length:null,ex=schoolDays(a,(b<todayG()?b:todayG()));
  return chipsRow(cur,prev,'الفترة السابقة','نسبة التوثيق',f1(Math.min(100,d.length/Math.max(1,ex)*100))+'٪')}
 function addChips(sh,html){const st=sh.querySelector('.pg .strip');if(st)st.insertAdjacentHTML('afterend',html)}
-function sigBlock(){const t=todayG();return '<div style="text-align:center;font-size:13.5px;color:#5B6770;margin-top:auto;padding-top:6px">تاريخ إصدار التقرير: '+hij(t)+' هـ الموافق '+ar(t.replace(/-/g,'/'))+' م</div>'}
+function sigBlock(){const t=todayG();return '<div class="sigd" style="text-align:center;font-size:13.5px;color:#5B6770;margin-top:auto;padding:6px 0 8px">تاريخ إصدار التقرير: '+hij(t)+' هـ الموافق '+ar(t.replace(/-/g,'/'))+' م</div>'}
 
 render();
 </script>
