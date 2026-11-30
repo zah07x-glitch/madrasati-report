@@ -159,6 +159,20 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#0A8A87;box-shado
 #nav button svg,#snav button svg{width:20px;height:20px;flex:none;pointer-events:none}
 #nav button.on,#snav button.on{background:#057A4D;color:#fff;box-shadow:0 2px 6px rgba(5,122,77,.35)}
 #nav button:not(.on):hover,#snav button:not(.on):hover{background:#EAF3F0;color:#15445A}
+
+/* ترويسة التقارير بألوان إعلان مدرستي */
+.hd{position:relative;overflow:hidden;background:linear-gradient(120deg,#5B1FD1 0%,#4A33B8 38%,#12917D 72%,#0BA76A 100%);border-radius:22px;padding:16px 22px;min-height:136px;box-shadow:0 4px 14px rgba(91,31,209,.25)}
+.hd>*{position:relative;z-index:2}
+.hd i.d1,.hd i.d2,.hd i.d3{position:absolute;z-index:1;display:block}
+.hd i.d1{left:-34px;top:-30px;width:110px;height:110px;border-radius:18px;transform:rotate(28deg);background:linear-gradient(135deg,rgba(11,167,106,.85),rgba(255,255,255,.12))}
+.hd i.d2{left:-52px;bottom:-62px;width:130px;height:130px;border-radius:18px;transform:rotate(28deg);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(91,31,209,.1))}
+.hd i.d3{right:-40px;bottom:-46px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hd:after{content:"";position:absolute;z-index:2;right:22px;left:22px;bottom:0;height:4px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#4ADE80,#C1B489)}
+.hd .logo.has{background:#fff;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.hd .dv{width:2px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.7),transparent)}
+.hd small{color:#E4F6EE;font-weight:500;letter-spacing:.2px}
+.hd h1{text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.hd .sn{display:inline-block;margin-top:8px;background:#fff;color:#4A1FB8;border-radius:999px;padding:3px 20px 5px;font-size:23px!important;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -422,7 +436,7 @@ function drawStats(){
  o.insertAdjacentHTML('afterbegin',insHtml(d,a,b));
 }
 ['sFrom','sTo'].forEach(i=>document.getElementById(i).addEventListener('input',drawStats));
-const hdr=t=>'<div class="hd"><div class="logo'+(LOGO?' has':'')+'">'+(LOGO?'<div class="li" style="background-image:url('+LOGO+');background-size:contain"></div>':'شعار الوزارة')+'</div><div class="dv"></div><div><small>'+esc(S.dept)+'<br>'+esc(S.sector)+'</small><h1 style="font-size:22px">'+t+'</h1></div></div>';
+const hdr=t=>'<div class="hd"><i class="d1"></i><i class="d2"></i><i class="d3"></i><div class="logo'+(LOGO?' has':'')+'">'+(LOGO?'<div class="li" style="background-image:url('+LOGO+');background-size:contain"></div>':'شعار الوزارة')+'</div><div class="dv"></div><div><small>'+esc(S.dept)+'<br>'+esc(S.sector)+'</small><h1 style="font-size:22px">'+t+'</h1></div></div>';
 function vbars(lab,vals,col,max,fmt,HH){
  const W=340,H=HH||176,P=14,B=30,n=lab.length,gw=(W-2*P)/n,bw=Math.min(40,gw*0.68);
  let o='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;display:block" font-family="Tajawal"><line x1="'+P+'" x2="'+(W-P)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="#9DB1AB"/>';
