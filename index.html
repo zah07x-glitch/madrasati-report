@@ -238,8 +238,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="panel"><h2>الخطط المحفوظة</h2><div id="plSaved"></div></div>
   <div id="plWrap" style="overflow-x:auto"></div>
  </section>
- <section id="v-supgate" hidden><div class="panel" style="max-width:420px;margin:20px auto;text-align:center"><h2>قسم المشرف</h2><p class="hint">أدخل كلمة المرور للدخول.</p><input id="supPw" type="password" inputmode="numeric" autocomplete="off" style="text-align:center;margin:8px 0"><div class="btns" style="justify-content:center"><button id="supGo">دخول</button></div><div class="hint" id="supErr" role="alert"></div></div></section>
- <nav id="snav" hidden><button data-t="sdaily" class="on">التقرير اليومي</button><button data-t="slog">السجل</button><button data-t="sstats">الإحصائيات</button><button data-t="sweek">التقرير الأسبوعي</button></nav>
+ <section id="v-scl" hidden>
+ <div class="panel"><h2>ربط المدارس بالسحابة</h2><div class="hint" id="aState">أدخل مفتاح المشرف للاتصال بالسحابة (مرة واحدة على هذا الجهاز).</div><div class="grid" id="aKeyBox" style="grid-template-columns:1fr"><label>مفتاح المشرف<input id="aKey" type="password" dir="ltr" autocomplete="off"></label></div><div class="btns"><button id="aConn">اتصال بالسحابة</button></div><div class="hint" id="aMsg"></div></div>
+ <div class="panel" id="aSchPanel" hidden><h2>المدارس المرتبطة</h2><div class="grid"><label>اسم المدرسة<input id="aName"></label><label>الاسم المختصر (للرسوم)<input id="aShort"></label><label>مدير المدرسة<input id="aPrin"></label></div><div class="btns"><button id="aAdd">+ إضافة مدرسة وتوليد رمز</button></div><div id="aList"></div></div>
+ <div class="panel" id="aPullPanel" hidden><h2>سحب بيانات المدارس</h2><div class="grid"><label>اليوم<input type="date" id="aDate"></label></div><div class="btns"><button id="aDay">سحب بيانات اليوم</button><button class="sec2" id="aWeek">سحب الأسبوع كاملاً</button></div><div id="aStat"></div></div>
+</section>
+<section id="v-supgate" hidden><div class="panel" style="max-width:420px;margin:20px auto;text-align:center"><h2>قسم المشرف</h2><p class="hint">أدخل كلمة المرور للدخول.</p><input id="supPw" type="password" inputmode="numeric" autocomplete="off" style="text-align:center;margin:8px 0"><div class="btns" style="justify-content:center"><button id="supGo">دخول</button></div><div class="hint" id="supErr" role="alert"></div></div></section>
+ <nav id="snav" hidden><button data-t="sdaily" class="on">التقرير اليومي</button><button data-t="slog">السجل</button><button data-t="sstats">الإحصائيات</button><button data-t="sweek">التقرير الأسبوعي</button><button data-t="scl">المدارس المرتبطة</button></nav>
  <section id="v-sdaily" hidden>
   <div class="panel"><h2>بيانات التقرير اليومي للمشرف</h2><div class="grid"><label>التاريخ<input type="date" id="sdDate"><span id="sdHij" style="font-weight:700;color:#15445A"></span></label><label>اليوم<select id="sdDay"><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option></select></label><label>المشرف العام<input id="sdSup"></label></div><label style="margin-top:10px">ملاحظة (اختيارية)<textarea id="sdNotes"></textarea></label><div class="hint">القيم المعبأة مسبقاً مأخوذة من الملف الذي أرسلته، عدّلها أو أفرغها بزر «تقرير جديد».</div></div>
   <div id="sdSchools"></div>
@@ -302,6 +307,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  <section id="v-evid" hidden><div class="panel"><h2>ملف الشواهد</h2><div class="hint">يجمع صور الشواهد والتدريب من تقاريرك المحفوظة في ملف A4 جاهز للإرسال أو الأرشفة.</div><div class="grid"><label>من تاريخ<input type="date" id="eFrom"></label><label>إلى تاريخ<input type="date" id="eTo"></label><label>نوع الشواهد<select id="eKind"><option value="all">الشواهد والتدريب</option><option value="ev">الشواهد فقط</option><option value="tr">التدريب فقط</option></select></label></div><div class="btns"><button class="sec2" id="eWeek">هذا الأسبوع</button><button class="sec2" id="eMon">هذا الشهر</button><button class="sec2" id="eAll">كل الفترة</button></div><div class="btns"><button id="ePdf">حفظ PDF</button><button class="sec2" id="ePng">حفظ PNG</button><button class="sec2" id="shE">مشاركة PDF</button></div><div class="hint" id="emsg" role="status"></div></div><div id="eWrap" style="overflow-x:auto"></div></section>
  <section id="v-set" hidden>
   <div class="panel"><h2>الإعدادات والأهداف</h2><div class="grid"><label>الحضور المستهدف (٪)<input type="number" id="cfgT" min="50" max="100" inputmode="numeric"></label><label>غلاف التقارير<select id="cfgCv"><option value="1">مفعّل</option><option value="0">متوقف</option></select></label></div><div class="hint">تُستخدم لتقييم مستوى الأداء في التقارير: «ممتاز» عند المستهدف + ٢ فأكثر، و«جيد» عند المستهدف، وما دونه «يحتاج إلى متابعة».</div><div class="hint" id="cfgMsg" role="status"></div></div>
+  <div class="panel" id="clPanel"><h2>الربط مع المشرف</h2><div class="hint" id="clState"></div><div class="grid" style="grid-template-columns:1fr"><label>رمز المدرسة<input id="clCode" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="text-align:center;letter-spacing:0"></label></div><div class="btns"><button id="clLink">ربط المدرسة</button><button class="sec2" id="clPushAll" hidden>رفع كل التقارير المحفوظة</button><button class="sec2" id="clUnlink" hidden>فك الربط</button></div><div class="hint" id="clMsg"></div></div>
   <div class="panel"><h2>أيام الإجازة والتعطيل</h2><div class="grid"><label>من تاريخ<input type="date" id="hA"></label><label>إلى تاريخ<input type="date" id="hB"></label><label>السبب<input id="hW" placeholder="مثال: إجازة منتصف الفصل"></label></div><div class="btns"><button id="hAdd">إضافة إجازة</button></div><div id="hList" style="margin-top:10px"></div><div class="hint">لا تُحسب أيام الإجازة ضمن الأيام الناقصة، ولا تقطع سلسلة الأيام الموثّقة.</div></div>
   <div class="panel"><h2>النسخ الاحتياطي</h2><div id="bkInfo" style="font-size:15px;line-height:1.8"></div><div class="btns"><button class="sec2" id="bkGo">فتح السجل لتصدير نسخة</button></div></div>
  </section>
@@ -416,14 +422,14 @@ const f1=n=>ar(n.toFixed(1)).replace('.','٫');
 const byId=(a,b)=>a.id.localeCompare(b.id);
 const addD=(g,n)=>{const d=new Date(g+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const sunday=g=>addD(g,-new Date(g+'T12:00:00').getDay());
-function tab(n){const SV=['sdaily','slog','sstats','sweek'];if(SV.includes(n)&&!unlocked)n='supgate';
+function tab(n){const SV=['sdaily','slog','sstats','sweek','scl'];if(SV.includes(n)&&!unlocked)n='supgate';
  for(const v of ['home','soon','supgate','daily','log','stats','week','month','evid','plan','set'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
  document.getElementById('nav').hidden=!['daily','log','stats','week','month','evid','plan'].includes(n);document.getElementById('snav').hidden=!SV.includes(n);
  document.getElementById('back').hidden=n==='home';window.scrollTo(0,0);
  document.querySelectorAll('#nav button,#snav button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
  document.querySelectorAll('#nav button.on,#snav button.on').forEach(b=>{const nv=b.parentNode;if(nv.scrollWidth>nv.clientWidth)nv.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-(nv.getBoundingClientRect().left+nv.clientWidth/2)});
- if(n==='daily')fit();if(n==='log')drawLog();if(n==='stats')drawStats();if(n==='week')drawWeek();if(n==='plan')plInit();if(n==='month')mInit();if(n==='evid')eInit();if(n==='set')setInit();if(n==='home')drawHomeDash();
- if(n==='sdaily')sdInit();if(n==='slog')slDraw();if(n==='sstats')ssDraw();if(n==='sweek')swDraw()}
+ if(n==='daily')fit();if(n==='log')drawLog();if(n==='stats')drawStats();if(n==='week')drawWeek();if(n==='plan')plInit();if(n==='month')mInit();if(n==='evid')eInit();if(n==='set'){setInit();clInit()}if(n==='home')drawHomeDash();
+ if(n==='sdaily')sdInit();if(n==='slog')slDraw();if(n==='sstats')ssDraw();if(n==='sweek')swDraw();if(n==='scl')aInit()}
 document.getElementById('snav').addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&b.dataset.t;if(t)tab(t)});
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&b.dataset.t;if(t)tab(t)});
 async function getDl(){return window.claude?await claude.use('downloads'):{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}}
@@ -433,6 +439,7 @@ document.getElementById('saveRep').onclick=()=>{if(missing().length){msg('أكم
  const i=R.findIndex(r=>r.id===rec.id),upd=i>=0;if(upd)R[i]=rec;else R.push(rec);
  if(!saveR()){rec.ev=[];if(saveR())msg('حُفظ التقرير بدون الصور لامتلاء مساحة المتصفح.');else msg('تعذّر الحفظ: مساحة المتصفح ممتلئة.');return}
  msg(upd?'تم تحديث التقرير المحفوظ لهذا التاريخ.':'تم حفظ التقرير في السجل.');
+ try{cloudPushRec(rec)}catch(e){}
 };
 function drawLog(){
  const a=[...R].sort(byId).reverse();
@@ -569,7 +576,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 /* أيقونات القوائم + القائمة الجانبية */
 Object.assign(IC,{home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',log:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',stats:'<path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/>',week:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h2M14 14h2"/>',month:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',plan:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',sup:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',test:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'});
-{const m={daily:'doc',log:'log',stats:'stats',week:'week',month:'month',evid:'img',plan:'plan',sdaily:'doc',slog:'log',sstats:'stats',sweek:'week'};
+{const m={daily:'doc',log:'log',stats:'stats',week:'week',month:'month',evid:'img',plan:'plan',sdaily:'doc',slog:'log',sstats:'stats',sweek:'week',scl:'sup'};
  document.querySelectorAll('#nav button,#snav button').forEach(b=>{b.insertAdjacentHTML('afterbegin',ic(m[b.dataset.t],20));b.setAttribute('aria-label',b.textContent)});}
 
 /* اسم المدرسة في سطر واحد بحجم متكيّف */
@@ -606,6 +613,7 @@ Object.assign(IC,{home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-
   if(need)tm=setTimeout(covAll,0)};
  new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
 }
+
 drawAppHd();tab('home');
 
 try{localStorage.removeItem('madrasati_sup_v1');sessionStorage.removeItem('supok')}catch(e){}
@@ -1138,6 +1146,7 @@ gE('shM').onclick=()=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE(
 
 /* ===== جديد الموقع ===== */
 const NEWS=[
+ {id:16,d:'١ ديسمبر ٢٠٢٦',t:'ربط المدارس بقسم المشرف',x:'كل مدرسة تربط موقعها برمز خاص بها فيُرفع تقريرها اليومي تلقائياً عند الحفظ، ويستطيع المشرف سحب بيانات كل المدارس إلى تقريره اليومي والأسبوعي بضغطة واحدة.'},
  {id:15,d:'٣٠ نوفمبر ٢٠٢٦',t:'تفاصيل إضافية في التقرير اليومي',x:'حقول اختيارية جديدة: أسباب غياب الطلاب (مرض، ظروف أسرية، تقنية، بلا عذر)، مستوى التفاعل، المشكلات التقنية، إنجاز اليوم، والملاحظات والمعوقات. تظهر في صفحة مستقلة بالتقرير مع رسم بياني لأسباب الغياب.'},
  {id:14,d:'٣٠ نوفمبر ٢٠٢٦',t:'قسم المشرف: ترتيب المدارس والتنبيهات',x:'صفحة جديدة في تقرير المشرف تعرض ترتيب المدارس بالميداليات ومستوى كل مدرسة والتغير عن التقرير السابق، مع تنبيهات تلقائية وحقل لإجراء المتابعة وملاحظة المشرف لكل مدرسة.'},
  {id:13,d:'٣٠ نوفمبر ٢٠٢٦',t:'الإعدادات والأهداف + تقويم الشهر',x:'قسم جديد لتحديد نسبة الحضور المستهدفة وتسجيل أيام الإجازة، وتقويم شهري ملوّن في الرئيسية يبيّن الأيام الموثّقة والناقصة، وتذكير بالنسخ الاحتياطي.'},
@@ -1287,6 +1296,57 @@ function svRankPage(sc,r,nm){const tg=+CFG.target||95,pr=svPrev(r),by=[...sc].so
  '<div style="font-size:12.5px;color:#4F6B77;margin:-4px 2px 0">التغير: مقارنة بنسبة حضور المدرسة في آخر تقرير مشرف محفوظ'+(pr?' ('+esc(gfmt(pr.gdate))+')':' (لا يوجد تقرير سابق)')+'، بالنقاط المئوية.</div>'+
  '<div class="card" style="border-right:5px solid '+(al.length?'#C23B3B':'#057A4D')+'"><div class="sec" style="color:'+(al.length?'#C23B3B':'#057A4D')+'">'+(al.length?'تنبيهات تستدعي المتابعة':'لا توجد تنبيهات')+'</div>'+(al.length?'<ul style="font-size:15.5px;line-height:1.7">'+al.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<div style="font-size:16px">جميع المدارس ضمن النسبة المستهدفة وبياناتها مكتملة.</div>')+'</div>'+
  (fu.length?'<div class="card" style="padding:0;overflow:hidden"><div class="sec" style="padding:10px 14px 0">إجراءات ومتابعات المشرف</div><table class="mt" style="font-size:14.5px"><tr><th>المدرسة</th><th>إجراء المتابعة</th><th>ملاحظة المشرف</th></tr>'+fu.map(x=>'<tr><td style="text-align:right;font-weight:700">'+esc(x.short||x.name)+'</td><td>'+esc(x.fu||'—')+'</td><td style="text-align:right">'+esc(x.note||'—')+'</td></tr>').join('')+'</table></div>':'')}
+
+/* ===== الربط السحابي (Firebase) ===== */
+const FBC={apiKey:"AIzaSyCFtUQOaPm5AYkjU0Akomx_Q2rhj0mxgKs",authDomain:"madrasati-reports.firebaseapp.com",projectId:"madrasati-reports",storageBucket:"madrasati-reports.firebasestorage.app",messagingSenderId:"381022297281",appId:"1:381022297281:web:f639f372863e83ef5e8840"};
+let FBX=null;
+async function fb(){if(FBX)return FBX;const B='https://www.gstatic.com/firebasejs/10.14.1/';
+ const [A,U,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+ const app=A.initializeApp(FBC),auth=U.getAuth(app);await auth.authStateReady();if(!auth.currentUser)await U.signInAnonymously(auth);
+ FBX={db:F.getFirestore(app),fs:F,uid:auth.currentUser.uid};return FBX}
+const cErr=e=>{const c=e&&e.code||'';return c.includes('permission')?'لا تملك صلاحية (تأكد من الرمز/المفتاح وقواعد الحماية).':c.includes('unavailable')||c.includes('network')?'لا يوجد اتصال بالإنترنت.':c.includes('operation-not-allowed')||c.includes('configuration')?'فعّل الدخول المجهول (Anonymous) في Firebase.':'تعذّر الاتصال بالسحابة.'};
+const nrmC=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4})(?=.)/g,'$1-');
+const genC=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(12));return nrmC([...r].map(x=>a[x%a.length]).join(''))};
+/* جهة المدرسة */
+const CLK='madrasati_cloud';
+const cloudCfg=()=>{try{return JSON.parse(localStorage.getItem(CLK)||'null')}catch(e){return null}};
+const rowOf=r=>({gdate:r.id||r.gdate,day:r.day||'',date:r.date||'',lessons:r.lessons||'',total:r.total||'',present:r.present||'',tTotal:r.tTotal||'',tPresent:r.tPresent||'',hw:r.hw||'',enr:r.enr||'',trL:r.trLessons||'',saved:Date.now()});
+async function cloudPushRec(rec){const L=cloudCfg();if(!L)return;try{const f=await fb();await f.fs.setDoc(f.fs.doc(f.db,'schools',L.code,'reports',rec.id),rowOf(rec));msg('تم حفظ التقرير ورفعه للمشرف.')}catch(e){msg('حُفظ التقرير على الجهاز، وتعذّر رفعه: '+cErr(e))}}
+function clInit(){const L=cloudCfg();gE('clState').textContent=L?'المدرسة مرتبطة: '+L.name+'. يُرفع كل تقرير تحفظه تلقائياً إلى المشرف.':'المدرسة غير مرتبطة. أدخل الرمز الذي زوّدتك به الإدارة.';gE('clCode').value=L?L.code:'';gE('clCode').disabled=!!L;gE('clLink').hidden=!!L;gE('clUnlink').hidden=!L;gE('clPushAll').hidden=!L}
+gE('clLink').onclick=async()=>{const c=nrmC(gE('clCode').value);if(c.length<14){say('clMsg','أدخل الرمز كاملاً.');return}say('clMsg','جارٍ التحقق…');
+ try{const f=await fb(),d=await f.fs.getDoc(f.fs.doc(f.db,'schools',c));if(!d.exists()){say('clMsg','الرمز غير صحيح.');return}
+  localStorage.setItem(CLK,JSON.stringify({code:c,name:d.data().name||''}));say('clMsg','تم الربط بنجاح.');clInit()}catch(e){say('clMsg',cErr(e))}};
+gE('clUnlink').onclick=()=>{if(!confirm('فك ربط المدرسة بالمشرف؟ تبقى تقاريرك على الجهاز.'))return;try{localStorage.removeItem(CLK)}catch(e){}say('clMsg','تم فك الربط.');clInit()};
+gE('clPushAll').onclick=async()=>{const L=cloudCfg();if(!L)return;say('clMsg','جارٍ الرفع…');try{const f=await fb();for(const r of R)await f.fs.setDoc(f.fs.doc(f.db,'schools',L.code,'reports',r.id),rowOf(r));say('clMsg','تم رفع '+ar(R.length)+' تقرير.')}catch(e){say('clMsg',cErr(e))}};
+/* جهة المشرف */
+const AK='madrasati_adminkey';let ASCH=[];
+const rd=(f,p)=>f.fs.getDoc(f.fs.doc(f.db,...p));
+async function aConnect(key){const f=await fb();await f.fs.setDoc(f.fs.doc(f.db,'admins',f.uid),{k:key});await aLoad();try{localStorage.setItem(AK,'1')}catch(e){}}
+async function aLoad(){const f=await fb(),q=await f.fs.getDocs(f.fs.collection(f.db,'schools'));ASCH=q.docs.map(d=>Object.assign({code:d.id},d.data())).sort((a,b)=>(a.order||0)-(b.order||0));aDraw()}
+function aDraw(){gE('aSchPanel').hidden=gE('aPullPanel').hidden=false;gE('aKeyBox').hidden=true;gE('aConn').hidden=true;gE('aState').textContent='متصل بالسحابة. عدد المدارس المرتبطة: '+ar(ASCH.length)+'.';
+ gE('aList').innerHTML=ASCH.length?ASCH.map(x=>'<div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px"><div style="flex:1;min-width:150px"><b>'+esc(x.name)+'</b><div dir="ltr" style="font-family:monospace;font-size:17px;color:#057A4D;text-align:right;margin-top:4px">'+x.code+'</div></div><button class="sec2" data-ac="'+x.code+'">نسخ رسالة الرمز</button><button class="sec2" data-ad="'+x.code+'">حذف</button></div>').join(''):'<div class="hint">لا توجد مدارس بعد. أضف مدرسة لتوليد رمزها.</div>'}
+async function aInit(){const d=gE('aDate');if(!d.value)d.value=new Date().toISOString().slice(0,10);
+ let k=0;try{k=localStorage.getItem(AK)}catch(e){}if(k&&!ASCH.length&&gE('aSchPanel').hidden){try{await aLoad()}catch(e){}}}
+gE('aConn').onclick=async()=>{const k=gE('aKey').value.trim();if(!k){say('aMsg','أدخل مفتاح المشرف.');return}say('aMsg','جارٍ الاتصال…');try{await aConnect(k);say('aMsg','')}catch(e){say('aMsg',cErr(e))}};
+gE('aAdd').onclick=async()=>{const n=gE('aName').value.trim();if(!n){say('aMsg','اكتب اسم المدرسة.');return}const code=genC();
+ try{const f=await fb();await f.fs.setDoc(f.fs.doc(f.db,'schools',code),{name:n,short:gE('aShort').value.trim()||n,principal:gE('aPrin').value.trim(),order:Date.now()});['aName','aShort','aPrin'].forEach(i=>gE(i).value='');await aLoad();say('aMsg','تمت إضافة المدرسة. انسخ رسالة الرمز وأرسلها لها.')}catch(e){say('aMsg',cErr(e))}};
+gE('aList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ac){const x=ASCH.find(q=>q.code===b.dataset.ac),t='رمز ربط مدرسة '+x.name+' بقسم المشرف:\n'+x.code+'\nأدخله في موقع التقارير من: الإعدادات ← الربط مع المشرف.';try{await navigator.clipboard.writeText(t);say('aMsg','تم نسخ الرسالة.')}catch(er){prompt('انسخ الرسالة:',t)}}
+ else if(b.dataset.ad){const x=ASCH.find(q=>q.code===b.dataset.ad);if(!confirm('حذف «'+x.name+'» من الربط؟ سيتوقف رفعها (تبقى بياناتها المرفوعة).'))return;try{const f=await fb();await f.fs.deleteDoc(f.fs.doc(f.db,'schools',x.code));await aLoad()}catch(er){say('aMsg',cErr(er))}}});
+async function aGetDay(date){const f=await fb(),got=[],miss=[];
+ for(const x of ASCH){try{const d=await rd(f,['schools',x.code,'reports',date]);if(d.exists()){const r=d.data();got.push(mk([x.name,x.short,x.principal,r.tTotal,r.tPresent,r.total,r.present,r.lessons,r.hw,r.enr,r.trL]))}else miss.push(x.name)}catch(e){miss.push(x.name)}}
+ return{got,miss}}
+function aRec(date,g){const old=SVR.find(r=>r.gdate===date),rec=old?JSON.parse(JSON.stringify(old)):{id:date,gdate:date,day:DAYS[new Date(date+'T12:00:00').getDay()],date:hij(date),sup:SD.sup||'',notes:'',schools:[]};
+ g.got.forEach(n=>{const i=rec.schools.findIndex(x=>x.name===n.name);if(i>=0)Object.assign(rec.schools[i],{tTotal:n.tTotal,tPresent:n.tPresent,total:n.total,present:n.present,lessons:n.lessons,hw:n.hw,enr:n.enr,trL:n.trL});else rec.schools.push(n)});
+ rec.schools=rec.schools.filter(x=>g.got.some(n=>n.name===x.name)||!ASCH.some(a=>a.name===x.name));
+ const ms=g.miss.length?'لم تُرفع بيانات: '+g.miss.join('، '):'';rec.notes=(rec.notes||'').split('\n').filter(l=>!l.startsWith('لم تُرفع بيانات')).concat(ms?[ms]:[]).filter(Boolean).join('\n');return rec}
+const aSt=(d,g)=>'<div class="card" style="margin-top:8px"><b>'+gfmt(d)+'</b> — رفعت '+ar(g.got.length)+' من '+ar(g.got.length+g.miss.length)+(g.miss.length?'<div class="hint">لم ترفع: '+esc(g.miss.join('، '))+'</div>':'')+'</div>';
+gE('aDay').onclick=async()=>{const d=gE('aDate').value;if(!d)return;gE('aStat').innerHTML='<div class="hint">جارٍ السحب…</div>';
+ try{const g=await aGetDay(d);gE('aStat').innerHTML=aSt(d,g);if(!g.got.length)return;SD=aRec(d,g);sdChanged();tab('sdaily');say('sdMsg','تم سحب بيانات المدارس. راجعها ثم احفظ التقرير.')}catch(e){gE('aStat').innerHTML='<div class="hint">'+cErr(e)+'</div>'}};
+gE('aWeek').onclick=async()=>{const d=gE('aDate').value;if(!d)return;const ws=sunday(d);let h='',n=0;gE('aStat').innerHTML='<div class="hint">جارٍ سحب الأسبوع…</div>';
+ try{for(let i=0;i<5;i++){const dt=addD(ws,i),g=await aGetDay(dt);h+=aSt(dt,g);if(!g.got.length)continue;const rec=aRec(dt,g),j=SVR.findIndex(r=>r.gdate===dt);if(j>=0)SVR[j]=rec;else SVR.push(rec);n++}
+  svSave();gE('aStat').innerHTML=h+'<div class="btns"><button id="aOpenW">فتح التقرير الأسبوعي</button></div>';
+  gE('aOpenW').onclick=()=>{gE('swStart').value=ws;tab('sweek')}}catch(e){gE('aStat').innerHTML='<div class="hint">'+cErr(e)+'</div>'}};
 
 render();
 </script>
