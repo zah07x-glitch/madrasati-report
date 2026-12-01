@@ -424,7 +424,7 @@ const f1=n=>ar(n.toFixed(1)).replace('.','٫');
 const byId=(a,b)=>a.id.localeCompare(b.id);
 const addD=(g,n)=>{const d=new Date(g+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const sunday=g=>addD(g,-new Date(g+'T12:00:00').getDay());
-function tab(n){const SV=['sdaily','slog','sstats','sweek','smon','scl'];if(SV.includes(n)&&!unlocked)n='supgate';
+function tab(n){const SV=['sdaily','slog','sstats','sweek','smon','scl'];if(!SV.includes(n)&&n!=='supgate')unlocked=false;if(SV.includes(n)&&!unlocked)n='supgate';
  for(const v of ['home','soon','supgate','daily','log','stats','week','month','evid','plan','set'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
  document.getElementById('nav').hidden=!['daily','log','stats','week','month','evid','plan'].includes(n);document.getElementById('snav').hidden=!SV.includes(n);
  document.getElementById('back').hidden=n==='home';window.scrollTo(0,0);
@@ -730,11 +730,11 @@ function updateReq(){
 REQ.map(x=>x[0]).concat(['trLessons']).forEach(k=>{const el=document.getElementById(k);if(!el)return;el.required=true;const l=el.closest('label');if(l&&l.firstChild&&l.firstChild.nodeType===3&&!l.firstChild.textContent.includes('*'))l.firstChild.textContent+=' *'});
 {const _r3=render;render=function(){_r3();updateReq()}}
 
-var unlocked=false;try{unlocked=sessionStorage.getItem('supok')==='1'}catch(e){}
+var unlocked=false;try{sessionStorage.removeItem('supok')}catch(e){}
 const SHASH='b56e59e3e3ea61711b844fd3410e00ee164ed39b78807a2ec6fc6ac136240940',SK='madrasati_sv_v1',DK='madrasati_sd_v1';
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function tryPw(){const v=document.getElementById('supPw').value.trim();let ok;try{ok=(await sha(v))===SHASH}catch(e){ok=v==='0708'}
- if(ok){unlocked=true;try{sessionStorage.setItem('supok','1')}catch(e){}document.getElementById('supPw').value='';say('supErr','');tab('sdaily')}else say('supErr','كلمة المرور غير صحيحة.')}
+ if(ok){unlocked=true;document.getElementById('supPw').value='';say('supErr','');tab('sdaily')}else say('supErr','كلمة المرور غير صحيحة.')}
 document.getElementById('supGo').onclick=tryPw;document.getElementById('supPw').addEventListener('keydown',e=>{if(e.key==='Enter')tryPw()});
 const SEEDV=[['ابتدائية زيد بن الخطاب','زيد بن الخطاب','حسن يحيى النجار',39,39,689,670,121,35,35,''],['ابتدائية الفاروق وابتدائية الإمام الترمذي','الفاروق / الترمذي','توفيق سالم الديبان',42,42,622,606,108,'','',''],['ابتدائية أبي بكر الصديق ومتوسطة عقبة بن نافع','أبو بكر / عقبة','خالد بن عبدالله دراج',36,36,541,536,100,66,22,12],['ابتدائية ومتوسطة الإمام مسلم','الإمام مسلم','المهنا أحمد الأمير',34,34,654,636,111,38,23,2],['ابتدائية الحسن بن الهيثم','الحسن بن الهيثم','علي بن محمد حكمي',29,29,435,411,72,12,12,''],['ابتدائية الإمام أبو حنيفة بالمهدج','أبو حنيفة بالمهدج','عثمان محمد مسملي',21,21,177,168,56,38,55,'']];
 const mk=a=>({name:a[0],short:a[1],principal:a[2],tTotal:a[3],tPresent:a[4],total:a[5],present:a[6],lessons:a[7],hw:a[8],enr:a[9],trL:a[10],fu:'',note:'',ev:[],tr:[]});
