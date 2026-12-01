@@ -424,7 +424,7 @@ const f1=n=>ar(n.toFixed(1)).replace('.','٫');
 const byId=(a,b)=>a.id.localeCompare(b.id);
 const addD=(g,n)=>{const d=new Date(g+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const sunday=g=>addD(g,-new Date(g+'T12:00:00').getDay());
-function tab(n){const SV=['sdaily','slog','sstats','sweek','smon','scl'];if(!SV.includes(n)&&n!=='supgate')unlocked=false;if(SV.includes(n)&&!unlocked)n='supgate';
+function tab(n){const SV=['sdaily','slog','sstats','sweek','smon','scl'];if(!SV.includes(n)&&n!=='supgate'){unlocked=false;try{aReset()}catch(e){}}if(SV.includes(n)&&!unlocked)n='supgate';
  for(const v of ['home','soon','supgate','daily','log','stats','week','month','evid','plan','set'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
  document.getElementById('nav').hidden=!['daily','log','stats','week','month','evid','plan'].includes(n);document.getElementById('snav').hidden=!SV.includes(n);
  document.getElementById('back').hidden=n==='home';window.scrollTo(0,0);
@@ -1334,13 +1334,15 @@ gE('clPushAll').onclick=async()=>{const L=cloudCfg();if(!L)return;say('clMsg','�
 /* جهة المشرف */
 const AK='madrasati_adminkey';let ASCH=[];
 const rd=(f,p)=>f.fs.getDoc(f.fs.doc(f.db,...p));
-async function aConnect(key){const f=await fb();await f.fs.setDoc(f.fs.doc(f.db,'admins',f.uid),{k:key});await aLoad();try{localStorage.setItem(AK,'1')}catch(e){}}
+async function aConnect(key){const f=await fb();await f.fs.setDoc(f.fs.doc(f.db,'admins',f.uid),{k:key});await aLoad()}
 async function aLoad(){const f=await fb(),q=await f.fs.getDocs(f.fs.collection(f.db,'schools'));ASCH=q.docs.map(d=>Object.assign({code:d.id},d.data())).sort((a,b)=>(a.order||0)-(b.order||0));aDraw()}
 function aDraw(){gE('aSchPanel').hidden=gE('aPullPanel').hidden=gE('aTodayPanel').hidden=false;aStatus();gE('aKeyBox').hidden=true;gE('aConn').hidden=true;gE('aState').textContent='متصل بالسحابة. عدد المدارس المرتبطة: '+ar(ASCH.length)+'.';
  gE('aList').innerHTML=ASCH.length?ASCH.map(x=>'<div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px"><div style="flex:1;min-width:150px"><b>'+esc(x.name)+'</b><div dir="ltr" style="font-family:monospace;font-size:17px;color:#057A4D;text-align:right;margin-top:4px">'+x.code+'</div></div><button class="sec2" data-ac="'+x.code+'">نسخ رسالة الرمز</button><button class="sec2" data-ad="'+x.code+'">حذف</button></div>').join(''):'<div class="hint">لا توجد مدارس بعد. أضف مدرسة لتوليد رمزها.</div>'}
 async function aInit(){const d=gE('aDate');if(!d.value)d.value=todayG();try{gE('aDead').value=localStorage.getItem('madrasati_dead')||'10:00'}catch(e){}
- let k=0;try{k=localStorage.getItem(AK)}catch(e){}if(k&&!ASCH.length&&gE('aSchPanel').hidden){try{await aLoad()}catch(e){}}}
-gE('aConn').onclick=async()=>{const k=gE('aKey').value.trim();if(!k){say('aMsg','أدخل مفتاح المشرف.');return}say('aMsg','جارٍ الاتصال…');try{await aConnect(k);say('aMsg','')}catch(e){say('aMsg',cErr(e))}};
+}
+function aReset(){ASCH=[];['aSchPanel','aPullPanel','aTodayPanel'].forEach(i=>{const e=gE(i);if(e)e.hidden=true});gE('aKeyBox').hidden=false;gE('aConn').hidden=false;gE('aKey').value='';gE('aState').textContent='أدخل مفتاح المشرف للاتصال بالسحابة.';say('aMsg','');gE('aList').innerHTML='';gE('aToday').innerHTML=''}
+gE('aKey').addEventListener('keydown',e=>{if(e.key==='Enter')gE('aConn').click()});
+gE('aConn').onclick=async()=>{const k=gE('aKey').value.trim();if(!k){say('aMsg','أدخل مفتاح المشرف.');return}say('aMsg','جارٍ الاتصال…');try{await aConnect(k);gE('aKey').value='';say('aMsg','')}catch(e){const c=e&&e.code||'';say('aMsg',c.includes('permission')?'مفتاح المشرف غير صحيح.':cErr(e))}};
 gE('aAdd').onclick=async()=>{const n=gE('aName').value.trim();if(!n){say('aMsg','اكتب اسم المدرسة.');return}const code=genC();
  try{const f=await fb();await f.fs.setDoc(f.fs.doc(f.db,'schools',code),{name:n,short:gE('aShort').value.trim()||n,principal:gE('aPrin').value.trim(),order:Date.now()});['aName','aShort','aPrin'].forEach(i=>gE(i).value='');await aLoad();say('aMsg','تمت إضافة المدرسة. انسخ رسالة الرمز وأرسلها لها.')}catch(e){say('aMsg',cErr(e))}};
 gE('aList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
