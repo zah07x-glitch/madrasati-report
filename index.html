@@ -205,6 +205,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cv .bt{position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,#07A869 0 25%,#3D7EB9 25% 50%,#0DA9A6 50% 75%,#C1B489 75% 100%)}
 @media print{.pg.cv{box-shadow:none}}
 #cfgT,#cfgCv{height:52px;box-sizing:border-box}
+
+@media (hover:hover) and (pointer:fine){#nav,#snav{scrollbar-width:thin;scrollbar-color:#9FB7C3 transparent;padding-bottom:10px;cursor:grab}#nav::-webkit-scrollbar,#snav::-webkit-scrollbar{display:block;height:7px}#nav::-webkit-scrollbar-thumb,#snav::-webkit-scrollbar-thumb{background:#9FB7C3;border-radius:6px}#nav.dg,#snav.dg{cursor:grabbing}}
 </style>
 </head>
 <body>
@@ -1422,6 +1424,15 @@ gE('smPdf').onclick=()=>smx('pdf');gE('smPng').onclick=()=>smx('png');gE('shSm')
 gE('smPull').onclick=async()=>{const a=gE('smFrom').value,b=gE('smTo').value;if(!a||!b||a>b){say('smMsg','اختر الفترة.');return}if(!ASCH.length){try{await aLoad()}catch(e){}}if(!ASCH.length){say('smMsg','اتصل بالسحابة وأضف المدارس من «المدارس المرتبطة» أولاً.');return}
  let d=a,k=0,tot=0;try{while(d<=b&&tot<45){const dow=new Date(d+'T12:00:00').getDay();if(dow!==5&&dow!==6){say('smMsg','جارٍ سحب '+gfmt(d)+'…');const g=await aGetDay(d,false);if(g.got.length){const rec=aRec(d,g),j=SVR.findIndex(r=>r.gdate===d);if(j>=0)SVR[j]=rec;else SVR.push(rec);k++}}d=addD(d,1);tot++}
   svSave();say('smMsg','تم سحب '+ar(k)+' يوماً فيه بيانات.');smDraw()}catch(e){say('smMsg',cErr(e))}};
+
+/* تمرير شريط الأقسام بعجلة الفأرة والسحب */
+['nav','snav'].forEach(id=>{const nv=document.getElementById(id);if(!nv)return;
+ nv.addEventListener('wheel',e=>{if(nv.scrollWidth<=nv.clientWidth)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;nv.scrollLeft+=(getComputedStyle(nv).direction==='rtl'?-d:d);e.preventDefault()},{passive:false});
+ let down=0,x0=0,s0=0,moved=0;
+ nv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=1;moved=0;x0=e.clientX;s0=nv.scrollLeft});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){moved=1;nv.classList.add('dg')}if(moved)nv.scrollLeft=s0-dx});
+ addEventListener('pointerup',()=>{if(down){down=0;setTimeout(()=>nv.classList.remove('dg'),0)}});
+ nv.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=0}},true)});
 
 render();
 </script>
