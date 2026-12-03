@@ -313,7 +313,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="panel"><h2>الإعدادات والأهداف</h2><div class="grid"><label>الحضور المستهدف (٪)<input type="number" id="cfgT" min="50" max="100" inputmode="numeric"></label><label>غلاف التقارير<select id="cfgCv"><option value="1">مفعّل</option><option value="0">متوقف</option></select></label></div><div class="hint">تُستخدم لتقييم مستوى الأداء في التقارير: «ممتاز» عند المستهدف + ٢ فأكثر، و«جيد» عند المستهدف، وما دونه «يحتاج إلى متابعة».</div><div class="hint" id="cfgMsg" role="status"></div></div>
   <div class="panel" id="clPanel"><h2>الربط مع المشرف</h2><div class="hint" id="clState"></div><div class="grid" style="grid-template-columns:1fr"><label>رمز المدرسة<input id="clCode" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="text-align:center;letter-spacing:0"></label></div><div class="btns"><button id="clLink">ربط المدرسة</button><button class="sec2" id="clPushAll" hidden>رفع كل التقارير المحفوظة</button><button class="sec2" id="clUnlink" hidden>فك الربط</button></div><div class="hint" id="clMsg"></div></div>
   <div class="panel"><h2>أيام الإجازة والتعطيل</h2><div class="grid"><label>من تاريخ<input type="date" id="hA"></label><label>إلى تاريخ<input type="date" id="hB"></label><label>السبب<input id="hW" placeholder="مثال: إجازة منتصف الفصل"></label></div><div class="btns"><button id="hAdd">إضافة إجازة</button></div><div id="hList" style="margin-top:10px"></div><div class="hint">لا تُحسب أيام الإجازة ضمن الأيام الناقصة، ولا تقطع سلسلة الأيام الموثّقة.</div></div>
-  <div class="panel"><h2>النسخ الاحتياطي</h2><div id="bkInfo" style="font-size:15px;line-height:1.8"></div><div class="btns"><button class="sec2" id="bkGo">فتح السجل لتصدير نسخة</button></div></div>
+  <div class="panel"><h2>النسخ الاحتياطي</h2><div id="bkInfo" style="font-size:15px;line-height:1.8"></div><div class="btns"><button id="bkAll">نسخة احتياطية كاملة</button><label class="fbtn sec2">استعادة من نسخة<input id="bkRst" type="file" accept=".json,application/json"></label><button class="sec2" id="bkGo">نسخة التقارير اليومية فقط</button></div><div class="hint">النسخة الكاملة تضم التقارير اليومية، وبيانات المدرسة، وخطط التحسين، وسجل المشرف، والإعدادات والإجازات، وربط المدرسة بالمشرف. لا تتضمن كلمات المرور ولا مفتاح المشرف. الاستعادة تستبدل ما في هذا المتصفح بمحتوى النسخة.</div><div class="hint" id="bkMsg" role="status"></div></div>
  </section>
  <section id="v-week" hidden><div class="panel"><h2>التقرير الأسبوعي</h2><div class="grid"><label>أي يوم داخل الأسبوع<input type="date" id="wStart"></label></div><div class="btns"><button class="sec2" id="wPrev">الأسبوع السابق</button><button class="sec2" id="wNext">الأسبوع التالي</button><button id="wPdf">حفظ PDF</button><button class="sec2" id="wPng">حفظ PNG</button><button class="sec2" id="shW">مشاركة PDF</button></div><div class="hint" id="wmsg" role="status"></div></div><div id="wkWrap" style="overflow-x:auto"></div></section>
 </div>
@@ -1155,6 +1155,7 @@ gE('shM').onclick=()=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE(
 
 /* ===== جديد الموقع ===== */
 const NEWS=[
+ {id:18,d:'٤ ديسمبر ٢٠٢٦',t:'نسخة احتياطية كاملة واستعادة',x:'من الإعدادات يمكنك حفظ كل بيانات الموقع في ملف واحد (التقارير، خطط التحسين، سجل المشرف، الإعدادات) واستعادتها لاحقاً أو على جهاز آخر.'},
  {id:17,d:'١ ديسمبر ٢٠٢٦',t:'متابعة رفع المدارس والمقارنة الشهرية',x:'لوحة تعرض المدارس التي رفعت تقريرها اليوم ومن لم ترفع مع تنبيه بموعد تحدده، وسحب الصور والتفاصيل الإضافية من المدارس، وتقرير شهري يقارن المدارس بالأسابيع.'},
  {id:16,d:'١ ديسمبر ٢٠٢٦',t:'ربط المدارس بقسم المشرف',x:'كل مدرسة تربط موقعها برمز خاص بها فيُرفع تقريرها اليومي تلقائياً عند الحفظ، ويستطيع المشرف سحب بيانات كل المدارس إلى تقريره اليومي والأسبوعي بضغطة واحدة.'},
  {id:15,d:'٣٠ نوفمبر ٢٠٢٦',t:'تفاصيل إضافية في التقرير اليومي',x:'حقول اختيارية جديدة: أسباب غياب الطلاب (مرض، ظروف أسرية، تقنية، بلا عذر)، مستوى التفاعل، المشكلات التقنية، إنجاز اليوم، والملاحظات والمعوقات. تظهر في صفحة مستقلة بالتقرير مع رسم بياني لأسباب الغياب.'},
@@ -1433,6 +1434,19 @@ gE('smPull').onclick=async()=>{const a=gE('smFrom').value,b=gE('smTo').value;if(
  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){moved=1;nv.classList.add('dg')}if(moved)nv.scrollLeft=s0-dx});
  addEventListener('pointerup',()=>{if(down){down=0;setTimeout(()=>nv.classList.remove('dg'),0)}});
  nv.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=0}},true)});
+
+/* ===== نسخة احتياطية كاملة ===== */
+{const SKIP=['madrasati_adminkey','madrasati_news_seen','madrasati_bk_at'],isK=k=>k&&k.indexOf('madrasati_')===0&&SKIP.indexOf(k)<0;
+ gE('bkAll').onclick=async()=>{try{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(isK(k))data[k]=localStorage.getItem(k)}
+  const n=Object.keys(data).length;if(!n){say('bkMsg','لا توجد بيانات محفوظة لتصديرها.');return}
+  const d=todayG(),dl=await getDl();await dl.save({filename:'نسخة-كاملة-مدرستي-'+d+'.json',data:new Blob([JSON.stringify({app:'madrasati',v:2,at:new Date().toISOString(),data})],{type:'application/json'})});
+  try{localStorage.setItem('madrasati_bk_at',String(Date.now()))}catch(e){}setInit();say('bkMsg','تم حفظ النسخة الكاملة ('+ar(n)+' عنصر). احتفظ بالملف في مكان آمن.')}catch(e){say('bkMsg','تعذّر حفظ النسخة.')}};
+ gE('bkRst').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const fr=new FileReader();
+  fr.onload=()=>{let j;try{j=JSON.parse(fr.result)}catch(x){}
+   if(!j||j.app!=='madrasati'||!j.data||typeof j.data!=='object'){say('bkMsg','الملف ليس نسخة كاملة صالحة. (نسخة التقارير اليومية تُستورد من سجل التقارير).');return}
+   const ks=Object.keys(j.data).filter(k=>isK(k)&&typeof j.data[k]==='string');if(!ks.length){say('bkMsg','النسخة فارغة.');return}
+   if(!confirm('ستُستبدل بيانات هذا المتصفح ببيانات النسخة ('+ks.length+' عنصر). هل تريد المتابعة؟'))return;
+   try{ks.forEach(k=>localStorage.setItem(k,j.data[k]));say('bkMsg','تمت الاستعادة. جارٍ إعادة تحميل الصفحة…');setTimeout(()=>location.reload(),700)}catch(x){say('bkMsg','تعذّرت الاستعادة: مساحة المتصفح غير كافية.')}};fr.readAsText(f)})}
 
 render();
 </script>
