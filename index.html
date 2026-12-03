@@ -313,7 +313,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="panel"><h2>الإعدادات والأهداف</h2><div class="grid"><label>الحضور المستهدف (٪)<input type="number" id="cfgT" min="50" max="100" inputmode="numeric"></label><label>غلاف التقارير<select id="cfgCv"><option value="1">مفعّل</option><option value="0">متوقف</option></select></label></div><div class="hint">تُستخدم لتقييم مستوى الأداء في التقارير: «ممتاز» عند المستهدف + ٢ فأكثر، و«جيد» عند المستهدف، وما دونه «يحتاج إلى متابعة».</div><div class="hint" id="cfgMsg" role="status"></div></div>
   <div class="panel" id="clPanel"><h2>الربط مع المشرف</h2><div class="hint" id="clState"></div><div class="grid" style="grid-template-columns:1fr"><label>رمز المدرسة<input id="clCode" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" style="text-align:center;letter-spacing:0"></label></div><div class="btns"><button id="clLink">ربط المدرسة</button><button class="sec2" id="clPushAll" hidden>رفع كل التقارير المحفوظة</button><button class="sec2" id="clUnlink" hidden>فك الربط</button></div><div class="hint" id="clMsg"></div></div>
   <div class="panel"><h2>أيام الإجازة والتعطيل</h2><div class="grid"><label>من تاريخ<input type="date" id="hA"></label><label>إلى تاريخ<input type="date" id="hB"></label><label>السبب<input id="hW" placeholder="مثال: إجازة منتصف الفصل"></label></div><div class="btns"><button id="hAdd">إضافة إجازة</button></div><div id="hList" style="margin-top:10px"></div><div class="hint">لا تُحسب أيام الإجازة ضمن الأيام الناقصة، ولا تقطع سلسلة الأيام الموثّقة.</div></div>
-  <div class="panel"><h2>النسخ الاحتياطي</h2><div id="bkInfo" style="font-size:15px;line-height:1.8"></div><div class="btns"><button id="bkAll">نسخة احتياطية كاملة</button><label class="fbtn sec2">استعادة من نسخة<input id="bkRst" type="file" accept=".json,application/json"></label><button class="sec2" id="bkGo">نسخة التقارير اليومية فقط</button></div><div class="hint">النسخة الكاملة تضم التقارير اليومية، وبيانات المدرسة، وخطط التحسين، وسجل المشرف، والإعدادات والإجازات، وربط المدرسة بالمشرف. لا تتضمن كلمات المرور ولا مفتاح المشرف. الاستعادة تستبدل ما في هذا المتصفح بمحتوى النسخة.</div><div class="hint" id="bkMsg" role="status"></div></div>
+  <div class="panel"><h2>النسخ الاحتياطي</h2><div id="bkInfo" style="font-size:15px;line-height:1.8"></div><div id="stInfo" style="font-size:15px;line-height:1.8;margin-top:6px"></div><div class="btns"><button class="sec2" id="sqBtn">تقليص حجم الصور المحفوظة</button></div><div class="hint" id="sqMsg" role="status"></div><div class="btns"><button id="bkAll">نسخة احتياطية كاملة</button><label class="fbtn sec2">استعادة من نسخة<input id="bkRst" type="file" accept=".json,application/json"></label><button class="sec2" id="bkGo">نسخة التقارير اليومية فقط</button></div><div class="hint">النسخة الكاملة تضم التقارير اليومية، وبيانات المدرسة، وخطط التحسين، وسجل المشرف، والإعدادات والإجازات، وربط المدرسة بالمشرف. لا تتضمن كلمات المرور ولا مفتاح المشرف. الاستعادة تستبدل ما في هذا المتصفح بمحتوى النسخة.</div><div class="hint" id="bkMsg" role="status"></div></div>
  </section>
  <section id="v-week" hidden><div class="panel"><h2>التقرير الأسبوعي</h2><div class="grid"><label>أي يوم داخل الأسبوع<input type="date" id="wStart"></label></div><div class="btns"><button class="sec2" id="wPrev">الأسبوع السابق</button><button class="sec2" id="wNext">الأسبوع التالي</button><button id="wPdf">حفظ PDF</button><button class="sec2" id="wPng">حفظ PNG</button><button class="sec2" id="shW">مشاركة PDF</button></div><div class="hint" id="wmsg" role="status"></div></div><div id="wkWrap" style="overflow-x:auto"></div></section>
 </div>
@@ -332,7 +332,7 @@ try{const r=localStorage.getItem('madrasati_v1');if(r)S=Object.assign({},DEF,JSO
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>Math.max(0,Math.floor(Number(v)||0));
-function save(){try{localStorage.setItem('madrasati_v1',JSON.stringify(S))}catch(e){try{localStorage.setItem('madrasati_v1',JSON.stringify(Object.assign({},S,{ev:[],logo:''})))}catch(e2){}}}
+function save(){try{localStorage.setItem('madrasati_v1',JSON.stringify(S))}catch(e){try{localStorage.setItem('madrasati_v1',JSON.stringify(Object.assign({},S,{ev:[],tr:[],logo:''})))}catch(e2){}if(!window.__sq){window.__sq=1;squeezeAll().then(()=>{window.__sq=0}).catch(()=>{window.__sq=0})}}}
 function cnt(n,one,two,few,many){return n==0?'':n==1?one:n==2?two:n<=10?ar(n)+' '+few:ar(n)+' '+many}
 function render(){
  const t=num(S.total),p=Math.min(num(S.present),t),a=t-p,pct=t?p/t*100:0;
@@ -383,7 +383,7 @@ for(const k of ['day','lessons','total','present','tTotal','tPresent','prep','pr
  el.addEventListener('change',()=>{if(['present','tPresent'].includes(k)){const m=num(S[k==='present'?'total':'tTotal']);if(num(S[k])>m){S[k]=m;el.value=m}}render();save()});
 }
 document.getElementById('gdate').addEventListener('input',e=>{const g=e.target.value;if(!g)return;S.gdate=g;const h=hij(g);if(h)S.date=h;S.day=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date(g+'T12:00:00').getDay()];document.getElementById('day').value=S.day;showH();save();render()});
-function shrink(file,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)}
+function shrink(file,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,Math.min(max,760)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)}
 document.getElementById('addEv').addEventListener('change',e=>{const fs=[...e.target.files];let d=0;fs.forEach(f=>shrink(f,900,u=>{S.ev.push({src:u,cap:'شاهد '+ar(S.ev.length+1)+' — '});if(++d===fs.length){S.evOn='1';document.getElementById('evOn').value='1';save();render()}}));e.target.value=''});
 document.getElementById('addLogo').addEventListener('change',e=>{const f=e.target.files[0];if(f)shrink(f,700,u=>{S.logo=u;save();render()});e.target.value=''});
 document.getElementById('sheet').addEventListener('click',e=>{const r=e.target.getAttribute('data-r');if(r!==null){S.ev.splice(+r,1);save();render()}});
@@ -437,11 +437,11 @@ function tab(n){const SV=['sdaily','slog','sstats','sweek','smon','scl'];if(!SV.
 document.getElementById('snav').addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&b.dataset.t;if(t)tab(t)});
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&b.dataset.t;if(t)tab(t)});
 async function getDl(){return window.claude?await claude.use('downloads'):{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}}
-document.getElementById('saveRep').onclick=()=>{if(missing().length){msg('أكمل جميع الحقول المطلوبة أولاً.');return}
+document.getElementById('saveRep').onclick=async()=>{if(missing().length){msg('أكمل جميع الحقول المطلوبة أولاً.');return}
  if(!S.gdate){msg('اختر التاريخ من التقويم أولاً.');return}
  const rec=JSON.parse(JSON.stringify(S));rec.id=S.gdate;rec.saved=Date.now();delete rec.logo;
  const i=R.findIndex(r=>r.id===rec.id),upd=i>=0;if(upd)R[i]=rec;else R.push(rec);
- if(!saveR()){rec.ev=[];if(saveR())msg('حُفظ التقرير بدون الصور لامتلاء مساحة المتصفح.');else msg('تعذّر الحفظ: مساحة المتصفح ممتلئة.');return}
+ if(!saveR()){msg('المساحة ممتلئة، جارٍ تقليص حجم الصور المحفوظة…');await squeezeAll();if(!saveR()){rec.ev=[];rec.tr=[];if(saveR())msg('حُفظ التقرير بدون الصور لأن مساحة المتصفح ممتلئة. صدّر نسخة احتياطية كاملة من الإعدادات ثم احذف تقارير قديمة.');else msg('تعذّر الحفظ: مساحة المتصفح ممتلئة. صدّر نسخة احتياطية ثم احذف تقارير قديمة.');return}}
  msg(upd?'تم تحديث التقرير المحفوظ لهذا التاريخ.':'تم حفظ التقرير في السجل.');
  try{cloudPushRec(rec)}catch(e){}
 };
@@ -1155,6 +1155,7 @@ gE('shM').onclick=()=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE(
 
 /* ===== جديد الموقع ===== */
 const NEWS=[
+ {id:19,d:'٤ ديسمبر ٢٠٢٦',t:'مؤشر المساحة وتقليص الصور',x:'في الإعدادات يظهر مقدار المساحة المستخدمة في المتصفح، وزر يقلّص حجم الصور المحفوظة لتوفير مساحة. ويُقلّص الموقع الصور تلقائياً عند الحفظ إذا امتلأت المساحة بدل حذفها.'},
  {id:18,d:'٤ ديسمبر ٢٠٢٦',t:'نسخة احتياطية كاملة واستعادة',x:'من الإعدادات يمكنك حفظ كل بيانات الموقع في ملف واحد (التقارير، خطط التحسين، سجل المشرف، الإعدادات) واستعادتها لاحقاً أو على جهاز آخر.'},
  {id:17,d:'١ ديسمبر ٢٠٢٦',t:'متابعة رفع المدارس والمقارنة الشهرية',x:'لوحة تعرض المدارس التي رفعت تقريرها اليوم ومن لم ترفع مع تنبيه بموعد تحدده، وسحب الصور والتفاصيل الإضافية من المدارس، وتقرير شهري يقارن المدارس بالأسابيع.'},
  {id:16,d:'١ ديسمبر ٢٠٢٦',t:'ربط المدارس بقسم المشرف',x:'كل مدرسة تربط موقعها برمز خاص بها فيُرفع تقريرها اليومي تلقائياً عند الحفظ، ويستطيع المشرف سحب بيانات كل المدارس إلى تقريره اليومي والأسبوعي بضغطة واحدة.'},
@@ -1283,7 +1284,7 @@ function calHtml(){const t=todayG(),f=t.slice(0,8)+'01',last=new Date(+t.slice(0
   rows+=r}
  return '<div style="margin-top:8px;background:#fff;border:1px solid #D5E0DE;border-radius:14px;padding:10px 12px"><div style="font-weight:800;color:#15445A;margin-bottom:6px">تقويم '+nm+'</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;direction:rtl">'+DN.slice(0,5).map(x=>'<div style="text-align:center;font-size:12px;color:#4F6B77;font-weight:700">'+x+'</div>').join('')+rows+'</div><div style="font-size:11.5px;color:#4F6B77;margin-top:6px"><span style="color:#057A4D">■</span> موثّق ≥ المستهدف <span style="color:#C1B489">■</span> جيد <span style="color:#C23B3B">■</span> أقل <span style="color:#E8A27A">■</span> ناقص (اضغط لإنشائه)</div></div>'}
 /* ===== صفحة الإعدادات ===== */
-function setInit(){gE('cfgT').value=CFG.target;gE('cfgCv').value=CFG.cover===0||CFG.cover==='0'?'0':'1';hDraw();let t=0;try{t=+localStorage.getItem('madrasati_bk_at')||0}catch(e){}
+function setInit(){try{stDraw()}catch(e){}gE('cfgT').value=CFG.target;gE('cfgCv').value=CFG.cover===0||CFG.cover==='0'?'0':'1';hDraw();let t=0;try{t=+localStorage.getItem('madrasati_bk_at')||0}catch(e){}
  gE('bkInfo').innerHTML='عدد التقارير المحفوظة: <b>'+ar(R.length)+'</b><br>آخر نسخة احتياطية: <b>'+(t?ar(new Date(t).toISOString().slice(0,10).replace(/-/g,'/')):'لم تُصدَّر بعد')+'</b>'}
 gE('cfgCv').addEventListener('input',e=>{CFG.cover=e.target.value;cfgSave();covAll();say('cfgMsg','تم حفظ خيار الغلاف.')});
 gE('cfgT').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>=50&&v<=100){CFG.target=v;cfgSave();say('cfgMsg','تم حفظ النسبة المستهدفة.')}else say('cfgMsg','أدخل رقماً بين ٥٠ و١٠٠.')});
@@ -1447,6 +1448,17 @@ gE('smPull').onclick=async()=>{const a=gE('smFrom').value,b=gE('smTo').value;if(
    const ks=Object.keys(j.data).filter(k=>isK(k)&&typeof j.data[k]==='string');if(!ks.length){say('bkMsg','النسخة فارغة.');return}
    if(!confirm('ستُستبدل بيانات هذا المتصفح ببيانات النسخة ('+ks.length+' عنصر). هل تريد المتابعة؟'))return;
    try{ks.forEach(k=>localStorage.setItem(k,j.data[k]));say('bkMsg','تمت الاستعادة. جارٍ إعادة تحميل الصفحة…');setTimeout(()=>location.reload(),700)}catch(x){say('bkMsg','تعذّرت الاستعادة: مساحة المتصفح غير كافية.')}};fr.readAsText(f)})}
+
+/* ===== مساحة التخزين وتقليص الصور ===== */
+const STLIM=5000000;
+const stUse=()=>{let t=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);t+=k.length+(localStorage.getItem(k)||'').length}}catch(e){}return t};
+const SQ=(src,m,q)=>new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const o=c.toDataURL('image/jpeg',q);r(o.length<src.length?o:src)};im.onerror=()=>r(src);im.src=src});
+async function squeezeAll(){const L=[];R.forEach(r=>{L.push(r.ev||[],r.tr||[])});L.push(S.ev||[],S.tr||[]);let n=0;
+ for(const l of L)for(const e of l)if(e&&e.src&&e.src.length>40000){const o=await SQ(e.src,600,.6);if(o.length<e.src.length*.9){e.src=o;n++}}
+ saveR();try{localStorage.setItem('madrasati_v1',JSON.stringify(S))}catch(e){}return n}
+function stDraw(){const u=stUse(),p=Math.min(100,Math.round(u/STLIM*100)),c=p>=85?'#C23B3B':p>=65?'#7A6A35':'#057A4D';
+ gE('stInfo').innerHTML='المساحة المستخدمة في المتصفح: <b style="color:'+c+'">'+ar(p)+'٪ تقريباً</b>'+(p>=65?' — اقتربت من الامتلاء، قلّص الصور أو صدّر نسخة احتياطية.':'')}
+gE('sqBtn').onclick=async()=>{const b=stUse();say('sqMsg','جارٍ التقليص…');try{const n=await squeezeAll(),a=stUse();say('sqMsg',n?'تم تقليص '+ar(n)+' صورة، وتوفّر '+ar(Math.max(0,Math.round((b-a)/b*100)))+'٪ من المساحة المستخدمة.':'لا توجد صور كبيرة تحتاج تقليصاً.');stDraw();try{drawLog()}catch(e){}}catch(e){say('sqMsg','تعذّر التقليص.')}};
 
 render();
 </script>
