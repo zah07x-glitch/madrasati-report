@@ -355,6 +355,7 @@ html[data-theme=dark] .app .hb.cfg{background:#1A3342!important;border-color:#3D
 .ct{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 auto}.ctr{display:inline-flex;flex-direction:row;direction:ltr;align-items:center;gap:5px;padding:4px 6px;border:0;background:none;text-decoration:none;color:#4F6B77;font-size:12.5px;font-weight:600;transition:background .15s}.ctr:hover{color:#15445A}.ctr .ci{display:flex;align-items:center;padding:0}.ctr .ci i{display:flex;align-items:center;color:#15445A}.ctr .ci svg{width:14px;height:14px}.ctr .ch{padding:0;display:inline}
 html[data-theme=dark] .ctr .ch,html[data-theme=dark] .ctr .ci i{color:#B8CBD3!important}
 html[data-theme=dark] .about{background:#16232B;border-color:#2C414D}html[data-theme=dark] .about h3,html[data-theme=dark] .abl b,html[data-theme=dark] .abc b,html[data-theme=dark] .abt,html[data-theme=dark] .ctr{color:#E6EEF1}html[data-theme=dark] .about p,html[data-theme=dark] .abl li,html[data-theme=dark] .abc{color:#9DB3BD}html[data-theme=dark] .abn{background:#1B2A33;color:#9DB3BD}
+.ep input.cap,.ph input.cap,.esec .ep input.cap{height:auto!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:4px 2px!important;margin-top:4px!important;line-height:1.5!important;text-align:center}
 </style>
 </head>
 <body>
@@ -896,13 +897,13 @@ document.getElementById('png').onclick=()=>exportDaily('png');
 function evPage(pages){
  const ev=S.ev||[],tr=S.tr||[],useTr=S.trOn==='1'||S.trOn===1,nE=Math.max(4,ev.length),nT=useTr?Math.max(4,tr.length):0,secs=useTr?2:1;
  const colsE=secs===1&&nE<=4?2:4,colsT=4,rows=Math.ceil(nE/colsE)+(useTr?Math.ceil(nT/colsT):0);
- const limit=Math.floor((860-secs*56-(useTr?52:0)-(secs-1)*16)/rows)-60;
+ const limit=Math.floor((884-secs*74-(useTr?56:0))/rows)-46;
  const ihOf=c=>Math.max(70,Math.min(limit,Math.floor(((702-14*(c-1))/c)*(c===2?0.8:1.15))));
  const fg=(list,kind,n,lab,ih)=>{let h='';for(let i=0;i<n;i++){const e=list[i];
   h+=e?'<div class="ep"><div class="eim" style="height:'+ih+'px;background-image:url('+e.src+')"></div><input class="cap" data-'+(kind?'ti':'i')+'="'+i+'" value="'+esc(e.cap)+'"><button class="x" data-'+(kind?'tr':'r')+'="'+i+'" aria-label="حذف الصورة">×</button></div>':'<div class="ep"><div class="eim empty" style="height:'+ih+'px">مساحة صورة</div><div class="capt">'+lab(i)+'</div></div>'}return h};
- const sec=(t,h,c,pre)=>'<div class="card esec"><div class="sec">'+t+'</div>'+(pre||'')+'<div class="eg" style="grid-template-columns:repeat('+c+',1fr)">'+h+'</div></div>';
- let h=sec('الشواهد',fg(ev,0,nE,i=>'شاهد '+ar(i+1)+' — '+EVL[i%4],ihOf(colsE)),colsE);
- if(useTr)h+=sec('التدريب في المنصة',fg(tr,1,nT,i=>'شاهد تدريب '+ar(i+1),ihOf(colsT)),colsT,'<div style="display:flex;align-items:center;gap:10px;background:#F7FAF9;border:1px solid #D5E0DE;border-radius:12px;padding:6px 14px;font-size:17px;font-weight:700;color:#15445A;margin-bottom:6px">عدد حصص التدريب المنفذة <b style="font-size:26px;color:#057A4D">'+ar(num(S.trLessons))+'</b></div>');
+ const sec=(t,h,c,pre,rn)=>'<div class="card esec" style="flex:'+rn+' 0 auto"><div class="sec">'+t+'</div>'+(pre||'')+'<div class="eg" style="grid-template-columns:repeat('+c+',1fr)">'+h+'</div></div>';
+ let h=sec('الشواهد',fg(ev,0,nE,i=>'شاهد '+ar(i+1)+' — '+EVL[i%4],ihOf(colsE)),colsE,'',Math.ceil(nE/colsE));
+ if(useTr)h+=sec('التدريب في المنصة',fg(tr,1,nT,i=>'شاهد تدريب '+ar(i+1),ihOf(colsT)),colsT,'<div style="display:flex;align-items:center;gap:10px;background:#F7FAF9;border:1px solid #D5E0DE;border-radius:12px;padding:6px 14px;font-size:17px;font-weight:700;color:#15445A;margin-bottom:6px">عدد حصص التدريب المنفذة <b style="font-size:26px;color:#057A4D">'+ar(num(S.trLessons))+'</b></div>',Math.ceil(nT/colsT));
  pages.push(SH(useTr?'الشواهد والتدريب':'الشواهد')+'<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:16px">'+h+'</div>');
 }
 
