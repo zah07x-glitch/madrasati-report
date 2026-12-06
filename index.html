@@ -457,15 +457,7 @@ html[data-theme=dark] .hpfq details{background:#1A3342!important;border-color:#2
  <div class="panel"><div class="btns" style="margin-top:0"><button id="ptPdf">حفظ PDF (متعدد الصفحات)</button><button class="sec2" id="ptPng">حفظ الصفحات PNG</button><button class="sec2" id="ptSh">مشاركة PDF</button></div><div class="hint" id="ptMsg" role="status"></div></div>
  <div id="ptWrap" style="overflow-x:auto"></div>
 </section>
-<section id="v-sdash" hidden>
- <div class="panel"><h2>لوحة المدارس</h2><div class="hint">إشارة مرورية لكل مدرسة وترتيب القطاع وإنذارات، من بيانات المدارس المرفوعة أو المحفوظة.</div>
-  <div class="grid" style="margin-top:10px"><label>التاريخ<input type="date" id="sbDate"></label></div>
-  <div id="sbMode" class="btns"></div>
-  <div class="btns"><button class="sec2" id="sbPull">تحديث من السحابة</button><button id="sbPdf">تقرير القطاع PDF</button><button class="sec2" id="sbPng">PNG</button><button class="sec2" id="sbSh">مشاركة PDF</button></div>
-  <div class="btns"><button class="sec2" id="sbWa">تذكير واتساب للمدارس التي لم ترفع</button><button class="sec2" id="sbCp">نسخ رسالة التذكير</button></div><div class="hint" id="sbMsg" role="status"></div></div>
- <div id="sbOut"></div>
- <div id="sbWrap" style="overflow-x:auto"></div>
-</section>
+
 <section id="v-help" hidden><div class="hpw"><div id="hpMain"></div><div id="hpDet" hidden></div></div></section>
 
 <section id="v-about" hidden>
@@ -522,6 +514,15 @@ html[data-theme=dark] .hpfq details{background:#1A3342!important;border-color:#2
   <div id="plWrap" style="overflow-x:auto"></div>
  </section>
  <nav id="snav" hidden><button data-t="sdash" class="on">لوحة المدارس</button><button data-t="sdaily">التقرير اليومي</button><button data-t="slog">السجل</button><button data-t="sstats">الإحصائيات</button><button data-t="sweek">التقرير الأسبوعي</button><button data-t="smon">المقارنة الشهرية</button><button data-t="scl">المدارس المرتبطة</button></nav>
+ <section id="v-sdash" hidden>
+ <div class="panel"><h2>لوحة المدارس</h2><div class="hint">إشارة مرورية لكل مدرسة وترتيب القطاع وإنذارات، من بيانات المدارس المرفوعة أو المحفوظة.</div>
+  <div class="grid" style="margin-top:10px"><label>التاريخ<input type="date" id="sbDate"></label></div>
+  <div id="sbMode" class="btns"></div>
+  <div class="btns"><button class="sec2" id="sbPull">تحديث من السحابة</button><button id="sbPdf">تقرير القطاع PDF</button><button class="sec2" id="sbPng">PNG</button><button class="sec2" id="sbSh">مشاركة PDF</button></div>
+  <div class="btns"><button class="sec2" id="sbWa">تذكير واتساب للمدارس التي لم ترفع</button><button class="sec2" id="sbCp">نسخ رسالة التذكير</button></div><div class="hint" id="sbMsg" role="status"></div></div>
+ <div id="sbOut"></div>
+ <div id="sbWrap" style="overflow-x:auto"></div>
+</section>
  <section id="v-scl" hidden>
  <div class="panel"><h2>ربط المدارس بالسحابة</h2><div class="hint" id="aState">أدخل مفتاح المشرف للاتصال بالسحابة (مرة واحدة على هذا الجهاز).</div><div class="grid" id="aKeyBox" style="grid-template-columns:1fr"><label>مفتاح المشرف<input id="aKey" type="password" dir="ltr" autocomplete="off"></label></div><div class="btns"><button id="aConn">اتصال بالسحابة</button></div><div class="hint" id="aMsg"></div></div>
  <div class="panel" id="aSchPanel" hidden><h2>المدارس المرتبطة</h2><div class="grid"><label>اسم المدرسة<input id="aName"></label><label>الاسم المختصر (للرسوم)<input id="aShort"></label><label>مدير المدرسة<input id="aPrin"></label></div><div class="btns"><button id="aAdd">+ إضافة مدرسة وتوليد رمز</button></div><div id="aList"></div></div>
