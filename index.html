@@ -2432,12 +2432,11 @@ const E_=id=>document.getElementById(id);
 /* ---------- عرض الموجز ---------- */
 function brPages(x,txt,ok){const hd=hdr('<span style="display:block;font-size:18px;white-space:nowrap">موجز الأسبوع في</span><span class="sn" style="font-size:24px">'+esc(S.school)+'</span>');
  if(!x.n)return[hd+'<div class="card" style="font-size:18px;line-height:1.8">لا توجد تقارير محفوظة لهذا الأسبوع.</div>'];
- const rt=rate(x.A);
+ const rt=rate(x.A),A_=brAlerts(),c2=(x.n>1?'<div class="card"><div class="sec">اتجاه حضور الطلاب خلال الأسبوع</div>'+chart(x.d)+'</div>':'')+(A_.length?'<div class="card"><div class="sec">الإنذارات والمؤشرات</div>'+alHtml(A_,1)+'</div>':'');
  return[hd+'<div class="strip"><div class="chip">الأسبوع <b style="font-size:17px">'+gfmt(x.ws)+' – '+gfmt(addD(x.ws,4))+'</b></div><div class="chip" style="color:'+(ok?'#057A4D':'#B07A12')+';font-weight:800">'+(ok?'✓ موجز معتمد':'مسودة')+'</div></div>'
  +'<div class="kpis">'+kc('حضور الطلاب',f1(x.A)+'٪',rt.c)+kc('حضور المعلمين',f1(x.T)+'٪','#2B5C8A')+kc('الأيام الموثقة',ar(x.n)+' / '+ar(x.exp),'#12917D')+kc('غياب الطلاب',ar(x.ab),'#C23B3B')+'</div>'
  +'<div class="card"><div class="sec">ملخص الأسبوع</div><div style="font-size:17px;line-height:1.95;color:#15445A">'+paras(txt)+'</div></div>'
- +(x.n>1?'<div class="card"><div class="sec">اتجاه حضور الطلاب خلال الأسبوع</div>'+chart(x.d)+'</div>':'')
- +(brAlerts().length?'<div class="card"><div class="sec">الإنذارات والمؤشرات</div>'+alHtml(brAlerts(),1)+'</div>':'')]}
+ ,...(c2?[hd+c2]:[])]}
 function brDraw(){const wi=E_('brWeek');if(!wi.value){const l=[...R].sort(byId).pop();wi.value=l?l.id:todayG()}
  const ws=sunday(wi.value);wi.value=ws;const x=wkAgg(ws),sv=BR[ws],txt=sv?sv.tx:brLines(x).join('\n'),ok=!!(sv&&sv.ok);
  E_('brTx').value=txt;E_('brTx').disabled=!x.n;E_('brOk').textContent=ok?'✓ معتمد (اضغط لإلغاء الاعتماد)':'اعتماد الموجز';E_('brOk').className=ok?'':'';
