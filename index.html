@@ -615,6 +615,58 @@ html[data-theme=dark] .hpfq details{background:#1A3342!important;border-color:#2
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+/* ===== طبقة التخزين: IndexedDB (سعة كبيرة) مع نسخة صغيرة في localStorage ===== */
+(function(){
+var real=null;try{real=window.localStorage}catch(e){}
+var DBN='madrasati_db',ST='kv',TH=100000,PRE='madrasati';
+var M=new Map(),db=null,dirty=new Map(),del=new Set(),timer=null,busy=null,failed=false,mode='ls';
+function openDB(){return new Promise(function(res,rej){if(!window.indexedDB)return rej(new Error('no idb'));var r;try{r=indexedDB.open(DBN,1)}catch(e){return rej(e)}
+ r.onupgradeneeded=function(){r.result.createObjectStore(ST)};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.onblocked=function(){rej(new Error('blocked'))}})}
+function readAll(d){return new Promise(function(res,rej){var o={},t=d.transaction(ST,'readonly'),c=t.objectStore(ST).openCursor();c.onsuccess=function(){var x=c.result;if(x){o[x.key]=x.value;x.continue()}else res(o)};c.onerror=function(){rej(c.error)}})}
+function flush(){
+ if(mode!=='idb')return Promise.resolve(true);
+ clearTimeout(timer);timer=null;
+ var run=function(){var P=dirty,D=del;if(!P.size&&!D.size)return Promise.resolve(true);dirty=new Map();del=new Set();
+  return new Promise(function(res){try{var t=db.transaction(ST,'readwrite'),s=t.objectStore(ST);P.forEach(function(v,k){s.put(v,k)});D.forEach(function(k){s.delete(k)});
+   t.oncomplete=function(){res(true)};t.onerror=t.onabort=function(){failed=true;P.forEach(function(v,k){if(!dirty.has(k))dirty.set(k,v)});D.forEach(function(k){del.add(k)});res(false)}}catch(e){failed=true;P.forEach(function(v,k){if(!dirty.has(k))dirty.set(k,v)});D.forEach(function(k){del.add(k)});res(false)}})};
+ busy=(busy||Promise.resolve()).then(run).then(function(ok){if(ok)failed=false;return ok});
+ return busy}
+function later(){if(mode!=='idb')return;clearTimeout(timer);timer=setTimeout(flush,120)}
+var LS={
+ getItem:function(k){if(mode==='ls')return real?real.getItem(k):null;return M.has(k)?M.get(k):null},
+ setItem:function(k,v){v=String(v);
+  if(mode==='ls'){real.setItem(k,v);return}
+  M.set(k,v);dirty.set(k,v);del.delete(k);
+  if(real){try{if(v.length<=TH)real.setItem(k,v);else real.removeItem(k)}catch(e){try{real.removeItem(k)}catch(x){}}}
+  later()},
+ removeItem:function(k){if(mode==='ls'){real&&real.removeItem(k);return}
+  M.delete(k);dirty.delete(k);del.add(k);try{real&&real.removeItem(k)}catch(e){}later()},
+ key:function(i){if(mode==='ls')return real.key(i);return Array.from(M.keys())[i]||null},
+ flushNow:flush,
+ get length(){return mode==='ls'?(real?real.length:0):M.size},
+ get mode(){return mode},
+ get failed(){return failed},
+ bytes:function(){var t=0;if(mode==='ls'){for(var i=0;i<real.length;i++){var k=real.key(i);t+=k.length+(real.getItem(k)||'').length}return t}M.forEach(function(v,k){t+=k.length+v.length});return t}
+};
+window.LS=LS;
+function start(){
+ if(window.__appStarted)return;window.__appStarted=1;
+ var s=document.createElement('script');s.textContent=document.getElementById('__app').textContent;document.body.appendChild(s)}
+function hydrate(){
+ return openDB().then(function(d){db=d;return readAll(d)}).then(function(o){
+  Object.keys(o).forEach(function(k){M.set(k,o[k])});
+  if(real){for(var i=0;i<real.length;i++){var k=real.key(i);if(k&&k.indexOf(PRE)===0){var v=real.getItem(k);if(v!==null&&M.get(k)!==v){M.set(k,v);dirty.set(k,v)}}}}
+  mode='idb';
+  window.addEventListener('pagehide',function(){flush()});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(function(p){LS.persisted=p}).catch(function(){})}catch(e){}
+  return flush()})}
+var done=false,go=function(){if(done)return;done=true;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()};
+var tm=setTimeout(function(){if(!done){mode='ls';go()}},5000);
+hydrate().then(function(){clearTimeout(tm);go()},function(){clearTimeout(tm);mode='ls';go()});
+})();
+</script>
+<script type="text/plain" id="__app">
 const BMARK='<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 112 112" width="46" height="46" role="img" aria-label="شعار منصة المهارات الرقمية الذكية"><g>    <mask id="mLg" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">    <rect x="0" y="0" width="120" height="120" fill="#fff"/>    <rect x="74" y="56" width="10" height="10" rx="2.5" fill="#000"/>    <rect x="88" y="56" width="10" height="10" rx="2.5" fill="#000" opacity=".55"/>    <rect x="74" y="70" width="10" height="10" rx="2.5" fill="#000" opacity=".55"/>    <path d="M22 60 H36 L44 68" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>    <circle cx="46" cy="70" r="4" fill="#000"/>    <path d="M22 76 H34" stroke="#000" stroke-width="4" stroke-linecap="round" opacity=".55"/>  </mask>  <g mask="url(#mLg)">    <path d="M63 46 C74 38 92 36 108 40 Q112 41 112 45 L112 96 Q112 100 108 99.5 C92 97 75 99 63 107 Z" fill="#07A869"/>    <path d="M57 46 C46 38 28 36 12 40 Q8 41 8 45 L8 96 Q8 100 12 99.5 C28 97 45 99 57 107 Z" fill="#3D7EB9"/>  </g>  <path d="M60 6 C61.5 16 64 19 74 20.5 C64 22 61.5 25 60 35 C58.5 25 56 22 46 20.5 C56 19 58.5 16 60 6 Z" fill="#0DA9A6"/>  <circle cx="81" cy="11" r="3.5" fill="#C1B489"/></g></svg>';
 const IC={doc:'<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',flat:'<path d="M4 12h16"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',note:'<path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/>',img:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'};
 const ic=(n,sz,col)=>'<svg width="'+(sz||22)+'" height="'+(sz||22)+'" viewBox="0 0 24 24" fill="none" stroke="'+(col||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;flex:none">'+IC[n]+'</svg>';
@@ -623,11 +675,11 @@ const LOGO='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCA
 const _t0=new Date(),_g0=_t0.getFullYear()+'-'+String(_t0.getMonth()+1).padStart(2,'0')+'-'+String(_t0.getDate()).padStart(2,'0');
 const DEF={day:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][_t0.getDay()],date:hij(_g0),gdate:_g0,lessons:'',total:'',present:'',tTotal:'',tPresent:'',prep:'',principal:'',hw:'',enr:'',trOn:'0',evOn:'0',trLessons:'',school:'',dept:'',sector:'',logo:'',ev:[]};
 let S=Object.assign({},DEF,{ev:[]});
-try{const r=localStorage.getItem('madrasati_v1');if(r)S=Object.assign({},DEF,JSON.parse(r))}catch(e){}
+try{const r=LS.getItem('madrasati_v1');if(r)S=Object.assign({},DEF,JSON.parse(r))}catch(e){}
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>Math.max(0,Math.floor(Number(v)||0));
-function save(){try{localStorage.setItem('madrasati_v1',JSON.stringify(S))}catch(e){try{localStorage.setItem('madrasati_v1',JSON.stringify(Object.assign({},S,{ev:[],tr:[],logo:''})))}catch(e2){}if(!window.__sq){window.__sq=1;squeezeAll().then(()=>{window.__sq=0}).catch(()=>{window.__sq=0})}}}
+function save(){try{LS.setItem('madrasati_v1',JSON.stringify(S))}catch(e){try{LS.setItem('madrasati_v1',JSON.stringify(Object.assign({},S,{ev:[],tr:[],logo:''})))}catch(e2){}if(!window.__sq){window.__sq=1;squeezeAll().then(()=>{window.__sq=0}).catch(()=>{window.__sq=0})}}}
 function cnt(n,one,two,few,many){return n==0?'':n==1?one:n==2?two:n<=10?ar(n)+' '+few:ar(n)+' '+many}
 function render(){
  const t=num(S.total),p=Math.min(num(S.present),t),a=t-p,pct=t?p/t*100:0;
@@ -711,8 +763,8 @@ document.getElementById('reset').onclick=()=>{if(confirm('إعادة جميع ا
 addEventListener('resize',fit);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 const KEY='madrasati_reports_v1',DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-let R=[];try{R=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
-const saveR=()=>{try{localStorage.setItem(KEY,JSON.stringify(R));return true}catch(e){return false}};
+let R=[];try{R=JSON.parse(LS.getItem(KEY)||'[]')}catch(e){}
+const saveR=()=>{try{LS.setItem(KEY,JSON.stringify(R));return true}catch(e){return false}};
 const say=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t;if(t&&id!=='xWarn')toast(t)};
 const pc=r=>{const t=num(r.total);return t?Math.min(num(r.present),t)/t*100:0};
 const tpc=r=>{const t=num(r.tTotal);return t?Math.min(num(r.tPresent),t)/t*100:0};
@@ -736,6 +788,7 @@ document.getElementById('saveRep').onclick=async()=>{if(missing().length){msg('�
  if(!S.gdate){msg('اختر التاريخ من التقويم أولاً.');return}
  const rec=JSON.parse(JSON.stringify(S));rec.id=S.gdate;rec.saved=Date.now();delete rec.logo;
  const i=R.findIndex(r=>r.id===rec.id),upd=i>=0;if(upd)R[i]=rec;else R.push(rec);
+ if(saveR()&&LS.mode==='idb'&&!(await LS.flushNow())){msg('تعذّر الحفظ الدائم في المتصفح. صدّر نسخة احتياطية الآن من الإعدادات ثم أعد المحاولة.');return}
  if(!saveR()){msg('المساحة ممتلئة، جارٍ تقليص حجم الصور المحفوظة…');await squeezeAll();if(!saveR()){rec.ev=[];rec.tr=[];if(saveR())msg('حُفظ التقرير بدون الصور لأن مساحة المتصفح ممتلئة. صدّر نسخة احتياطية كاملة من الإعدادات ثم احذف تقارير قديمة.');else msg('تعذّر الحفظ: مساحة المتصفح ممتلئة. صدّر نسخة احتياطية ثم احذف تقارير قديمة.');return}}
  msg(upd?'تم تحديث التقرير المحفوظ لهذا التاريخ.':'تم حفظ التقرير في السجل.');
  try{cloudPushRec(rec)}catch(e){}
@@ -916,7 +969,7 @@ Object.assign(IC,{home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-
 
 drawAppHd();tab('home');
 
-try{localStorage.removeItem('madrasati_sup_v1');sessionStorage.removeItem('supok')}catch(e){}
+try{LS.removeItem('madrasati_sup_v1');sessionStorage.removeItem('supok')}catch(e){}
 function a4(c){const W=1588,H=2246,o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.fillStyle='#F7FAF9';x.fillRect(0,0,W,H);const M=24,k=Math.min((W-2*M)/c.width,(H-2*M)/c.height),w=c.width*k,h=c.height*k;x.drawImage(c,(W-w)/2,M,w,h);return o}
 
 function fitA4(el){el.style.width='';el.style.minHeight='';el.style.padding='14px 16px';el.style.justifyContent='space-between';
@@ -1035,9 +1088,9 @@ async function tryPw(){const v=document.getElementById('supPw').value.trim();let
 document.getElementById('supGo').onclick=tryPw;document.getElementById('supPw').addEventListener('keydown',e=>{if(e.key==='Enter')tryPw()});
 const SEEDV=[];
 const mk=a=>({name:a[0],short:a[1],principal:a[2],tTotal:a[3],tPresent:a[4],total:a[5],present:a[6],lessons:a[7],hw:a[8],enr:a[9],trL:a[10],fu:'',note:'',ev:[],tr:[]});
-let SVR=[],SD=null;try{SVR=JSON.parse(localStorage.getItem(SK)||'[]')}catch(e){}try{SD=JSON.parse(localStorage.getItem(DK)||'null')}catch(e){}
+let SVR=[],SD=null;try{SVR=JSON.parse(LS.getItem(SK)||'[]')}catch(e){}try{SD=JSON.parse(LS.getItem(DK)||'null')}catch(e){}
 if(!SD||!SD.schools)SD={gdate:_g0,day:DEF.day,date:DEF.date,sup:'',notes:'',schools:SEEDV.map(mk)};
-function svSave(){try{localStorage.setItem(SK,JSON.stringify(SVR));return 1}catch(e){const c=JSON.parse(JSON.stringify(SVR)).sort((a,b)=>a.gdate.localeCompare(b.gdate));for(const r of c){r.schools.forEach(x=>{x.ev=[];x.tr=[]});try{localStorage.setItem(SK,JSON.stringify(c));SVR=c;return 2}catch(e2){}}return 0}}
+function svSave(){try{LS.setItem(SK,JSON.stringify(SVR));return 1}catch(e){const c=JSON.parse(JSON.stringify(SVR)).sort((a,b)=>a.gdate.localeCompare(b.gdate));for(const r of c){r.schools.forEach(x=>{x.ev=[];x.tr=[]});try{LS.setItem(SK,JSON.stringify(c));SVR=c;return 2}catch(e2){}}return 0}}
 const sn=v=>String(v==null?'':v).trim()===''?null:num(v),dv=v=>sn(v)==null?'—':ar(num(v));
 const spc=x=>num(x.total)?Math.min(num(x.present),num(x.total))/num(x.total)*100:0;
 const pcol=v=>v>=97?'#057A4D':v>=95?'#C1B489':'#C23B3B';
@@ -1134,7 +1187,7 @@ async function exportPgs(root,kind,name,mid){
 }
 /* --- إدخال التقرير اليومي --- */
 let sdT1,sdT2;
-function sdChanged(){clearTimeout(sdT1);sdT1=setTimeout(sdPrev,250);clearTimeout(sdT2);sdT2=setTimeout(()=>{try{localStorage.setItem(DK,JSON.stringify(SD))}catch(e){}},700)}
+function sdChanged(){clearTimeout(sdT1);sdT1=setTimeout(sdPrev,250);clearTimeout(sdT2);sdT2=setTimeout(()=>{try{LS.setItem(DK,JSON.stringify(SD))}catch(e){}},700)}
 function sdPrev(){const w=document.getElementById('sdWrap');if(!w)return;w.innerHTML='<div id="sdBox" style="position:relative;margin:0 auto"><div class="p multi" id="sdSheet" style="transform-origin:0 0">'+svWrap(svPages(SD),SD)+'</div></div>';const sh=document.getElementById('sdSheet');autoFit(sh);fitAll();if(document.fonts)document.fonts.ready.then(()=>{autoFit(sh);fitAll()})}
 function sdTop(){document.getElementById('sdDate').value=SD.gdate||'';document.getElementById('sdDay').value=SD.day||'الأحد';document.getElementById('sdSup').value=SD.sup||'';document.getElementById('sdNotes').value=SD.notes||'';document.getElementById('sdHij').textContent=SD.date?'الموافق: '+SD.date+' هـ':''}
 function sdForm(){document.getElementById('sdSchools').innerHTML=SD.schools.map((x,i)=>{
@@ -1250,7 +1303,7 @@ document.getElementById('day').addEventListener('input',e=>{const g=dayShift(S.g
 
 /* ===== خطة التحسين ===== */
 const PLK='madrasati_plans_v1',PLD='madrasati_pl_draft';
-let PLS=[],PL=null;try{PLS=JSON.parse(localStorage.getItem(PLK)||'[]')}catch(e){}try{PL=JSON.parse(localStorage.getItem(PLD)||'null')}catch(e){}
+let PLS=[],PL=null;try{PLS=JSON.parse(LS.getItem(PLK)||'[]')}catch(e){}try{PL=JSON.parse(LS.getItem(PLD)||'null')}catch(e){}
 const IND=[{k:'att',name:'نسبة حضور الطلاب',sh:'حضور الطلاب',unit:'٪',dir:1,tgt:97,tol:3,w:6},{k:'reg',name:'انتظام الحضور اليومي (أيام دون ٩٥٪)',sh:'انتظام الحضور',unit:'يوم',dir:-1,tgt:0,tol:3,w:4},{k:'tch',name:'نسبة حضور المعلمين',sh:'حضور المعلمين',unit:'٪',dir:1,tgt:100,tol:3,w:5},{k:'les',name:'الحصص المتزامنة لكل معلم يومياً',sh:'الحصص / معلم',unit:'حصة',dir:1,tgt:2.5,tol:1,w:5},{k:'hw',name:'الواجبات لكل معلم أسبوعياً',sh:'الواجبات / معلم',unit:'واجب',dir:1,tgt:1,tol:1,w:3},{k:'enr',name:'الإثراءات لكل معلم أسبوعياً',sh:'الإثراءات / معلم',unit:'إثراء',dir:1,tgt:0.5,tol:0.5,w:2},{k:'trn',name:'حصص التدريب في المنصة أسبوعياً',sh:'حصص التدريب',unit:'حصة',dir:1,tgt:1,tol:1,w:2},{k:'evd',name:'توثيق الشواهد (أيام بها صور)',sh:'توثيق الشواهد',unit:'٪',dir:1,tgt:100,tol:50,w:2}];
 const PT={att:{cause:'ضعف التذكير المسبق بالحصص، وظروف الاتصال والأجهزة لدى بعض الأسر، وغياب المتابعة الفورية للطالب الغائب',sol:['إرسال تذكير يومي لأولياء الأمور قبل الحصة الأولى','الاتصال بولي أمر الطالب الغائب في اليوم نفسه وتسجيل السبب','تكليف مرشد الطلاب بقائمة أسبوعية للغائبين المتكررين'],owner:'وكيل شؤون الطلاب + مرشد الطلاب',when:1,out:'خفض الغياب اليومي وعودة الطلاب المتغيبين إلى الحصص',measure:'نسبة الحضور في التقرير الأسبوعي'},
  reg:{cause:'تذبذب الحضور بين الأيام بسبب أيام بعينها أو أعطال فنية متكررة',sol:['تحليل الأيام الأدنى حضوراً وربطها بأسبابها','تذكير خاص وأنشطة محفّزة في الأيام الأدنى','قناة دعم فني سريعة للأعطال'],owner:'وكيل الشؤون التعليمية',when:2,out:'ألا ينخفض الحضور عن ٩٥٪ في أي يوم',measure:'عدد الأيام دون ٩٥٪ أسبوعياً'},
@@ -1289,7 +1342,7 @@ function plItems(){const o=document.getElementById('plItems');if(!PL||!PL.items|
  g.map((x,r)=>{const it=x[0],i=x[1],f=(k,l,t,ex)=>'<label>'+l+(t==='ta'?'<textarea data-i="'+i+'" data-f="'+k+'">'+esc(it[k])+'</textarea>':'<input '+(t==='n'?'type="number" step="any" ':'')+'data-i="'+i+'" data-f="'+k+'" value="'+esc(it[k])+'">')+'</label>';
   return '<div class="panel" style="border-top:5px solid '+PSC[it.st]+'"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h2 style="margin:0">الأولوية '+ar(r+1)+': '+esc(it.name)+'</h2><b style="color:'+PSC[it.st]+'">'+it.st+'</b></div><div class="hint">الفعلي '+fvp(it,it.act)+' — المستهدف '+fvp(it,it.tgt)+' — الفجوة '+fvp(it,it.gap)+'</div><div class="grid" style="margin:10px 0">'+f('tgt','المستهدف','n')+f('owner','المسؤول')+'<label>أسبوع البدء<select data-i="'+i+'" data-f="when">'+w.map(k=>'<option value="'+k+'"'+(+it.when===k?' selected':'')+'>الأسبوع '+ar(k)+'</option>').join('')+'</select></label><label>حالة التنفيذ<select data-i="'+i+'" data-f="status"><option value="0"'+(it.status==='0'?' selected':'')+'>لم يبدأ</option><option value="1"'+(it.status==='1'?' selected':'')+'>قيد التنفيذ</option><option value="2"'+(it.status==='2'?' selected':'')+'>منجز</option></select></label>'+f('after','القيمة بعد التنفيذ (قياس الأثر)','n')+f('mtgt','مستهدف قياس الأثر','n')+'</div>'+f('problem','المشكلة','ta')+f('cause','السبب المحتمل','ta')+f('sol','الحلول (سطر لكل إجراء)','ta')+f('out','ما يجب أن يحققه','ta')+f('follow','متابعة التنفيذ','ta')+f('measure','مؤشر قياس الأثر')+'</div>'}).join('')}
 let plT1,plT2;
-function plDraft(){clearTimeout(plT2);plT2=setTimeout(()=>{try{localStorage.setItem(PLD,JSON.stringify(PL))}catch(e){}},600)}
+function plDraft(){clearTimeout(plT2);plT2=setTimeout(()=>{try{LS.setItem(PLD,JSON.stringify(PL))}catch(e){}},600)}
 function plChanged(){clearTimeout(plT1);plT1=setTimeout(plPrev,300);plDraft()}
 ['plProblem:problem','plAud:aud','plRes:res','plObs:obs'].forEach(x=>{const q=x.split(':');document.getElementById(q[0]).addEventListener('input',e=>{if(!PL)PL={items:[],dur:'4',ws:''};PL[q[1]]=e.target.value;plChanged()})});
 document.getElementById('plDur').addEventListener('change',e=>{if(PL){PL.dur=e.target.value;plItems();plChanged()}});
@@ -1339,18 +1392,18 @@ function plRenderSaved(){const h=PLS.length?[...PLS].sort((a,b)=>(b.saved||0)-(a
  ['plSaved','plLog'].forEach(i=>{const e=document.getElementById(i);if(e)e.innerHTML=h})}
 ['plSaved','plLog'].forEach(i=>document.getElementById(i).addEventListener('click',e=>{const o=e.target.dataset.po,d=e.target.dataset.pd;
  if(o){const p=PLS.find(x=>x.id===o);if(p){PL=JSON.parse(JSON.stringify(p));tab('plan');plSync();plItems();plPrev();plDraft();say('plMsg2','تم فتح الخطة. عدّلها ثم احفظها لتحديثها.')}}
- if(d&&confirm('حذف هذه الخطة؟')){PLS=PLS.filter(x=>x.id!==d);try{localStorage.setItem(PLK,JSON.stringify(PLS))}catch(x){}plRenderSaved()}}));
+ if(d&&confirm('حذف هذه الخطة؟')){PLS=PLS.filter(x=>x.id!==d);try{LS.setItem(PLK,JSON.stringify(PLS))}catch(x){}plRenderSaved()}}));
 {const _d=drawLog;drawLog=function(){_d();plRenderSaved()}}
 document.getElementById('plSave').onclick=()=>{if(!PL||!PL.items||!PL.items.length){say('plMsg2','أنشئ الخطة أولاً.');return}
  const rec=JSON.parse(JSON.stringify(PL));rec.id=rec.id||('p'+Date.now().toString(36));PL.id=rec.id;rec.saved=Date.now();const i=PLS.findIndex(x=>x.id===rec.id);if(i>=0)PLS[i]=rec;else PLS.push(rec);
- try{localStorage.setItem(PLK,JSON.stringify(PLS));say('plMsg2',i>=0?'تم تحديث الخطة في السجل.':'تم حفظ الخطة في السجل.')}catch(e){say('plMsg2','تعذّر الحفظ: مساحة المتصفح ممتلئة.')}plDraft();plRenderSaved()};
-document.getElementById('plNew').onclick=()=>{if(!confirm('بدء خطة جديدة؟ (الخطط المحفوظة لا تتأثر)'))return;PL=null;try{localStorage.removeItem(PLD)}catch(e){}['plProblem','plAud','plRes','plObs'].forEach(i=>document.getElementById(i).value='');document.getElementById('plItems').innerHTML='';document.getElementById('plWrap').innerHTML='';document.getElementById('plActs').hidden=true;say('plMsg','')};
+ try{LS.setItem(PLK,JSON.stringify(PLS));say('plMsg2',i>=0?'تم تحديث الخطة في السجل.':'تم حفظ الخطة في السجل.')}catch(e){say('plMsg2','تعذّر الحفظ: مساحة المتصفح ممتلئة.')}plDraft();plRenderSaved()};
+document.getElementById('plNew').onclick=()=>{if(!confirm('بدء خطة جديدة؟ (الخطط المحفوظة لا تتأثر)'))return;PL=null;try{LS.removeItem(PLD)}catch(e){}['plProblem','plAud','plRes','plObs'].forEach(i=>document.getElementById(i).value='');document.getElementById('plItems').innerHTML='';document.getElementById('plWrap').innerHTML='';document.getElementById('plActs').hidden=true;say('plMsg','')};
 const plX=k=>{const e=document.getElementById('plSheet');if(e)exportPgs(e,k,'خطة-تحسين-'+(PL&&PL.ws||''),'plMsg2');else say('plMsg2','أنشئ الخطة أولاً.')};
 document.getElementById('plPdf').onclick=()=>plX('pdf');document.getElementById('plPng').onclick=()=>plX('png');
 
 /* ===== الإعدادات ===== */
-const CFGK='madrasati_cfg_v1';let CFG={target:95,hol:[]};try{Object.assign(CFG,JSON.parse(localStorage.getItem(CFGK)||'{}'))}catch(e){}
-const cfgSave=()=>{try{localStorage.setItem(CFGK,JSON.stringify(CFG))}catch(e){}};
+const CFGK='madrasati_cfg_v1';let CFG={target:95,hol:[]};try{Object.assign(CFG,JSON.parse(LS.getItem(CFGK)||'{}'))}catch(e){}
+const cfgSave=()=>{try{LS.setItem(CFGK,JSON.stringify(CFG))}catch(e){}};
 function holOf(g){return(CFG.hol||[]).find(h=>g>=h.a&&g<=h.b)}
 function isSchool(g){return new Date(g+'T12:00:00').getDay()<=4&&!holOf(g)}
 
@@ -1457,7 +1510,7 @@ const NEWS=[
  {id:3,d:'سابقاً',t:'قسم المشرف',x:'تقرير يومي وأسبوعي وسجل وإحصاءات للمدارس بكلمة مرور.'},
  {id:2,d:'سابقاً',t:'تقارير A4 متعددة الصفحات',x:'تقرير يومي وأسبوعي بترويسة موحدة ورسوم بيانية وصفحة للشواهد والتدريب، مع تحقق من تعبئة جميع الحقول قبل الحفظ.'},
  {id:1,d:'سابقاً',t:'سجل التقارير والإحصاءات',x:'حفظ التقارير واسترجاعها، ونسخ احتياطي واستيراد، وإحصاءات لأي فترة.'}];
-document.getElementById('homeNews').addEventListener('click',e=>{if(!e.target.closest('#newsMore,#newsClose'))return;const el=e.currentTarget;el.dataset.open=el.dataset.open==='1'?'0':'1';try{localStorage.setItem('madrasati_news_seen',String(NEWS[0].id))}catch(x){}drawNews()});
+document.getElementById('homeNews').addEventListener('click',e=>{if(!e.target.closest('#newsMore,#newsClose'))return;const el=e.currentTarget;el.dataset.open=el.dataset.open==='1'?'0':'1';try{LS.setItem('madrasati_news_seen',String(NEWS[0].id))}catch(x){}drawNews()});
 drawNews();
 
 /* ===== تطويرات: نسخ، رؤى، شواهد، CSV ===== */
@@ -1546,7 +1599,7 @@ function xPage(pages,a){if(!xHas())return;
  h+=nt('إنجاز أو مبادرة مميزة',S.high,'#057A4D')+nt('المشكلات التقنية',S.techTxt,'#C23B3B')+nt('ملاحظات ومعوقات ومقترحات',S.obs,'#15445A');
  pages.splice(pages.length-1,0,h)}
 /* ===== التقويم الشهري والتذكير ===== */
-function bkWarn(){let t=0;try{t=+localStorage.getItem('madrasati_bk_at')||0}catch(e){}if(!R.length)return'';const d=t?Math.floor((Date.now()-t)/864e5):null;if(d!=null&&d<14)return'';
+function bkWarn(){let t=0;try{t=+LS.getItem('madrasati_bk_at')||0}catch(e){}if(!R.length)return'';const d=t?Math.floor((Date.now()-t)/864e5):null;if(d!=null&&d<14)return'';
  return '<div style="margin-top:8px;background:#FDF0F0;border:1px solid #EDB0B0;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="font-size:14.5px;color:#8A2A2A;font-weight:700">'+(d==null?'لم تُصدّر نسخة احتياطية بعد':'آخر نسخة احتياطية قبل '+ar(d)+' يوماً')+'. التقارير محفوظة في هذا المتصفح فقط.</div><button class="sec2" data-go="log" style="min-height:38px;padding:0 12px">تصدير نسخة</button></div>'}
 function calHtml(){const t=todayG(),f=t.slice(0,8)+'01',last=new Date(+t.slice(0,4),+t.slice(5,7),0,12).toISOString().slice(0,10);
  let nm='';try{nm=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{month:'long',year:'numeric'}).format(new Date(t+'T12:00:00'))}catch(e){}
@@ -1561,7 +1614,7 @@ function calHtml(){const t=todayG(),f=t.slice(0,8)+'01',last=new Date(+t.slice(0
   rows+=r}
  return '<div style="margin-top:8px;background:#fff;border:1px solid #D5E0DE;border-radius:14px;padding:10px 12px"><div style="font-weight:800;color:#15445A;margin-bottom:6px">تقويم '+nm+'</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;direction:rtl">'+DN.slice(0,5).map(x=>'<div style="text-align:center;font-size:12px;color:#4F6B77;font-weight:700">'+x+'</div>').join('')+rows+'</div><div style="font-size:11.5px;color:#4F6B77;margin-top:6px"><span style="color:#057A4D">■</span> موثّق ≥ المستهدف <span style="color:#C1B489">■</span> جيد <span style="color:#C23B3B">■</span> أقل <span style="color:#E8A27A">■</span> ناقص (اضغط لإنشائه)</div></div>'}
 /* ===== صفحة الإعدادات ===== */
-function setInit(){try{stDraw()}catch(e){}gE('cfgT').value=CFG.target;gE('cfgCv').value=CFG.cover===0||CFG.cover==='0'?'0':'1';hDraw();let t=0;try{t=+localStorage.getItem('madrasati_bk_at')||0}catch(e){}
+function setInit(){try{stDraw()}catch(e){}gE('cfgT').value=CFG.target;gE('cfgCv').value=CFG.cover===0||CFG.cover==='0'?'0':'1';hDraw();let t=0;try{t=+LS.getItem('madrasati_bk_at')||0}catch(e){}
  gE('bkInfo').innerHTML='عدد التقارير المحفوظة: <b>'+ar(R.length)+'</b><br>آخر نسخة احتياطية: <b>'+(t?ar(new Date(t).toISOString().slice(0,10).replace(/-/g,'/')):'لم تُصدَّر بعد')+'</b>'}
 gE('cfgCv').addEventListener('input',e=>{CFG.cover=e.target.value;cfgSave();covAll();say('cfgMsg','تم حفظ خيار الغلاف.')});
 gE('cfgT').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>=50&&v<=100){CFG.target=v;cfgSave();say('cfgMsg','تم حفظ النسبة المستهدفة.')}else say('cfgMsg','أدخل رقماً بين ٥٠ و١٠٠.')});
@@ -1569,7 +1622,7 @@ function hDraw(){const l=[...(CFG.hol||[])].sort((a,b)=>a.a.localeCompare(b.a));
 gE('hAdd').onclick=()=>{const a=gE('hA').value,b=gE('hB').value||a;if(!a||b<a){say('cfgMsg','اختر تاريخ بداية صحيحاً (ونهاية لا تسبقها).');return}CFG.hol.push({a,b,why:gE('hW').value.trim()});cfgSave();gE('hA').value=gE('hB').value=gE('hW').value='';hDraw();say('cfgMsg','أُضيفت الإجازة.')};
 gE('hList').addEventListener('click',e=>{const i=e.target.dataset.hd;if(i===undefined)return;const l=[...CFG.hol].sort((a,b)=>a.a.localeCompare(b.a));const h=l[+i];CFG.hol=CFG.hol.filter(x=>x!==h&&!(x.a===h.a&&x.b===h.b&&x.why===h.why));cfgSave();hDraw()});
 gE('bkGo').onclick=()=>tab('log');
-gE('bkExp').addEventListener('click',()=>{try{localStorage.setItem('madrasati_bk_at',String(Date.now()))}catch(e){}});
+gE('bkExp').addEventListener('click',()=>{try{LS.setItem('madrasati_bk_at',String(Date.now()))}catch(e){}});
 /* ===== قسم المشرف: ترتيب وتنبيهات وشارات ===== */
 function svPrev(r){return SVR.filter(q=>q.gdate&&r.gdate&&q.gdate<r.gdate).sort((a,b)=>b.gdate.localeCompare(a.gdate))[0]}
 function svChips(sc,T,r){try{const pr=svPrev(r);let pv=null;if(pr){const ps=pr.schools.filter(x=>num(x.total)||num(x.tTotal)||num(x.lessons));if(ps.length)pv=sagg(ps).P}
@@ -1626,7 +1679,7 @@ const nrmC=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/(.{4
 const genC=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(12));return nrmC([...r].map(x=>a[x%a.length]).join(''))};
 /* جهة المدرسة */
 const CLK='madrasati_cloud';
-const cloudCfg=()=>{try{return JSON.parse(localStorage.getItem(CLK)||'null')}catch(e){return null}};
+const cloudCfg=()=>{try{return JSON.parse(LS.getItem(CLK)||'null')}catch(e){return null}};
 const rowOf=r=>{const o={gdate:r.id||r.gdate,day:r.day||'',date:r.date||'',lessons:r.lessons||'',total:r.total||'',present:r.present||'',tTotal:r.tTotal||'',tPresent:r.tPresent||'',hw:r.hw||'',enr:r.enr||'',trL:r.trLessons||'',saved:Date.now(),nEv:Math.min(4,(r.ev||[]).length),nTr:Math.min(4,(r.tr||[]).length)};
  if(String(r.xOn)==='1'){const x={};let any=0;for(const k in XF){if(String(r[k]||'').trim()){x[k]=r[k];any=1}}if(any)o.x=x}return o};
 const shrinkSrc=(src,m,cb)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.6))};im.onerror=()=>cb('');im.src=src};
@@ -1637,8 +1690,8 @@ async function cloudPushRec(rec){const L=cloudCfg();if(!L)return;try{const f=awa
 function clInit(){const L=cloudCfg();gE('clState').textContent=L?'المدرسة مرتبطة: '+L.name+'. يُرفع كل تقرير تحفظه تلقائياً إلى المشرف.':'المدرسة غير مرتبطة. أدخل الرمز الذي زوّدتك به الإدارة.';gE('clCode').value=L?L.code:'';gE('clCode').disabled=!!L;gE('clLink').hidden=!!L;gE('clUnlink').hidden=!L;gE('clPushAll').hidden=!L}
 gE('clLink').onclick=async()=>{const c=nrmC(gE('clCode').value);if(c.length<14){say('clMsg','أدخل الرمز كاملاً.');return}say('clMsg','جارٍ التحقق…');
  try{const f=await fb(),d=await f.fs.getDoc(f.fs.doc(f.db,'schools',c));if(!d.exists()){say('clMsg','الرمز غير صحيح.');return}
-  localStorage.setItem(CLK,JSON.stringify({code:c,name:d.data().name||''}));say('clMsg','تم الربط بنجاح.');clInit()}catch(e){say('clMsg',cErr(e))}};
-gE('clUnlink').onclick=()=>{if(!confirm('فك ربط المدرسة بالمشرف؟ تبقى تقاريرك على الجهاز.'))return;try{localStorage.removeItem(CLK)}catch(e){}say('clMsg','تم فك الربط.');clInit()};
+  LS.setItem(CLK,JSON.stringify({code:c,name:d.data().name||''}));say('clMsg','تم الربط بنجاح.');clInit()}catch(e){say('clMsg',cErr(e))}};
+gE('clUnlink').onclick=()=>{if(!confirm('فك ربط المدرسة بالمشرف؟ تبقى تقاريرك على الجهاز.'))return;try{LS.removeItem(CLK)}catch(e){}say('clMsg','تم فك الربط.');clInit()};
 gE('clPushAll').onclick=async()=>{const L=cloudCfg();if(!L)return;say('clMsg','جارٍ الرفع…');try{const f=await fb();for(const r of R)await f.fs.setDoc(f.fs.doc(f.db,'schools',L.code,'reports',r.id),rowOf(r));say('clMsg','تم رفع '+ar(R.length)+' تقرير.')}catch(e){say('clMsg',cErr(e))}};
 /* جهة المشرف */
 const AK='madrasati_adminkey';let ASCH=[];
@@ -1647,7 +1700,7 @@ async function aConnect(key){const f=await fb();await f.fs.setDoc(f.fs.doc(f.db,
 async function aLoad(){const f=await fb(),q=await f.fs.getDocs(f.fs.collection(f.db,'schools'));ASCH=q.docs.map(d=>Object.assign({code:d.id},d.data())).sort((a,b)=>(a.order||0)-(b.order||0));aDraw()}
 function aDraw(){gE('aSchPanel').hidden=gE('aPullPanel').hidden=gE('aTodayPanel').hidden=false;aStatus();gE('aKeyBox').hidden=true;gE('aConn').hidden=true;gE('aState').textContent='متصل بالسحابة. عدد المدارس المرتبطة: '+ar(ASCH.length)+'.';
  gE('aList').innerHTML=ASCH.length?ASCH.map(x=>'<div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px"><div style="flex:1;min-width:150px"><b>'+esc(x.name)+'</b><div dir="ltr" style="font-family:monospace;font-size:17px;color:#057A4D;text-align:right;margin-top:4px">'+x.code+'</div></div><button class="sec2" data-ac="'+x.code+'">نسخ رسالة الرمز</button><button class="sec2" data-ad="'+x.code+'">حذف</button></div>').join(''):'<div class="hint">لا توجد مدارس بعد. أضف مدرسة لتوليد رمزها.</div>'}
-async function aInit(){const d=gE('aDate');if(!d.value)d.value=todayG();try{gE('aDead').value=localStorage.getItem('madrasati_dead')||'10:00'}catch(e){}
+async function aInit(){const d=gE('aDate');if(!d.value)d.value=todayG();try{gE('aDead').value=LS.getItem('madrasati_dead')||'10:00'}catch(e){}
 }
 function aReset(){ASCH=[];['aSchPanel','aPullPanel','aTodayPanel'].forEach(i=>{const e=gE(i);if(e)e.hidden=true});gE('aKeyBox').hidden=false;gE('aConn').hidden=false;gE('aKey').value='';gE('aState').textContent='أدخل مفتاح المشرف للاتصال بالسحابة.';say('aMsg','');gE('aList').innerHTML='';gE('aToday').innerHTML=''}
 gE('aKey').addEventListener('keydown',e=>{if(e.key==='Enter')gE('aConn').click()});
@@ -1674,7 +1727,7 @@ async function aStatus(){const d=gE('aDate').value;if(!d||!ASCH.length){gE('aTod
   (late&&miss.length?'<div style="margin-top:10px;border:1.5px dashed #C23B3B;background:#FDF0F0;border-radius:12px;padding:12px 14px"><b style="color:#C23B3B">تنبيه:</b> لم ترفع '+ar(miss.length)+' مدرسة تقريرها حتى الآن (بعد الساعة '+esc(dl)+').<div class="btns"><button class="sec2" id="aRemind">نسخ رسالة تذكير</button></div></div>':'')+
   rows.map(r=>'<div class="card" style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding:10px 14px"><b>'+esc(r.n)+'</b><span style="color:'+(r.ok?'#057A4D':'#C23B3B')+';font-weight:700">'+(r.ok?'رُفع'+(r.tm?' — '+esc(r.tm):''):'لم يُرفع')+'</span></div>').join('');
   const b=gE('aRemind');if(b)b.onclick=async()=>{const t='تذكير: نأمل رفع تقرير التعليم عن بُعد ليوم '+gfmt(d)+' عبر الموقع (حفظ التقرير). المدارس التي لم ترفع: '+miss.map(r=>r.n).join('، ');try{await navigator.clipboard.writeText(t);say('aMsg','تم نسخ رسالة التذكير.')}catch(e){prompt('انسخ الرسالة:',t)}}}catch(e){gE('aToday').innerHTML='<div class="hint">'+cErr(e)+'</div>'}}
-gE('aRefresh').onclick=aStatus;gE('aDate').addEventListener('input',aStatus);gE('aDead').addEventListener('input',e=>{try{localStorage.setItem('madrasati_dead',e.target.value)}catch(er){}aStatus()});
+gE('aRefresh').onclick=aStatus;gE('aDate').addEventListener('input',aStatus);gE('aDead').addEventListener('input',e=>{try{LS.setItem('madrasati_dead',e.target.value)}catch(er){}aStatus()});
 setInterval(()=>{if(!gE('v-scl').hidden&&ASCH.length)aStatus()},300000);
 const aSt=(d,g)=>'<div class="card" style="margin-top:8px"><b>'+gfmt(d)+'</b> — رفعت '+ar(g.got.length)+' من '+ar(g.got.length+g.miss.length)+(g.miss.length?'<div class="hint">لم ترفع: '+esc(g.miss.join('، '))+'</div>':'')+'</div>';
 gE('aDay').onclick=async()=>{const d=gE('aDate').value;if(!d)return;gE('aStat').innerHTML='<div class="hint">جارٍ السحب…</div>';
@@ -1743,26 +1796,26 @@ gE('smPull').onclick=async()=>{const a=gE('smFrom').value,b=gE('smTo').value;if(
 
 /* ===== نسخة احتياطية كاملة ===== */
 {const SKIP=['madrasati_adminkey','madrasati_news_seen','madrasati_bk_at'],isK=k=>k&&k.indexOf('madrasati_')===0&&SKIP.indexOf(k)<0;
- gE('bkAll').onclick=async()=>{try{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(isK(k))data[k]=localStorage.getItem(k)}
+ gE('bkAll').onclick=async()=>{try{const data={};for(let i=0;i<LS.length;i++){const k=LS.key(i);if(isK(k))data[k]=LS.getItem(k)}
   const n=Object.keys(data).length;if(!n){say('bkMsg','لا توجد بيانات محفوظة لتصديرها.');return}
   const d=todayG(),dl=await getDl();await dl.save({filename:'نسخة-كاملة-مدرستي-'+d+'.json',data:new Blob([JSON.stringify({app:'madrasati',v:2,at:new Date().toISOString(),data})],{type:'application/json'})});
-  try{localStorage.setItem('madrasati_bk_at',String(Date.now()))}catch(e){}setInit();say('bkMsg','تم حفظ النسخة الكاملة ('+ar(n)+' عنصر). احتفظ بالملف في مكان آمن.')}catch(e){say('bkMsg','تعذّر حفظ النسخة.')}};
+  try{LS.setItem('madrasati_bk_at',String(Date.now()))}catch(e){}setInit();say('bkMsg','تم حفظ النسخة الكاملة ('+ar(n)+' عنصر). احتفظ بالملف في مكان آمن.')}catch(e){say('bkMsg','تعذّر حفظ النسخة.')}};
  gE('bkRst').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const fr=new FileReader();
   fr.onload=()=>{let j;try{j=JSON.parse(fr.result)}catch(x){}
    if(!j||j.app!=='madrasati'||!j.data||typeof j.data!=='object'){say('bkMsg','الملف ليس نسخة كاملة صالحة. (نسخة التقارير اليومية تُستورد من سجل التقارير).');return}
    const ks=Object.keys(j.data).filter(k=>isK(k)&&typeof j.data[k]==='string');if(!ks.length){say('bkMsg','النسخة فارغة.');return}
    if(!confirm('ستُستبدل بيانات هذا المتصفح ببيانات النسخة ('+ks.length+' عنصر). هل تريد المتابعة؟'))return;
-   try{ks.forEach(k=>localStorage.setItem(k,j.data[k]));say('bkMsg','تمت الاستعادة. جارٍ إعادة تحميل الصفحة…');setTimeout(()=>location.reload(),700)}catch(x){say('bkMsg','تعذّرت الاستعادة: مساحة المتصفح غير كافية.')}};fr.readAsText(f)})}
+   try{ks.forEach(k=>LS.setItem(k,j.data[k]));say('bkMsg','تمت الاستعادة. جارٍ إعادة تحميل الصفحة…');LS.flushNow().then(()=>setTimeout(()=>location.reload(),300))}catch(x){say('bkMsg','تعذّرت الاستعادة: مساحة المتصفح غير كافية.')}};fr.readAsText(f)})}
 
 /* ===== مساحة التخزين وتقليص الصور ===== */
-const STLIM=5000000;
-const stUse=()=>{let t=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);t+=k.length+(localStorage.getItem(k)||'').length}}catch(e){}return t};
+let STLIM=LS.mode==='idb'?250000000:5000000;try{if(LS.mode==='idb'&&navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{if(e&&e.quota)STLIM=Math.max(50000000,Math.min(e.quota*.5,2000000000));try{stDraw()}catch(x){}}).catch(()=>{})}catch(e){}
+const stUse=()=>{try{return LS.bytes()}catch(e){return 0}};
 const SQ=(src,m,q)=>new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const o=c.toDataURL('image/jpeg',q);r(o.length<src.length?o:src)};im.onerror=()=>r(src);im.src=src});
 async function squeezeAll(){const L=[];R.forEach(r=>{L.push(r.ev||[],r.tr||[])});L.push(S.ev||[],S.tr||[]);let n=0;
  for(const l of L)for(const e of l)if(e&&e.src&&e.src.length>40000){const o=await SQ(e.src,600,.6);if(o.length<e.src.length*.9){e.src=o;n++}}
- saveR();try{localStorage.setItem('madrasati_v1',JSON.stringify(S))}catch(e){}return n}
+ saveR();try{LS.setItem('madrasati_v1',JSON.stringify(S))}catch(e){}return n}
 function stDraw(){const u=stUse(),p=Math.min(100,Math.round(u/STLIM*100)),c=p>=85?'#C23B3B':p>=65?'#7A6A35':'#057A4D';
- gE('stInfo').innerHTML='المساحة المستخدمة في المتصفح: <b style="color:'+c+'">'+ar(p)+'٪ تقريباً</b>'+(p>=65?' — اقتربت من الامتلاء، قلّص الصور أو صدّر نسخة احتياطية.':'')}
+ const mb=(u/1048576).toFixed(1).replace('.',','); gE('stInfo').innerHTML=(LS.mode==='idb'?'التخزين الدائم واسع السعة (IndexedDB) — حجم بياناتك: <b style="color:'+c+'">'+ar(mb)+' ميغابايت</b>'+(p>=65?' — اقتربت من السعة، صدّر نسخة احتياطية وقلّص الصور.':'')+(LS.persisted===false?' <span style="color:#7A6A35">(المتصفح لم يضمن البقاء الدائم؛ صدّر نسخة احتياطية دورياً)</span>':''):'المساحة المستخدمة في المتصفح: <b style="color:'+c+'">'+ar(p)+'٪ تقريباً</b>'+(p>=65?' — اقتربت من الامتلاء، قلّص الصور أو صدّر نسخة احتياطية.':''))}
 gE('sqBtn').onclick=async()=>{const b=stUse();say('sqMsg','جارٍ التقليص…');try{const n=await squeezeAll(),a=stUse();say('sqMsg',n?'تم تقليص '+ar(n)+' صورة، وتوفّر '+ar(Math.max(0,Math.round((b-a)/b*100)))+'٪ من المساحة المستخدمة.':'لا توجد صور كبيرة تحتاج تقليصاً.');stDraw();try{drawLog()}catch(e){}}catch(e){say('sqMsg','تعذّر التقليص.')}};
 
 /* ===== لوحة الإدخال: مؤشرات فورية وفتح بيانات المدرسة عند النقص ===== */
@@ -1791,7 +1844,7 @@ function drawHomeDash0(){const el=document.getElementById('homeDash');if(!el)ret
  el.innerHTML=hero+'<div class="hstats">'+hs('آخر تقرير',f1(pc(last))+'٪',esc(last.day)+' — '+lr.t,lr.c)+hs('متوسط الأسبوع',wa==null?'—':f1(wa)+'٪',wk.length?ar(wk.length)+' تقرير':'لا تقارير بعد',wr&&wr.c)+hs('أيام متتالية',ar(streakN()),'أيام دراسية موثّقة')+'</div>'+
   '<div class="card" style="margin-top:10px;padding:10px 12px"><div style="font-weight:800;color:#15445A;margin-bottom:'+(miss.length?'6':'0')+'px">'+(miss.length?'أيام دراسية بلا تقرير محفوظ ('+ar(miss.length)+')':'جميع الأيام الدراسية الأخيرة موثّقة ✓')+'</div>'+(miss.length?'<div style="display:flex;gap:6px;flex-wrap:wrap">'+miss.slice(0,10).map(g=>'<button class="sec2" style="padding:6px 12px;min-height:40px" data-md="'+g+'">'+DN[new Date(g+'T12:00:00').getDay()]+' '+ar(g.slice(5).replace('-','/'))+'</button>').join('')+'</div>':'')+'</div>'+bkWarn()+calHtml()}
 function drawNews(){const el=document.getElementById('homeNews');if(!el)return;
- let seen=0;try{seen=+localStorage.getItem('madrasati_news_seen')||0}catch(e){}
+ let seen=0;try{seen=+LS.getItem('madrasati_news_seen')||0}catch(e){}
  const open=el.dataset.open==='1',nw=NEWS.filter(n=>n.id>seen).length,top=NEWS[0];
  el.innerHTML='<div class="hnews"><div class="nh" id="newsMore" role="button" tabindex="0" aria-expanded="'+open+'"><span class="nb">'+(nw?ar(nw)+' جديد':'جديد الموقع')+'</span><b>'+top.t+'</b><span class="nt">'+top.d+'</span><span aria-hidden="true">'+(open?'▴':'▾')+'</span></div>'+
   (open?NEWS.map(n=>'<div style="padding:9px 0;border-top:1px dashed #D5E0DE"><div style="display:flex;justify-content:space-between;gap:8px"><b style="color:#15445A;font-size:15px">'+n.t+'</b><span style="font-size:12px;color:#4F6B77;white-space:nowrap">'+n.d+'</span></div><div style="font-size:13.5px;color:#4F6B77;line-height:1.7;margin-top:2px">'+n.x+'</div></div>').join('')+'<button type="button" id="newsClose" class="sec2" style="width:100%;margin-top:8px;min-height:42px">▴ إخفاء جديد الموقع</button>':'')+'</div>'}
@@ -1840,7 +1893,7 @@ try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigat
  const D=[['الإثنين','1448/5/1'],['الثلاثاء','1448/5/2'],['الأربعاء','1448/5/3'],['الخميس','1448/5/4'],['الأحد','1448/5/7']];
  const mk=(a)=>a.map((x,i)=>D[i].concat(x));
  let EX={per:{name:'جدول اختبارات الفترة الأولى للفصل الدراسي الأول لعام ١٤٤٨ هـ',note:'',tables:[]},fin:{name:'جدول الاختبارات النهائية للفصل الدراسي الأول لعام ١٤٤٨ هـ',note:'',tables:[]}};
- try{const o=JSON.parse(localStorage.getItem(EXKEY)||'null');if(o&&o.per&&o.fin)EX=o}catch(e){}
+ try{const o=JSON.parse(LS.getItem(EXKEY)||'null');if(o&&o.per&&o.fin)EX=o}catch(e){}
  EX.arch=EX.arch||[];
  const hl=g=>{try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(g+'T12:00:00')),v=t=>p.find(x=>x.type===t).value;return v('year').replace(/\D/g,'')+'/'+v('month')+'/'+v('day')}catch(e){return''}};
  const wd=g=>g?WD[new Date(g+'T12:00:00').getDay()]:'';
@@ -1852,7 +1905,7 @@ try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigat
    [EX.per,EX.fin].forEach(x=>x.tables.forEach(t=>t.rows.forEach(r=>{if(!r.g&&r.date){const g=idx[norm(r.date)];if(g)r.g=g}
     if(r.h1===undefined)r.h1=false;if(r.h2===undefined)r.h2=false})))}}
  let K='per',t1=0;
- const save=()=>{try{localStorage.setItem(EXKEY,JSON.stringify(EX))}catch(e){}};
+ const save=()=>{try{LS.setItem(EXKEY,JSON.stringify(EX))}catch(e){}};
  const X=()=>EX[K],KN={per:'الفترية',fin:'النهائية'};
  const rDay=r=>r.g?wd(r.g):(r.day||''),rDate=r=>r.g?hl(r.g):String(r.date||'');
  const hv=v=>{const m=String(v||'').match(/(\d{3,4})\D+(\d{1,2})\D+(\d{1,2})/);return m?(+m[1])*10000+(+m[2])*100+(+m[3]):null};
@@ -2049,9 +2102,9 @@ return{encode,canvas}})();
 /* ===== شروحات الموقع ===== */
 (function(){
 const HK='madrasati_help_v1',WA='966502827257';
-let H={role:null,seen:{},tour:{},fb:{},url:''};try{Object.assign(H,JSON.parse(localStorage.getItem(HK)||'{}'))}catch(e){}
+let H={role:null,seen:{},tour:{},fb:{},url:''};try{Object.assign(H,JSON.parse(LS.getItem(HK)||'{}'))}catch(e){}
 H.seen=H.seen||{};H.tour=H.tour||{};H.fb=H.fb||{};
-const hsave=()=>{try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}};
+const hsave=()=>{try{LS.setItem(HK,JSON.stringify(H))}catch(e){}};
 const E=id=>document.getElementById(id);
 const svg=(p,s)=>'<svg viewBox="0 0 24 24" width="'+(s||24)+'" height="'+(s||24)+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const I={
@@ -2156,16 +2209,16 @@ const TT=id=>T.find(x=>x.id===id);
 const pill=s=>s.replace(/«([^»]+)»/g,'<span class="hpl">$1</span>');
 const vis=t=>H.role==='all'||t.r.includes('*')||t.r.includes(H.role);
 const norm=s=>String(s).toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ئ/g,'ي').replace(/ؤ/g,'و');
-const hasEx=()=>{try{const o=JSON.parse(localStorage.getItem('madrasati_ex_v1')||'{}');return ((o.per&&o.per.tables||[]).length+(o.fin&&o.fin.tables||[]).length)>0}catch(e){return false}};
+const hasEx=()=>{try{const o=JSON.parse(LS.getItem('madrasati_ex_v1')||'{}');return ((o.per&&o.per.tables||[]).length+(o.fin&&o.fin.tables||[]).length)>0}catch(e){return false}};
 const CK=()=>[
  {t:'أدخل بيانات مدرستك',ok:!!(S&&String(S.school||'').trim()),go:'daily',task:'start'},
  {t:'احفظ أول تقرير يومي',ok:R.length>0,go:'daily',task:'daily'},
  {t:'أنشئ جدول اختبارات',ok:hasEx(),go:'exam',task:'exam'},
  {t:'اربط مدرستك بالمشرف',ok:!!cloudCfg(),go:'set',task:'link'},
- {t:'احفظ نسخة احتياطية كاملة',ok:!!localStorage.getItem('madrasati_bk_at'),go:'set',task:'logs'}];
+ {t:'احفظ نسخة احتياطية كاملة',ok:!!LS.getItem('madrasati_bk_at'),go:'set',task:'logs'}];
 function badge(){const b=E('hpBadge');if(!b)return;let c;try{c=CK()}catch(e){return}const n=c.filter(x=>!x.ok).length;b.hidden=n===0||H.role==='s';b.textContent=ar(c.length-n)+' من '+ar(c.length)}
 let q='';
-const pageUrl=()=>H.url||(/^https?:/.test(location.href)?location.href.split('#')[0]:'');
+const pageUrl=()=>H.url||'https://zah07x-glitch.github.io/madrasati-report/';
 function drawMain(){
  if(!H.role){
   E('hpMain').innerHTML='<div class="hpt"><h2>مرحباً بك</h2><p>من أنت؟ سنعرض لك الشروحات التي تهمك فقط.</p></div><div class="hpg">'
@@ -2320,8 +2373,8 @@ badge();
 
 /* ===== موجز الأسبوع، ملف المدرسة، لوحة المشرف ===== */
 (function(){
-const BK='madrasati_brief_v1';let BR={};try{BR=JSON.parse(localStorage.getItem(BK)||'{}')}catch(e){}
-const bsave=()=>{try{localStorage.setItem(BK,JSON.stringify(BR))}catch(e){}};
+const BK='madrasati_brief_v1';let BR={};try{BR=JSON.parse(LS.getItem(BK)||'{}')}catch(e){}
+const bsave=()=>{try{LS.setItem(BK,JSON.stringify(BR))}catch(e){}};
 const tgt=()=>+CFG.target||95;
 const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const sm=(a,f)=>a.reduce((x,r)=>x+f(r),0);
@@ -2446,7 +2499,7 @@ function sbDraw(){const di=E_('sbDate');if(!di.value)di.value=todayG();const d=d
 window.sbInit=function(){sbDraw()};
 async function sbPull(){const d=E_('sbDate').value;if(!ASCH.length){say('sbMsg','اتصل بالسحابة أولاً من «المدارس المرتبطة» (يُطلب مفتاح المشرف).');return}say('sbMsg','جارٍ السحب من السحابة…');
  try{const days=SBM==='day'?[d]:[0,1,2,3,4].map(i=>addD(sunday(d),i));let n=0;for(const dt of days){const g=await aGetDay(dt,false);if(!g.got.length)continue;const rec=aRec(dt,g),j=SVR.findIndex(r=>r.gdate===dt);if(j>=0)SVR[j]=rec;else SVR.push(rec);n++}
-  try{localStorage.setItem(SK,JSON.stringify(SVR))}catch(e){}say('sbMsg',n?'تم تحديث '+ar(n)+' يوماً من السحابة.':'لا توجد بيانات مرفوعة لهذه الفترة.');sbDraw()}catch(e){say('sbMsg','تعذّر الاتصال بالسحابة.')}}
+  try{LS.setItem(SK,JSON.stringify(SVR))}catch(e){}say('sbMsg',n?'تم تحديث '+ar(n)+' يوماً من السحابة.':'لا توجد بيانات مرفوعة لهذه الفترة.');sbDraw()}catch(e){say('sbMsg','تعذّر الاتصال بالسحابة.')}}
 document.addEventListener('click',async e=>{const g=s=>e.target.closest&&e.target.closest(s);let b;
  if((b=g('[data-sbm]'))){SBM=b.dataset.sbm;sbDraw();return}
  if(g('#sbPull')){sbPull();return}
@@ -2475,6 +2528,16 @@ document.addEventListener('input',e=>{const i=e.target&&e.target.id;
  if(i==='ptFrom'||i==='ptTo'||i==='ptEv')ptDraw();if(i==='sbDate')sbDraw()});
 {const _d=drawHomeDash;drawHomeDash=function(){_d();try{brHome()}catch(e){}}}
 try{brHome()}catch(e){}
+})();
+
+/* تنبيه النسخ غير الرسمية */
+(function(){const OFF='https://zah07x-glitch.github.io/madrasati-report/',OK=['zah07x-glitch.github.io','localhost','127.0.0.1',''];
+ const trusted=h=>OK.indexOf(h)>-1||/(^|\.)(claude\.ai|claudeusercontent\.com|anthropic\.com)$/.test(h);
+ window.__offShow=function(){if(document.getElementById('offBar'))return;const b=document.createElement('div');b.id='offBar';b.setAttribute('role','alert');
+  b.style.cssText='position:sticky;top:0;z-index:99999;background:#8E2B2B;color:#fff;padding:10px 14px;font-size:14.5px;line-height:1.7;text-align:center;direction:rtl';
+  b.innerHTML='تنبيه: هذه نسخة غير رسمية من «منظومة التقارير». لسلامة بياناتك استخدم النسخة الرسمية: <a href="'+OFF+'" style="color:#FFE7A8;font-weight:800;text-decoration:underline">افتح النسخة الرسمية</a>';
+  document.body.insertBefore(b,document.body.firstChild)};
+ try{if(!trusted(location.hostname))window.__offShow()}catch(e){}
 })();
 
 render();
