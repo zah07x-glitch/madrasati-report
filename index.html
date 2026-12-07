@@ -429,6 +429,7 @@ html[data-theme=dark] .hpfq details{background:#1A3342!important;border-color:#2
   <div class="cardg">
    <button class="hb cfg" data-go="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><b>الإعدادات والأهداف</b><span>النسبة المستهدفة، أيام الإجازة، النسخ الاحتياطي</span></button>
    <button class="hb" data-go="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg><b>تقارير منصة مدرستي</b><span>التقرير اليومي، السجل، الإحصائيات، والتقرير الأسبوعي</span></button>
+   <button class="hb" data-go="mgr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="8" rx="1.5"/><rect x="14" y="4" width="7" height="5" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/><rect x="3" y="16" width="7" height="4" rx="1.5"/></svg><i>جديد</i><b>لوحة المدير</b><span>مؤشرات المدرسة في صفحة واحدة</span></button>
    <button class="hb" data-go="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h4"/></svg><b>الاختبارات</b><span>جداول الاختبارات الفترية والنهائية لكل صف، بصفحة مستقلة</span></button>
    <button class="hb" data-go="brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg><i>جديد</i><b>موجز الأسبوع الذكي</b><span>ملخص جاهز لأسبوعك مع إنذارات مبكرة</span></button>
    <button class="hb" data-go="port"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 13h8M8 16h5"/></svg><i>جديد</i><b>ملف المدرسة الفصلي</b><span>مؤشرات ورسوم وشواهد في ملف واحد للمشرف</span></button>
@@ -456,6 +457,14 @@ html[data-theme=dark] .hpfq details{background:#1A3342!important;border-color:#2
   <div class="btns"><button class="sec2" id="ptAll">من أول تقرير حتى اليوم</button><button class="sec2" id="ptQ">آخر ٩٠ يوماً</button></div></div>
  <div class="panel"><div class="btns" style="margin-top:0"><button id="ptPdf">حفظ PDF (متعدد الصفحات)</button><button class="sec2" id="ptPng">حفظ الصفحات PNG</button><button class="sec2" id="ptSh">مشاركة PDF</button></div><div class="hint" id="ptMsg" role="status"></div></div>
  <div id="ptWrap" style="overflow-x:auto"></div>
+</section>
+
+<section id="v-mgr" hidden>
+ <div class="panel"><h2>لوحة المدير</h2><div class="hint">صفحة واحدة تجمع مؤشرات مدرستك للأسبوع أو الشهر من تقاريرك المحفوظة، بلا أي إدخال جديد: الحالة العامة، المقارنة بالفترة السابقة، الالتزام بالتوثيق، وما يحتاج انتباهك. تعتمد حالياً على بيانات التعليم عن بُعد، وتتسع لتشمل الحضوري عند إضافته.</div>
+  <div class="grid" style="margin-top:10px"><label>أي يوم داخل الفترة<input type="date" id="mgDate"></label></div>
+  <div class="btns"><button class="sec2" data-mgm="week" id="mgW">أسبوع</button><button class="sec2" data-mgm="month" id="mgM">شهر</button><button class="sec2" id="mgPrev">← السابق</button><button class="sec2" id="mgNext">التالي →</button></div></div>
+ <div class="panel"><div class="btns" style="margin-top:0"><button id="mgPdf">حفظ PDF</button><button class="sec2" id="mgPng">حفظ PNG</button><button class="sec2" id="mgSh">مشاركة PDF</button><button class="sec2" id="mgWa">إرسال الملخص واتساب</button><button class="sec2" id="mgCp">نسخ الملخص</button></div><div class="hint" id="mgMsg" role="status"></div></div>
+ <div id="mgWrap" style="overflow-x:auto"></div>
 </section>
 
 <section id="v-help" hidden><div class="hpw"><div id="hpMain"></div><div id="hpDet" hidden></div></div></section>
@@ -774,13 +783,13 @@ const byId=(a,b)=>a.id.localeCompare(b.id);
 const addD=(g,n)=>{const d=new Date(g+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const sunday=g=>addD(g,-new Date(g+'T12:00:00').getDay());
 function tab(n){const SV=['sdash','sdaily','slog','sstats','sweek','smon','scl'];if(!SV.includes(n)&&n!=='supgate'){unlocked=false;try{aReset()}catch(e){}}if(SV.includes(n)&&!unlocked)n='supgate';
- for(const v of ['home','soon','supgate','about','help','brief','port','exam','daily','log','stats','week','month','evid','plan','set'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
+ for(const v of ['home','soon','supgate','about','help','brief','port','mgr','exam','daily','log','stats','week','month','evid','plan','set'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
  document.getElementById('nav').hidden=!['daily','log','stats','week','month','evid','plan'].includes(n);document.getElementById('snav').hidden=!SV.includes(n);
  document.getElementById('back').hidden=n==='home';window.scrollTo(0,0);
  document.querySelectorAll('#nav button,#snav button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
  document.querySelectorAll('#nav button.on,#snav button.on').forEach(b=>{const nv=b.parentNode;if(nv.scrollWidth>nv.clientWidth)nv.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-(nv.getBoundingClientRect().left+nv.clientWidth/2)});
  if(n==='daily')fit();if(n==='log')drawLog();if(n==='stats')drawStats();if(n==='week')drawWeek();if(n==='plan')plInit();if(n==='month')mInit();if(n==='evid')eInit();if(n==='set'){setInit();clInit()}if(n==='home')drawHomeDash();if(n==='exam'&&window.exInit)exInit();
- if(n==='brief'&&window.brInit)brInit();if(n==='port'&&window.ptInit)ptInit();if(n==='sdash'&&window.sbInit)sbInit();if(n==='sdaily')sdInit();if(n==='slog')slDraw();if(n==='sstats')ssDraw();if(n==='sweek')swDraw();if(n==='smon')smInit();if(n==='scl')aInit()}
+ if(n==='brief'&&window.brInit)brInit();if(n==='mgr'&&window.mgInit)mgInit();if(n==='port'&&window.ptInit)ptInit();if(n==='sdash'&&window.sbInit)sbInit();if(n==='sdaily')sdInit();if(n==='slog')slDraw();if(n==='sstats')ssDraw();if(n==='sweek')swDraw();if(n==='smon')smInit();if(n==='scl')aInit()}
 document.getElementById('snav').addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&b.dataset.t;if(t)tab(t)});
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&b.dataset.t;if(t)tab(t)});
 async function getDl(){return window.claude?await claude.use('downloads'):{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}}
@@ -933,8 +942,8 @@ Object.assign(IC,{home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSn);window.fitSn=fitSn}
 
 /* غلاف التقارير */
-{const ids={sheet:'d',wkSheet:'w',mSheet:'m',eSheet:'e',plSheet:'p',sdSheet:'sd',swSheet:'sw',smSheet:'sm',exSheet:'x',brSheet:'br',ptSheet:'pt',sbSheet:'sb'};
- const T={get x(){const c=window.EXC||{};return[esc(c.t||'جداول الاختبارات')+(c.pv?'<span class="xp">'+esc(c.pv)+'</span>':''),'الاختبارات']},d:['التقرير اليومي','التعليم عن بُعد عبر منصة مدرستي'],w:['التقرير الأسبوعي','التعليم عن بُعد عبر منصة مدرستي'],m:['التقرير الشهري','التعليم عن بُعد عبر منصة مدرستي'],e:['ملف الشواهد','شواهد تنفيذ التعليم عن بُعد'],p:['خطة التحسين','خطة تحسين الأداء والحضور'],sm:['تقرير المشرف الشهري','سير الدراسة عن بعد عبر منصة مدرستي'],sd:['تقرير المشرف اليومي','سير الدراسة عن بعد عبر منصة مدرستي'],sw:['تقرير المشرف الأسبوعي','سير الدراسة عن بعد عبر منصة مدرستي'],br:['موجز الأسبوع','ملخص الأسبوع الذكي عبر منصة مدرستي'],pt:['ملف المدرسة الفصلي','التعليم عن بُعد عبر منصة مدرستي'],sb:['لوحة القطاع','سير الدراسة عن بعد عبر منصة مدرستي']};
+{const ids={sheet:'d',wkSheet:'w',mSheet:'m',eSheet:'e',plSheet:'p',sdSheet:'sd',swSheet:'sw',smSheet:'sm',exSheet:'x',brSheet:'br',ptSheet:'pt',sbSheet:'sb',mgSheet:'mg'};
+ const T={get x(){const c=window.EXC||{};return[esc(c.t||'جداول الاختبارات')+(c.pv?'<span class="xp">'+esc(c.pv)+'</span>':''),'الاختبارات']},d:['التقرير اليومي','التعليم عن بُعد عبر منصة مدرستي'],w:['التقرير الأسبوعي','التعليم عن بُعد عبر منصة مدرستي'],m:['التقرير الشهري','التعليم عن بُعد عبر منصة مدرستي'],e:['ملف الشواهد','شواهد تنفيذ التعليم عن بُعد'],p:['خطة التحسين','خطة تحسين الأداء والحضور'],sm:['تقرير المشرف الشهري','سير الدراسة عن بعد عبر منصة مدرستي'],sd:['تقرير المشرف اليومي','سير الدراسة عن بعد عبر منصة مدرستي'],sw:['تقرير المشرف الأسبوعي','سير الدراسة عن بعد عبر منصة مدرستي'],br:['موجز الأسبوع','ملخص الأسبوع الذكي عبر منصة مدرستي'],pt:['ملف المدرسة الفصلي','التعليم عن بُعد عبر منصة مدرستي'],sb:['لوحة القطاع','سير الدراسة عن بعد عبر منصة مدرستي'],mg:['لوحة المدير','مؤشرات المدرسة في صفحة واحدة']};
  const per=k=>{try{
   if(k==='d')return[[S.day,S.gdate?'<bdi>'+gfmt(S.gdate)+'</bdi>':''].filter(Boolean).join(' — '),S.date?'<span style="font-size:21px;color:#4F6B77">الموافق <bdi>'+ar(S.date)+'</bdi> هـ</span>':''].filter(Boolean).join('<br>');
   if(k==='w'){const v=gE('wStart').value;if(!v)return'';const w=sunday(v);return '<bdi>'+gfmt(w)+'</bdi> – <bdi>'+gfmt(addD(w,4))+'</bdi>'}
@@ -943,6 +952,7 @@ Object.assign(IC,{home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-
   if(k==='e'){const a=gE('eFrom').value,b=gE('eTo').value;return a&&b?gfmt(a)+' – '+gfmt(b):''}
   if(k==='sm'){const a=gE('smFrom').value,b=gE('smTo').value;return a&&b?'<bdi>'+gfmt(a)+'</bdi> – <bdi>'+gfmt(b)+'</bdi>':''}
   if(k==='br'){const v=gE('brWeek').value;if(!v)return'';const w=sunday(v);return '<bdi>'+gfmt(w)+'</bdi> – <bdi>'+gfmt(addD(w,4))+'</bdi>'}
+  if(k==='mg'){const v=gE('mgDate').value;if(!v)return'';if(window.__mgMode==='month')return '<bdi>'+gfmt(v.slice(0,7)+'-01')+'</bdi> – <bdi>'+gfmt(v.slice(0,7)+'-'+String(new Date(+v.slice(0,4),+v.slice(5,7),0).getDate()).padStart(2,'0'))+'</bdi>';const w=sunday(v);return '<bdi>'+gfmt(w)+'</bdi> – <bdi>'+gfmt(addD(w,4))+'</bdi>'}
   if(k==='pt'){const a=gE('ptFrom').value,b=gE('ptTo').value;return a&&b?'<bdi>'+gfmt(a)+'</bdi> – <bdi>'+gfmt(b)+'</bdi>':''}
   if(k==='sb'){const v=gE('sbDate').value;if(!v)return'';if(window.__sbMode==='week'){const w=sunday(v);return '<bdi>'+gfmt(w)+'</bdi> – <bdi>'+gfmt(addD(w,4))+'</bdi>'}return '<bdi>'+gfmt(v)+'</bdi>'}
   if(k==='x')return window.EXC&&EXC.per?'<bdi>'+EXC.per+'</bdi>':'';
@@ -1485,6 +1495,7 @@ gE('shM').onclick=()=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE(
 
 /* ===== جديد الموقع ===== */
 const NEWS=[
+ {id:26,d:'٧ ديسمبر ٢٠٢٦',t:'لوحة المدير',x:'خدمة جديدة بلا أي إدخال إضافي: صفحة واحدة تجمع مؤشرات مدرستك للأسبوع أو الشهر من تقاريرك المحفوظة، تعرض الحالة العامة والمقارنة بالفترة السابقة ونمط الحضور حسب أيام الأسبوع ونسب الالتزام بالتوثيق والشواهد، مع ما يحتاج انتباهك وتوصيات مقترحة. تُصدَّر PDF أو PNG أو تُرسل ملخصاً عبر واتساب.',go:'mgr'},
  {id:25,d:'٦ ديسمبر ٢٠٢٦',t:'موجز الأسبوع وملف المدرسة ولوحة المدارس',x:'ثلاث خدمات جديدة بلا إدخال إضافي: «موجز الأسبوع الذكي» يكتب ملخص أسبوعك من أرقام تقاريرك ويُنبّهك مبكراً عند تراجع الحضور أو نقص التوثيق (مع اعتماد يدوي قبل التصدير)، و«ملف المدرسة الفصلي» يجمع المؤشرات والرسوم والحصيلة الشهرية ومعرض الشواهد في ملف PDF واحد، و«لوحة المدارس» للمشرف بإشارة مرورية لكل مدرسة وترتيب وإنذارات وتذكير واتساب للمدارس التي لم ترفع وتقرير قطاع جاهز.'},
  {id:24,d:'٦ ديسمبر ٢٠٢٦',t:'قسم شروحات الموقع',x:'قسم جديد يشرح كل خدمات الموقع بخطوات مختصرة: اختر دورك (معلم أو مدير أو مشرف) أو ما تريد إنجازه، وابدأ جولة تفاعلية تظلّل الأزرار الحقيقية داخل الموقع. فيه قائمة «ابدأ في ٥ دقائق» تتتبع تقدّمك تلقائياً، وبحث ذكي، وأسئلة شائعة، وزر «؟» داخل كل قسم لشرحه مباشرة، ومشاركة أي شرح عبر واتساب أو حفظه صورة، ودليل مستخدم PDF ورمز QR لنشر الموقع بين المدارس.'},
  {id:23,d:'٥ ديسمبر ٢٠٢٦',t:'إضافات قسم الاختبارات',x:'بطاقة «اختبارات اليوم والغد» مع العدّ التنازلي، وفحص تلقائي للجدول (تكرار أو إجازة أسبوعية أو نقص)، وإرسال جدول كل صف أو نسخه نصاً للواتساب، وصفحة الجدول الموحّد لجميع الصفوف، وبطاقات جدول الطالب للقص، وصفحة تعميم لأولياء الأمور بصيغة قابلة للتعديل، وحفظ نسخ من الجداول، وترتيب الأيام، واختيار الصفوف التي تدخل في الطباعة.'},
@@ -2151,6 +2162,10 @@ const T=[
  steps:[['احفظ تقاريرك اليومية','يُبنى الموجز من تقاريرك المحفوظة فقط، فلا حاجة لإدخال شيء جديد.'],['افتح «موجز الأسبوع الذكي»','من الصفحة الرئيسية، واختر أي يوم داخل الأسبوع المطلوب.','f:أي يوم داخل الأسبوع|mm/dd/yyyy'],['راجع المسودة','يكتب الموقع فقرة من أرقامك: الحضور وأعلى يوم وأدناه والحصص والتوصيات. عدّلها كما تشاء.'],['اضغط «اعتماد الموجز»','لا يُتاح التصدير ولا المشاركة قبل اعتمادك الموجز بنفسك.','b:اعتماد الموجز'],['صدّر أو أرسل','احفظه PDF أو PNG أو أرسل النص عبر واتساب.','s:إرسال النص واتساب']],
  tip:'على الصفحة الرئيسية بطاقة تنبّهك مبكراً: تراجع الحضور، أيام بلا توثيق، نقص الواجبات أو الشواهد.',warn:'النص مسودة آلية، فراجعه قبل اعتماده. وإذا عدّلته بعد الاعتماد يُلغى الاعتماد.',
  tour:[{tab:'brief',sel:'#brWeek',t:'اختر الأسبوع',d:'أي يوم داخل الأسبوع يكفي.'},{tab:'brief',sel:'#brTx',t:'مسودة الموجز',d:'نص مبني على أرقام تقاريرك، عدّله كما تريد.'},{tab:'brief',sel:'#brOk',t:'الاعتماد',d:'بعد اعتمادك تُفتح أزرار التصدير والمشاركة.'}]},
+{id:'mgr',ic:'doc',c:2,v:2,t:'لوحة المدير',sub:'مؤشرات المدرسة للأسبوع أو الشهر في صفحة واحدة، بلا إدخال جديد',r:['t','p'],go:'mgr',k:'لوحة مدير مؤشرات حضور التزام توثيق مقارنة اسبوع شهر وكيل ادارة',
+ steps:[['احفظ تقاريرك اليومية','تُبنى اللوحة من تقاريرك المحفوظة فقط، فلا حاجة لإدخال شيء جديد.'],['افتح «لوحة المدير»','من الصفحة الرئيسية، ثم اختر أي يوم داخل الفترة.','f:أي يوم داخل الفترة|mm/dd/yyyy'],['اختر أسبوع أو شهر','تتغير المؤشرات والمقارنة بالفترة السابقة حسب اختيارك.','b:شهر'],['اقرأ ما يحتاج انتباهك','تعرض اللوحة الإنذارات والتوصيات المقترحة، وهي مبنية على الأرقام فقط.'],['صدّر أو أرسل','احفظها PDF أو PNG أو أرسل الملخص عبر واتساب.','s:إرسال الملخص واتساب']],
+ tip:'المقارنة بالفترة السابقة تظهر تحت كل مؤشر: سهم أخضر للتحسن وأحمر للتراجع.',warn:'المؤشرات تعكس ما حُفظ من تقارير، فالأيام غير الموثقة تُحسب نقصاً في الالتزام.',
+ tour:[{tab:'mgr',sel:'#mgDate',t:'اختر الفترة',d:'أي يوم داخل الأسبوع أو الشهر يكفي.'},{tab:'mgr',sel:'#mgW',t:'أسبوع أو شهر',d:'بدّل بين العرضين.'},{tab:'mgr',sel:'#mgPdf',t:'التصدير',d:'احفظ اللوحة PDF أو PNG أو شاركها.'}]},
 {id:'port',ic:'doc',c:3,v:2,t:'ملف المدرسة الفصلي',sub:'مؤشرات ورسوم وشواهد في ملف واحد للمشرف',r:['t','p'],go:'port',k:'ملف فصلي انجاز مشرف زياره شواهد pdf مؤشرات',
  steps:[['احفظ تقاريرك اليومية','الملف يجمع ما حفظته من تقارير خلال الفصل.'],['افتح «ملف المدرسة الفصلي»','يختار الموقع تلقائياً الفترة من أول تقرير حتى اليوم، ويمكنك تغييرها.','f:من تاريخ|mm/dd/yyyy'],['راجع صفحاته','غلاف بمؤشر الحضور، ثم المؤشرات والحصيلة الشهرية، ثم الرؤى وأفضل الأيام وأدناها، ثم معرض الشواهد.'],['اختر تضمين الشواهد','فعّل «تضمين معرض الشواهد» أو أوقفه حسب الحاجة.'],['صدّر الملف','احفظه PDF أو أرسله مباشرة.','b:حفظ PDF (متعدد الصفحات)']],
  tip:'ينفع لزيارة المشرف ونهاية الفصل، ولا يحتاج منك إدخال أي بيانات إضافية.',
@@ -2204,7 +2219,7 @@ const FAQ=[
 ['لم تُحل مشكلتي','اضغط «راسلني على واتساب» أسفل الصفحة وسأساعدك.','تواصل مساعده']
 ];
 T.find(t=>t.faq).steps=FAQ.map(x=>[x[0],x[1]]);
-const TC={start:'daily',daily:'daily',ev:'daily',week:'wm',month:'wm',evid:'wm',log:'logs',stats:'logs',set:'start',exam:'exam',plan:'plan',sdaily:'sreport',slog:'sreport',sstats:'sreport',sweek:'sreport',smon:'sreport',scl:'slink',supgate:'slink',brief:'brief',port:'port',sdash:'sdash'};
+const TC={start:'daily',daily:'daily',ev:'daily',week:'wm',month:'wm',evid:'wm',log:'logs',stats:'logs',set:'start',exam:'exam',plan:'plan',sdaily:'sreport',slog:'sreport',sstats:'sreport',sweek:'sreport',smon:'sreport',scl:'slink',supgate:'slink',brief:'brief',port:'port',mgr:'mgr',sdash:'sdash'};
 const TT=id=>T.find(x=>x.id===id);
 const pill=s=>s.replace(/«([^»]+)»/g,'<span class="hpl">$1</span>');
 const vis=t=>H.role==='all'||t.r.includes('*')||t.r.includes(H.role);
@@ -2538,6 +2553,77 @@ try{brHome()}catch(e){}
   b.innerHTML='تنبيه: هذه نسخة غير رسمية من «منظومة التقارير». لسلامة بياناتك استخدم النسخة الرسمية: <a href="'+OFF+'" style="color:#FFE7A8;font-weight:800;text-decoration:underline">افتح النسخة الرسمية</a>';
   document.body.insertBefore(b,document.body.firstChild)};
  try{if(!trusted(location.hostname))window.__offShow()}catch(e){}
+})();
+
+/* ===== لوحة المدير ===== */
+(function(){
+const E_=id=>document.getElementById(id);
+let MGM='week';Object.defineProperty(window,'__mgMode',{get:()=>MGM});
+const tgt=()=>+CFG.target||95;
+const lvC={red:'#C23B3B',amber:'#B07A12',green:'#057A4D'},lvB={red:'#FDF0F0',amber:'#FBF5E3',green:'#E6F3EE'};
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
+const kc=(l,v,c,s)=>'<div class="k" style="padding:10px 4px;border-top:4px solid '+(c||'#15445A')+'"><b style="font-size:25px;color:'+(c||'#15445A')+'">'+v+'</b><span style="font-size:14px">'+l+'</span>'+(s?'<span style="display:block;font-size:12.5px;margin-top:2px;color:'+s[1]+'">'+s[0]+'</span>':'')+'</div>';
+const dlt=(a,b)=>{if(b==null||isNaN(b))return null;const x=a-b;if(Math.abs(x)<0.05)return['= مماثل للفترة السابقة','#4F6B77'];return[(x>0?'▲ ':'▼ ')+f1(Math.abs(x))+' نقطة',x>0?'#057A4D':'#C23B3B']};
+const pad=n=>String(n).padStart(2,'0');
+function rng(){const v=E_('mgDate').value||todayG();
+ if(MGM==='week'){const a=sunday(v);return{a,b:addD(a,6),pa:addD(a,-7),pb:addD(a,-1),e:addD(a,4),lab:'الأسبوع',pl:'الأسبوع السابق'}}
+ const y=+v.slice(0,4),m=+v.slice(5,7),L=new Date(y,m,0).getDate(),py=m===1?y-1:y,pm=m===1?12:m-1,PL=new Date(py,pm,0).getDate();
+ return{a:v.slice(0,7)+'-01',b:v.slice(0,7)+'-'+pad(L),pa:py+'-'+pad(pm)+'-01',pb:py+'-'+pad(pm)+'-'+pad(PL),e:v.slice(0,7)+'-'+pad(L),lab:'الشهر',pl:'الشهر السابق'}}
+function mgData(){const r=rng(),d=R.filter(x=>x.id>=r.a&&x.id<=r.b).sort(byId),pv=R.filter(x=>x.id>=r.pa&&x.id<=r.pb),t=todayG(),g=d.length?mAgg(d):null,pg=pv.length?mAgg(pv):null;
+ const exp=Math.max(schoolDays(r.a,r.b<t?r.b:t),d.length),evD=d.filter(x=>(x.ev&&x.ev.length)||(x.tr&&x.tr.length)).length,hwD=d.filter(x=>num(x.hw)>0||num(x.enr)>0).length,wd={};
+ d.forEach(x=>{(wd[x.day]=wd[x.day]||[]).push(pc(x))});return{r,d,g,pg,exp,evD,hwD,wd}}
+function mgAl(x){const A=[],T=tgt();if(!x.g)return A;const g=x.g;
+ A.push(g.A<T?{lv:'red',t:'متوسط حضور الطلاب '+f1(g.A)+'٪ دون المستهدف ('+ar(T)+'٪).'}:{lv:'green',t:'حضور الطلاب '+f1(g.A)+'٪ محقق للمستهدف ('+ar(T)+'٪).'});
+ if(x.pg&&g.A<x.pg.A-1)A.push({lv:'amber',t:'تراجع حضور الطلاب '+f1(x.pg.A-g.A)+' نقطة عن '+x.r.pl+'.'});
+ if(g.T<90)A.push({lv:'amber',t:'متوسط حضور المعلمين '+f1(g.T)+'٪ وهو أقل من ٩٠٪.'});
+ if(x.d.length<x.exp)A.push({lv:'amber',t:'لم يُوثَّق '+ar(x.exp-x.d.length)+' من '+ar(x.exp)+' أيام دراسية.'});
+ if(x.d.length>1&&g.lo&&pc(g.lo)<T-3)A.push({lv:'amber',t:'أدنى حضور كان يوم '+g.lo.day+' ('+f1(pc(g.lo))+'٪).'});
+ if(x.evD<x.d.length)A.push({lv:'amber',t:'شواهد مرفقة في '+ar(x.evD)+' فقط من '+ar(x.d.length)+' أيام موثقة.'});
+ if(!g.hw&&!g.en)A.push({lv:'amber',t:'لا واجبات ولا إثراءات مسجلة في هذه الفترة.'});
+ return A}
+function mgRec(x){const R_=[],T=tgt();if(!x.g)return R_;const g=x.g;
+ if(g.A<T)R_.push('متابعة أسباب غياب الطلاب والتواصل مع أولياء أمور المتكرر غيابهم');
+ if(x.pg&&g.A<x.pg.A-1)R_.push('مراجعة أسباب تراجع الحضور مقارنة بـ'+x.r.pl);
+ if(x.d.length>1&&g.lo&&pc(g.lo)<T-3)R_.push('دراسة سبب انخفاض الحضور يوم '+g.lo.day);
+ if(g.T<90)R_.push('متابعة غياب المعلمين وتوزيع حصص الانتظار');
+ if(x.d.length<x.exp)R_.push('استكمال توثيق الأيام الناقصة');
+ if(x.evD<x.d.length)R_.push('إرفاق شواهد في كل يوم دراسي');
+ if(!g.hw&&!g.en)R_.push('تفعيل الواجبات والإثراءات في المنصة');
+ return R_}
+const bar=(l,v,n)=>{const p=n?Math.round(v/n*100):0,c=p>=90?'#057A4D':p>=70?'#B07A12':'#C23B3B';return '<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:15.5px;margin-bottom:4px"><span>'+l+'</span><b style="color:'+c+'">'+ar(v)+' من '+ar(n)+' ('+ar(p)+'٪)</b></div><div style="height:14px;border-radius:7px;background:#E1EBE8;overflow:hidden"><i style="display:block;height:100%;width:'+p+'%;background:'+c+';border-radius:7px"></i></div></div>'};
+function mgPages(x){const hd=hdr('<span style="display:block;font-size:18px;white-space:nowrap">لوحة المدير — التعليم عن بُعد</span><span class="sn" style="font-size:24px">'+esc(S.school)+'</span>');
+ if(!x.g)return[hd+'<div class="card" style="font-size:18px;line-height:1.8">لا توجد تقارير محفوظة في هذه الفترة. احفظ تقاريرك اليومية أولاً.</div>'];
+ const g=x.g,rt=rate(g.A),T=tgt(),C=2*Math.PI*86,len=C*Math.min(100,g.A)/100,dA=dlt(g.A,x.pg&&x.pg.A),dT=dlt(g.T,x.pg&&x.pg.T),r=x.r;
+ const wdv=DN.filter(n=>x.wd[n]).map(n=>({n,v:x.wd[n].reduce((a,b)=>a+b,0)/x.wd[n].length}));
+ const wdh=wdv.length>1?'<div class="card"><div class="sec">متوسط حضور الطلاب حسب أيام الأسبوع</div>'+wdv.map(o=>{const c=o.v>=T?'#057A4D':o.v>=T-5?'#B07A12':'#C23B3B';return '<div style="display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:15.5px"><span style="width:74px">'+o.n+'</span><div style="flex:1;height:16px;border-radius:8px;background:#E1EBE8;overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(2,Math.min(100,o.v))+'%;background:'+c+'"></i></div><b style="width:60px;text-align:left;color:'+c+'">'+f1(o.v)+'٪</b></div>'}).join('')+'</div>':'';
+ const p1=hd+'<div class="strip"><div class="chip">'+r.lab+' <b style="font-size:17px">'+gfmt(r.a)+' – '+gfmt(r.e)+'</b></div><div class="chip">'+ar(x.d.length)+' من '+ar(x.exp)+' أيام موثقة</div></div>'
+  +'<div class="card" style="display:flex;align-items:center;gap:18px"><svg width="170" height="170" viewBox="0 0 200 200" style="flex:none"><circle cx="100" cy="100" r="86" fill="none" stroke="#E1EBE8" stroke-width="16"/><circle cx="100" cy="100" r="86" fill="none" stroke="'+rt.c+'" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+len+' '+C+'" transform="rotate(-90 100 100)"/><text x="100" y="108" text-anchor="middle" font-size="44" font-weight="800" fill="#15445A" font-family="Tajawal">'+f1(g.A)+'٪</text></svg>'
+  +'<div style="flex:1"><div style="font-size:15px;color:#4F6B77">الحالة العامة</div><div style="font-size:30px;font-weight:800;color:'+rt.c+';line-height:1.4">'+rt.t+'</div><div style="font-size:16px;color:#15445A;line-height:1.8">متوسط حضور الطلاب مقابل المستهدف ('+ar(T)+'٪)'+(dA?'<br><span style="color:'+dA[1]+';font-weight:800">'+dA[0]+'</span> عن '+r.pl:'')+'</div></div></div>'
+  +'<div class="kpis">'+kc('حضور الطلاب',f1(g.A)+'٪',rt.c,dA)+kc('حضور المعلمين',f1(g.T)+'٪','#2B5C8A',dT)+kc('الأيام الموثقة',ar(x.d.length)+' / '+ar(x.exp),'#12917D')+kc('غياب الطلاب',ar(g.ab),'#C23B3B')+'</div>'
+  +'<div class="kpis">'+kc('الحصص المتزامنة',ar(g.L),'#15445A')+kc('الواجبات',ar(g.hw),'#15445A')+kc('الإثراءات',ar(g.en),'#15445A')+kc('أيام بشواهد',ar(x.evD)+' / '+ar(x.d.length),'#15445A')+'</div>'
+  +(x.d.length>1?'<div class="card"><div class="sec">اتجاه حضور الطلاب</div>'+chart(x.d)+'</div>':'');
+ const al=mgAl(x),rec=mgRec(x);
+ const p2=hd+wdh+'<div class="card"><div class="sec">الالتزام بالتوثيق</div>'+bar('توثيق الأيام الدراسية',x.d.length,x.exp)+bar('إرفاق الشواهد',x.evD,x.d.length)+bar('تسجيل الواجبات أو الإثراءات',x.hwD,x.d.length)+'</div>'
+  +'<div class="card"><div class="sec">ما يحتاج انتباهك</div>'+al.map(a=>'<div style="display:flex;gap:8px;align-items:flex-start;background:'+lvB[a.lv]+';border:1px solid '+lvC[a.lv]+'33;border-radius:12px;padding:9px 12px;margin-bottom:6px;font-size:15.5px;line-height:1.7;color:'+lvC[a.lv]+'"><b>'+(a.lv==='green'?'✓':a.lv==='red'?'!':'▲')+'</b><span>'+esc(a.t)+'</span></div>').join('')+'</div>'
+  +'<div class="card"><div class="sec">توصيات مقترحة</div>'+(rec.length?'<div style="font-size:16.5px;line-height:1.9;color:#15445A">'+rec.map((q,i)=>'<div style="display:flex;gap:10px;margin-bottom:6px"><b style="color:#057A4D">'+ar(i+1)+'.</b><span>'+esc(q)+'</span></div>').join('')+'</div>':'<div style="font-size:16.5px;line-height:1.9;color:#057A4D">المؤشرات مستقرة. الاستمرار على المستوى الحالي مع المحافظة على التوثيق اليومي.</div>')+'<div style="font-size:13px;color:#7B8E96;margin-top:10px">مبنية آلياً على الأرقام المحفوظة في تقارير التعليم عن بُعد.</div></div>';
+ return[p1,p2]}
+function mgDraw(){const di=E_('mgDate');if(!di.value){const l=[...R].sort(byId).pop();di.value=l?l.id:todayG()}
+ E_('mgW').className=MGM==='week'?'':'sec2';E_('mgM').className=MGM==='month'?'':'sec2';
+ const x=mgData(),pages=mgPages(x);
+ E_('mgWrap').innerHTML='<div id="mgBox" style="position:relative;margin:0 auto"><div class="p multi" id="mgSheet" style="transform-origin:0 0">'+pgWrapG(pages,'إعداد: '+S.prep,'مدير المدرسة: '+S.principal)+'</div></div>';
+ const sh=E_('mgSheet');autoFit(sh);fitBox('mgBox','mgSheet');if(document.fonts)document.fonts.ready.then(()=>{autoFit(sh);fitBox('mgBox','mgSheet')})}
+window.mgInit=function(){mgDraw()};
+function mgTxt(){const x=mgData();if(!x.g)return'';const g=x.g,r=x.r,rt=rate(g.A),dA=dlt(g.A,x.pg&&x.pg.A);
+ return '*لوحة المدير — '+S.school+'*\n'+r.lab+': '+gfmt(r.a)+' – '+gfmt(r.e)+'\n\nالحالة العامة: '+rt.t+'\nحضور الطلاب: '+f1(g.A)+'٪ (المستهدف '+ar(tgt())+'٪)'+(dA?' '+dA[0]:'')+'\nحضور المعلمين: '+f1(g.T)+'٪\nالأيام الموثقة: '+ar(x.d.length)+' من '+ar(x.exp)+'\nغياب الطلاب: '+ar(g.ab)+'\nالحصص: '+ar(g.L)+' | الواجبات: '+ar(g.hw)+' | الإثراءات: '+ar(g.en)+(mgRec(x).length?'\n\nتوصيات:\n'+mgRec(x).map((q,i)=>ar(i+1)+'. '+q).join('\n'):'')}
+document.addEventListener('click',async e=>{const g=s=>e.target.closest&&e.target.closest(s);let b;
+ if((b=g('[data-mgm]'))){MGM=b.dataset.mgm;mgDraw();return}
+ if(g('#mgPrev')||g('#mgNext')){const dir=g('#mgNext')?1:-1,v=E_('mgDate').value||todayG();if(MGM==='week')E_('mgDate').value=addD(sunday(v),7*dir);else{let y=+v.slice(0,4),m=+v.slice(5,7)+dir;if(m<1){m=12;y--}if(m>12){m=1;y++}E_('mgDate').value=y+'-'+pad(m)+'-01'}mgDraw();return}
+ if(g('#mgPdf')){exportPgs(E_('mgSheet'),'pdf','لوحة-المدير-'+E_('mgDate').value,'mgMsg');return}
+ if(g('#mgPng')){exportPgs(E_('mgSheet'),'png','لوحة-المدير-'+E_('mgDate').value,'mgMsg');return}
+ if(g('#mgSh')){shareRun(()=>exportPgs(E_('mgSheet'),'pdf','لوحة-المدير-'+E_('mgDate').value,'mgMsg'),'mgMsg');return}
+ if(g('#mgWa')||g('#mgCp')){const t=mgTxt();if(!t){say('mgMsg','لا توجد تقارير محفوظة في هذه الفترة.');return}if(g('#mgWa'))window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');else{try{await navigator.clipboard.writeText(t);say('mgMsg','تم نسخ الملخص.')}catch(er){prompt('انسخ الملخص:',t)}}return}
+});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='mgDate')mgDraw()});
 })();
 
 render();
