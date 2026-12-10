@@ -1126,6 +1126,10 @@ html[data-theme=dark] .hm-td i{background:#16232B}
 html[data-theme=dark] #homeNews .hm-i,html[data-theme=dark] .hm-nwh .hm-i{background:rgba(255,255,255,.07)}
 html[data-theme=dark] #homeNews .hm-bd.new,html[data-theme=dark] #hmNwM .hm-bd.new{background:#4A3F1A;color:#F3E2A6}
 @media(prefers-reduced-motion:reduce){#hmNwM,.hm-nwp{transition:none!important}}
+#v-home:not(:has(#hmRoot))>:is(.hsec,.cardg,.lkg){display:none!important}
+#v-home:not(:has(#hmRoot))::after{content:"";display:block;height:180px;margin-top:10px;border-radius:16px;background:linear-gradient(90deg,#EEF3F1,#F7FAF9,#EEF3F1);background-size:200% 100%;animation:hmpre 1.2s linear infinite}
+@keyframes hmpre{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){#v-home:not(:has(#hmRoot))::after{animation:none}}
 </style>
 <style>.up-ly{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}.up-ly select{flex:1}.up-cr .up-m{max-width:560px}</style></head>
 <body>
