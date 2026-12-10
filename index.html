@@ -6612,6 +6612,7 @@ const HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeri
 const hparts=ds=>{try{const p=HF.formatToParts(new Date(ds+'T12:00:00')),v=t=>+p.find(x=>x.type===t).value.replace(/\D/g,'');return[v('year'),v('month'),v('day')]}catch(e){return null}};
 function hijToG(y,m,d){if(!(y>1300&&y<1600&&m>=1&&m<=12&&d>=1&&d<=30))return'';const base=new Date(Date.UTC(622,6,16)+((y-1)*354.367+(m-1)*29.53+(d-1))*864e5);for(let k=-6;k<=6;k++){const t=new Date(base.getTime()+k*864e5),ds=t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0'),p=hparts(ds);if(p&&p[0]===y&&p[1]===m&&p[2]===d)return ds}return''}
 const hfmt=ds=>{const p=hparts(ds);return p?ad(p[0]+'/'+p[1]+'/'+p[2])+' هـ':''};
+const dateCheck=ds=>{if(!ds)return{ok:false,t:''};const p=hparts(ds),dn=dayN(ds);return{ok:!!(p&&dn),t:dn+' '+dfm(ds)+' — '+hfmt(ds)}};
 const hyNow=()=>{const p=hparts(T0());return p?String(p[0]):'1448'};
 /* ---------- الأدوار (واجهة محلية فقط — ليست حماية خادمية) ---------- */
 const ROLES={'مدير المدرسة':{c:1,e:1,a:1,vi:1,civ:1,cfg:1},'مقيّم مخوّل':{c:1,e:1,a:0,vi:1,civ:0,cfg:0},'وكيل (بصلاحية ممنوحة)':{c:0,e:0,a:0,vi:1,civ:0,cfg:0},'مشرف تربوي':{c:0,e:0,a:0,vi:0,civ:0,cfg:0},'معلم (يطّلع على تقييمه فقط)':{c:0,e:0,a:0,vi:0,own:1,civ:0,cfg:0},'مشاهد (قراءة فقط)':{c:0,e:0,a:0,vi:1,civ:0,cfg:0}};
@@ -6918,7 +6919,7 @@ function fieldChange(t,live){
  const ev=EV(V.ev);if(!ev)return;if(lockedEv(ev)||!can('e')){return}const p=t.dataset.f;let v=t.value;
  if(p==='hdate'){const q=ad0(v).split('/').map(Number);const gd=hijToG(q[0],q[1],q[2]);const dc=g('peDc');if(!gd){if(dc){dc.className='pe-dc bad';dc.textContent='تاريخ هجري غير صالح (الصيغة ١٤٤٨/٥/٢)'}return}ev.date=gd;const d=dateCheck(gd);if(dc){dc.className='pe-dc ok';dc.textContent='اليوم والتاريخ: '+d.t}saveL();return}
  if(p==='date'){if(!v)return;ev.date=v;const d=dateCheck(v),dc=g('peDc'),h=g('peHj');if(dc){dc.className='pe-dc '+(d.ok?'ok':'bad');dc.textContent=d.ok?'اليوم والتاريخ: '+d.t:'تاريخ غير صالح'}const pp=hparts(v);if(h&&pp)h.value=ad(pp.join('/'));ev.h.push({t:Date.now(),u:USER(),a:'تعديل التاريخ'});saveL();return}
- if(p==='snap.name'&&!live){const t2=D.teachers.find(x=>nzs(x.name)===nzs(v));if(t2){ev.tid=t2.id;Object.assign(ev.snap,{name:t2.name,spec:t2.spec||'',subj:t2.subj||'',grades:t2.grades||'',cid:t2.cid||''});setStatus(ev);saveL();redraw();return}}
+ if(p==='snap.name'&&!live){const t2=D.teachers.find(x=>nzs(x.name)===nzs(v));if(t2){if(ev.tid===t2.id){ev.snap.name=t2.name;saveL();return}ev.tid=t2.id;Object.assign(ev.snap,{name:t2.name,spec:t2.spec||'',subj:t2.subj||'',grades:t2.grades||'',cid:t2.cid||''});setStatus(ev);saveL();redraw();return}}
  if(p==='snap.cid'&&!can('civ'))return;
  setPath(ev,p,v);if(/^(type|period|year)$/.test(p))ev.h.push({t:Date.now(),u:USER(),a:'تعديل '+p+' إلى '+v});setStatus(ev);saveL();const sv=g('peSv');if(sv)sv.textContent='تم الحفظ تلقائياً '+new Date().toLocaleTimeString('ar-SA')}
 function openEv(id,step){const e=EV(id);if(!e){toast('التقييم غير موجود');return}if(!R().vi&&!(R().own&&nzs(e.snap.name)===nzs(D.set.user))){toast('لا تتيح صلاحيتك فتح التقييمات الفردية');return}V={tab:'form',f:V.f,ev:id,step:step||0,tid:null,view:null,qk:null};draw();scrollTo(0,0)}
