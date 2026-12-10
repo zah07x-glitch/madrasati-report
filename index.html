@@ -6088,13 +6088,44 @@ function decParts(c,d){
   {h:'<div style="font-size:15px;line-height:2;font-weight:700;margin:6px 0">'+esc(t.form.replace('{year}',d.year||yrTxt(c)))+'</div>',w:2},
   {tab:{cols:['م','الاسم','الوصف الوظيفي','العمل المكلف به'],rows:rows}},
   {h:'<div class="sec" style="margin-top:10px">'+esc(t.goalsT)+'</div><div style="font-size:14px;line-height:1.9">'+esc(t.goals)+'</div>',w:3},
-  {h:'<div class="sec" style="margin-top:10px">ضوابط العمل</div><ol style="font-size:14px;line-height:1.9;margin:4px 0">'+t.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div style="font-size:14px">مدة التكليف: '+esc(t.dur)+'</div>',w:2+t.rules.length*1.4},
-  {h:'<div class="sec" style="margin-top:10px">المهام</div><ol style="font-size:14px;line-height:1.9;margin:4px 0">'+t.tasks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>',w:2+t.tasks.length*1.3},
-  {h:sigBlock(),w:5}];
+  {list:{head:'ضوابط العمل',items:t.rules,after:'<div style="font-size:14px">مدة التكليف: '+esc(t.dur)+'</div>'}},
+  {list:{head:'المهام',items:t.tasks}},
+  {h:sigBlock(),w:5,keep:1}];
  return{title:'قرار '+t.n,items:items};
 }
 const sigBlock=()=>'<div style="display:flex;justify-content:flex-end;margin-top:26px;font-size:15px"><div style="text-align:center;min-width:220px"><div>مدير المدرسة</div><div style="font-weight:800;margin-top:6px">'+esc(S.principal||'')+'</div><div style="margin-top:22px">التوقيع: ..........................</div></div></div>';
-const mkPages=(p,meta)=>window.LTX.packPages(p.title,meta||'',p.items);
+/* ترقيم الصفحات بالقياس الفعلي في DOM: لا فراغات كبيرة ولا بنود يتيمة (التوقيع/العناوين تبقى مع ما قبلها/بعدها) */
+function mkPages(p,meta){
+ const hd=hdr('<span style="display:block;font-size:18px;white-space:nowrap">'+esc(p.title)+'</span><span class="sn" style="font-size:24px">'+esc(S.school)+'</span>');
+ const sb=document.createElement('div');sb.style.cssText='position:fixed;left:-99999px;top:0;visibility:hidden;pointer-events:none';
+ sb.innerHTML='<div class="p multi"><div class="pg"><div class="pgi"><div class="pgc"></div></div><div class="pf"><span>.</span><span>.</span><span>.</span></div></div></div>';
+ document.body.appendChild(sb);
+ const pgi=sb.querySelector('.pgi'),pgc=sb.querySelector('.pgc');
+ const fit=h=>{pgc.innerHTML=h;return pgc.scrollHeight<=pgi.clientHeight+1};
+ const pages=[],first=hd+(meta||'');let cur=first,cnt=0;
+ const flush=()=>{pages.push(cur);cur=hd;cnt=0};
+ const place=h=>{if(fit(cur+h)){cur+=h;cnt++;return}if(cnt){flush()}cur+=h;cnt++};
+ const isHead=x=>x.h&&/^<div class="sec"[^>]*>[^<]{0,80}<\/div>$/.test(x.h);
+ const units=[];let pre='';
+ p.items.forEach(x=>{if(isHead(x)){pre+=x.h;return}if(x.keep&&units.length&&!pre){units[units.length-1].tail+=x.h;return}units.push({pre:pre,x:x,tail:''});pre=''});
+ if(pre)units.push({pre:pre,x:{h:'' },tail:''});
+ const tmk=(x,rs,fc,lst,u)=>{const kv=!!x.kv,rows=kv?x.kv:x.tab.rows,cols=kv?null:x.tab.cols,head=kv?x.head:x.tab.head;
+  return(fc?u.pre+(head?'<div class="sec" style="margin-top:10px">'+esc(head)+'</div>':''):'')+'<table style="font-size:13px;margin-top:6px;width:100%">'+(cols?'<tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>':'')+rs.map(r=>kv?'<tr><th style="width:30%;text-align:right;padding:6px 8px">'+esc(r[0])+'</th><td style="text-align:right;white-space:pre-wrap;padding:6px 8px">'+esc(r[1]==null?'':r[1])+'</td></tr>':'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>'+(lst?u.tail:'')};
+ units.forEach(u=>{const x=u.x;
+  if(x.list){const its=x.list.items,lk=(rs,i0,fc,lst)=>(fc?u.pre+'<div class="sec" style="margin-top:10px">'+esc(x.list.head)+'</div>':'')+'<ol start="'+(i0+1)+'" style="font-size:14px;line-height:1.9;margin:4px 0">'+rs.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol>'+(lst?(x.list.after||'')+u.tail:'');let i=0,fc=true;
+   while(i<its.length){let n=its.length-i,ok=0;
+    for(;n>=1;n--){if(fit(cur+lk(its.slice(i,i+n),i,fc,i+n>=its.length))){ok=1;break}}
+    if(!ok){if(cnt){flush();continue}n=1}
+    cur+=lk(its.slice(i,i+n),i,fc,i+n>=its.length);cnt++;i+=n;fc=false;if(i<its.length)flush()}
+  }else if(x.kv||x.tab){const rows=x.kv||x.tab.rows;let i=0,fc=true;
+   while(i<rows.length){let n=rows.length-i,ok=0;
+    for(;n>=1;n--){if(fit(cur+tmk(x,rows.slice(i,i+n),fc,i+n>=rows.length,u))){ok=1;break}}
+    if(!ok){if(cnt){flush();continue}n=1}
+    cur+=tmk(x,rows.slice(i,i+n),fc,i+n>=rows.length,u);cnt++;i+=n;fc=false;if(i<rows.length)flush()}
+  }else place(u.pre+x.h+u.tail)});
+ if(cnt||!pages.length)pages.push(cur);
+ sb.remove();return pages;
+}
 function cDec(c,t){
  const ds=decs(c.id),d=ds[ds.length-1],ro=!can('e');
  let h='';
@@ -6106,7 +6137,7 @@ function cDec(c,t){
  if(ds.length>1)h+='<div class="panel"><h2>إصدارات القرار</h2>'+ds.map(x=>'<div class="cmx-r"><b>نسخة '+ad(x.ver)+'</b> '+stB(x.status,docCol[x.status])+'<small>'+(x.no?'رقم '+esc(x.no)+' · ':'')+(x.date?dfm(x.date):'بلا تاريخ')+(x.apAt?' · اعتُمد '+new Date(x.apAt).toLocaleDateString('ar-SA'):'')+'</small></div>').join('')+'</div>';
  return h;
 }
-function decPreview(c,d){const p=decParts(c,d);return p.items.map(x=>x.h?x.h:x.tab?'<table class="cmx-t"><tr>'+x.tab.cols.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr>'+x.tab.rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>':'').join('')}
+function decPreview(c,d){const p=decParts(c,d);return p.items.map(x=>x.h?x.h:x.list?'<div class="sec">'+esc(x.list.head)+'</div><ol>'+x.list.items.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol>'+(x.list.after||''):x.tab?'<table class="cmx-t"><tr>'+x.tab.cols.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr>'+x.tab.rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</table>':'').join('')}
 
 /* ---------- الاجتماعات ---------- */
 const nextNo=cid=>mtgs(cid).reduce((a,m)=>Math.max(a,m.no||0),0)+1;
@@ -6171,12 +6202,12 @@ function minPages(m){
  const op=m.date?'إنه في تمام الساعة '+esc(tm)+' من يوم '+esc(dayN(m.date))+' الموافق '+esc(dfm(m.date))+' م ('+esc(hfmt(m.date))+')':TX.open;
  const items=[{h:'<div style="text-align:center;font-size:18px;font-weight:800;margin:6px 0">محضر '+esc(m.title)+' — '+esc(t.n)+'</div><div style="font-size:15px;line-height:2">'+op+'، عقد '+esc(t.n)+' بمدرسة '+esc(S.school)+' اجتماعه.</div>',w:5},
   {tab:{cols:['البيان','التفصيل'],rows:[[TX.boxes[0],dt+(m.time?' — '+m.time:'')],[TX.boxes[1],m.place||'............'],[TX.boxes[2],at.filter(a=>a.att==='حاضر').map(a=>a.name||'............').join('، ')||'............'],[TX.boxes[3],m.target||'............']]}},
-  {h:'<div class="sec" style="margin-top:10px">'+esc(TX.agendaT)+'</div><ol style="font-size:14px;line-height:1.9;margin:4px 0">'+(ag.length?ag.map(a=>'<li>'+esc(a.t)+'</li>').join(''):'<li>............</li>')+'</ol>',w:4+ag.length*1.3},
+  {list:{head:TX.agendaT,items:ag.length?ag.map(a=>a.t):['............']}},
   {h:'<div class="sec" style="margin-top:10px">'+esc(TX.recT)+'</div><div style="font-size:14px;margin:4px 0">'+esc(TX.recIntro)+'</div>',w:3},
   {tab:{cols:TX.recCols,rows:rs.length?rs.map((r,i)=>[ad(i+1),r.t,r.by||'',r.dur||(r.due?dfm(r.due):''),r.dept||'']):[['','','','','']]}},
   {h:'<div style="font-size:15px;margin:12px 0">'+esc(TX.close)+'</div>',w:2},
   {tab:{head:TX.sigT,cols:TX.sigCols,rows:at.map((a,i)=>[ad(i+1),a.name||'............',a.t,a.r,a.att==='حاضر'?'':'('+a.att+')'])}},
-  {h:sigBlock(),w:5}];
+  {h:sigBlock(),w:5,keep:1}];
  return{title:'محضر '+m.title,items:items};
 }
 
@@ -6256,18 +6287,18 @@ function parts(k,c,m){
  const t=c&&TP(c);
  switch(k){
  case'dec':{const d=lastDec(c.id);return d?decParts(c,d):{title:'قرار '+t.n,items:[{h:'<div class="cmx-wn">لم يُعدّ قرار التشكيل بعد.</div>',w:3}]}}
- case'goals':return{title:'الأهداف والمهام والاختصاصات — '+t.n,items:[{h:'<div class="sec">'+esc(t.goalsT)+'</div><p style="font-size:14px;line-height:1.9">'+esc(t.goals)+'</p>',w:4},{h:'<div class="sec">الضوابط</div><ol style="font-size:14px;line-height:1.9">'+t.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>',w:3+t.rules.length},{h:'<div class="sec">المهام والاختصاصات</div><ol style="font-size:14px;line-height:1.9">'+t.tasks.concat(D.localTasks.filter(x=>x.cid===c.id).map(x=>x.t)).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>',w:3+t.tasks.length*1.3}]};
+ case'goals':return{title:'الأهداف والمهام والاختصاصات — '+t.n,items:[{h:'<div class="sec">'+esc(t.goalsT)+'</div><p style="font-size:14px;line-height:1.9">'+esc(t.goals)+'</p>',w:4},{list:{head:'الضوابط',items:t.rules}},{list:{head:'المهام والاختصاصات',items:t.tasks.concat(D.localTasks.filter(x=>x.cid===c.id).map(x=>x.t))}}]};
  case'mem':return{title:'كشف أعضاء '+t.n,items:[memTbl(c)]};
  case'plan':return{title:'الخطة الزمنية لاجتماعات '+t.n,items:[meetTbl(c)]};
- case'agenda':return{title:'جدول أعمال '+m.title,items:[{h:'<div style="font-size:14px">'+esc(TP(CM(m.cid)).n)+' — '+(m.date?dayN(m.date)+' '+dfm(m.date):'الموعد: ............')+'</div>',w:2},{h:'<ol style="font-size:15px;line-height:2">'+(agOf(m.id).map(a=>'<li>'+esc(a.t)+'</li>').join('')||'<li>............</li>')+'</ol>',w:3+agOf(m.id).length*1.5}]};
+ case'agenda':return{title:'جدول أعمال '+m.title,items:[{h:'<div style="font-size:14px">'+esc(TP(CM(m.cid)).n)+' — '+(m.date?dayN(m.date)+' '+dfm(m.date):'الموعد: ............')+'</div>',w:2},{list:{head:'بنود جدول الأعمال',items:agOf(m.id).length?agOf(m.id).map(a=>a.t):['............']}}]};
  case'min':return minPages(m);
  case'att':{const at=m.snap?m.snap.att:atOf(m.id).map(a=>({name:a.name,t:a.t,r:a.r,att:a.att}));return{title:'كشف حضور '+m.title,items:[{tab:{head:m.title+' — '+(m.date?dfm(m.date):''),cols:['م','الاسم','الوصف الوظيفي','الصفة','الحضور','التوقيع'],rows:at.map((a,i)=>[ad(i+1),a.name||'............',a.t,a.r,a.att,''])}}]}}
  case'mf':{const rs=mrecs(m.id);return{title:'صفحة متابعة '+m.title,items:[KV([['الاجتماع',m.title],['الموعد',m.date?dayN(m.date)+' '+dfm(m.date):'—'],['حالة المحضر',m.doc],['الانعقاد',m.held?'منفذ (مؤكَّد)':'غير مؤكَّد'],['عدد التوصيات المؤكدة',ad(rs.filter(r=>r.conf).length)],['المنجز منها',ad(rs.filter(r=>r.conf&&r.status==='مكتمل').length)]]),recTbl(rs.filter(r=>r.conf),'متابعة توصيات الاجتماع')]}}
  case'recs':return{title:'سجل توصيات '+t.n,items:[recTbl(recs(c.id).filter(r=>r.conf),'التوصيات المؤكَّدة')]};
  case'rfo':{const rs=recs(c.id).filter(r=>r.conf),st=recStats(rs),late=rs.filter(r=>recSt(r)==='متأخر');return{title:'متابعة تنفيذ التوصيات — '+t.n,items:[KV([['عدد التوصيات المحتسبة',ad(st.n)],['المكتملة',ad(st.done)],['المتأخرة',ad(st.late)],['متوسط الإنجاز',ad(st.prog)+'٪'],['الملغاة (مستبعدة)',ad(st.canceled)],['طريقة الحساب','متوسط نسب الإنجاز للتوصيات المؤكدة دون الملغاة']]),recTbl(rs,'جميع التوصيات'),{h:'<div class="sec" style="margin-top:10px">المتأخرة: '+ad(late.length)+'</div>',w:2}]}}
  case'ev':{const es=evid(c.id);return{title:'تقرير الشواهد — '+t.n,items:[{tab:{head:'الشواهد',cols:['م','العنوان','التصنيف','التاريخ','الارتباط','ضمن التقرير'],rows:es.length?es.map((e,i)=>[ad(i+1),e.title,e.cat,dfm(e.date),e.mid?(MT(e.mid)||{}).title||'':e.rid?'توصية':e.kid?'مهمة':'—',e.inc?'نعم':'لا']):[['','لا شواهد','','','','']]}}].concat(es.filter(e=>e.inc&&e.data&&/^data:image/.test(e.data)).map(e=>({h:'<div style="margin:8px 0;text-align:center"><img src="'+e.data+'" style="max-width:100%;max-height:300px;border:1px solid #D5E0DE"><div style="font-size:13px">'+esc(e.title)+' — '+dfm(e.date)+'</div></div>',w:11})))}}
- case'final':{const s=cmStat(c),r=s.r,ms=mtgs(c.id);return{title:'التقرير الختامي — '+t.n,items:[KV([['اللجنة',t.n],['العام الدراسي',yrTxt(c)],['الأعضاء المسمّون',ad(s.filled)+' من '+ad(s.total)],['قرار التشكيل',s.dec?s.dec.status:'لم يُعدّ'],['الاجتماعات المجدولة / المنفذة',ad(s.sched)+' / '+ad(s.held)],['التوصيات المحتسبة / المكتملة / المتأخرة',ad(s.rc.n)+' / '+ad(s.rc.done)+' / '+ad(s.rc.late)],['مؤشر الجاهزية',ad(s.prog)+'٪ (الأوزان المتاحة '+ad(r.avail)+'٪)']]),{tab:{head:'مكونات الجاهزية',cols:['البند','الوزن','النتيجة','ملاحظة'],rows:r.parts.map(p=>[WL[p.k],ad(p.w)+'٪',p.v==null?'غير متاح':ad(Math.round(p.v*100))+'٪',p.note])}},meetTbl(c),recTbl(recs(c.id).filter(r=>r.conf),'التوصيات'),{h:'<div class="sec" style="margin-top:10px">الشواهد المضمَّنة: '+ad(evid(c.id).filter(e=>e.inc).length)+'</div>',w:2},{h:sigBlock(),w:5}]}}
- case'all':{const cs=cmts();return{title:'التقرير الإجمالي للجان والفرق — '+YR().label,items:[{tab:{head:'ملخص اللجان والفرق',cols:['م','اللجنة / الفريق','الأعضاء','الاجتماعات','المنفذة','التوصيات','المتأخرة','الجاهزية'],rows:cs.map((c,i)=>{const s=cmStat(c);return[ad(i+1),TP(c).n,ad(s.filled)+'/'+ad(s.total),ad(s.meet),ad(s.held),ad(s.rc.n),ad(s.rc.late),ad(s.prog)+'٪']})}},{h:'<div class="hint" style="font-size:12px">الجاهزية تُحسب من الأوزان المتاحة لكل لجنة ولا تُعاقَب بالبنود غير المتاحة.</div>',w:2},{h:sigBlock(),w:5}]}}
+ case'final':{const s=cmStat(c),r=s.r,ms=mtgs(c.id);return{title:'التقرير الختامي — '+t.n,items:[KV([['اللجنة',t.n],['العام الدراسي',yrTxt(c)],['الأعضاء المسمّون',ad(s.filled)+' من '+ad(s.total)],['قرار التشكيل',s.dec?s.dec.status:'لم يُعدّ'],['الاجتماعات المجدولة / المنفذة',ad(s.sched)+' / '+ad(s.held)],['التوصيات المحتسبة / المكتملة / المتأخرة',ad(s.rc.n)+' / '+ad(s.rc.done)+' / '+ad(s.rc.late)],['مؤشر الجاهزية',ad(s.prog)+'٪ (الأوزان المتاحة '+ad(r.avail)+'٪)']]),{tab:{head:'مكونات الجاهزية',cols:['البند','الوزن','النتيجة','ملاحظة'],rows:r.parts.map(p=>[WL[p.k],ad(p.w)+'٪',p.v==null?'غير متاح':ad(Math.round(p.v*100))+'٪',p.note])}},meetTbl(c),recTbl(recs(c.id).filter(r=>r.conf),'التوصيات'),{h:'<div class="sec" style="margin-top:10px">الشواهد المضمَّنة: '+ad(evid(c.id).filter(e=>e.inc).length)+'</div>',w:2},{h:sigBlock(),w:5,keep:1}]}}
+ case'all':{const cs=cmts();return{title:'التقرير الإجمالي للجان والفرق — '+YR().label,items:[{tab:{head:'ملخص اللجان والفرق',cols:['م','اللجنة / الفريق','الأعضاء','الاجتماعات','المنفذة','التوصيات','المتأخرة','الجاهزية'],rows:cs.map((c,i)=>{const s=cmStat(c);return[ad(i+1),TP(c).n,ad(s.filled)+'/'+ad(s.total),ad(s.meet),ad(s.held),ad(s.rc.n),ad(s.rc.late),ad(s.prog)+'٪']})}},{h:'<div class="hint" style="font-size:12px">الجاهزية تُحسب من الأوزان المتاحة لكل لجنة ولا تُعاقَب بالبنود غير المتاحة.</div>',w:2},{h:sigBlock(),w:5,keep:1}]}}
  }
 }
 const RPS=[['dec','قرار تشكيل اللجنة','c'],['goals','وثيقة الأهداف والمهام والاختصاصات','c'],['mem','كشف أعضاء اللجنة','c'],['plan','الخطة الزمنية للاجتماعات','c'],['agenda','جدول أعمال الاجتماع','m'],['min','محضر الاجتماع','m'],['att','كشف حضور الاجتماع','m'],['mf','صفحة متابعة الاجتماع','m'],['recs','سجل التوصيات','c'],['rfo','تقرير متابعة تنفيذ التوصيات','c'],['ev','تقرير الشواهد','c'],['final','التقرير الختامي للجنة','c'],['all','تقرير إجمالي لجميع اللجان والفرق','a'],['rc1','سجل متكامل لهذه اللجنة','c'],['rcA','سجل شامل لجميع اللجان والفرق','a']];
@@ -6284,7 +6315,7 @@ const vRep2=()=>'<div class="panel"><h2>مؤشر الجاهزية لجميع ا�
 /* ---------- العارض ---------- */
 function openViewer(o){V0.view=o;draw();scrollTo(0,0)}
 function vViewer(){const v=V0.view;return'<div class="panel"><h2>'+esc(v.title)+'</h2><div class="btns" style="margin-top:0"><button class="sec2" data-a="vback">رجوع</button><button data-a="vpdf">حفظ PDF</button><button class="sec2" data-a="vpng">حفظ PNG</button><button class="sec2" data-a="vdoc">Word</button>'+(v.csv?'<button class="sec2" data-a="vcsv">Excel (CSV)</button>':'')+'</div><div class="hint" id="cmMsg" role="status"></div></div><div id="cmWrap"></div>'}
-function afterViewer(){const v=V0.view,w=g('cmWrap');if(!w)return;let pages;try{pages=v.pages()}catch(e){w.innerHTML='<div class="cmx-wn">تعذّر بناء المعاينة: '+esc(e.message)+'</div>';return}v.cur=pages;window.__cm={t:v.cvT||v.title,sub:v.cvS||'',per:v.per||('العام الدراسي '+YR().label),co:D.set.user||S.prep||S.principal||'',nocv:false};
+function afterViewer(){const v=V0.view,w=g('cmWrap');if(!w)return;if(document.fonts&&document.fonts.status!=='loaded'&&!v.rb){v.rb=1;document.fonts.ready.then(()=>{if(V0.view===v)afterViewer()})}let pages;try{pages=v.pages()}catch(e){w.innerHTML='<div class="cmx-wn">تعذّر بناء المعاينة: '+esc(e.message)+'</div>';return}v.cur=pages;window.__cm={t:v.cvT||v.title,sub:v.cvS||'',per:v.per||('العام الدراسي '+YR().label),co:D.set.user||S.prep||S.principal||'',nocv:false};
  w.innerHTML='<div id="cmBox" style="position:relative;margin:0 auto"><div class="p multi" id="cmSheet" style="transform-origin:0 0">'+pgWrapG(pages,v.right||('اللجان والفرق — '+YR().label),'مدير المدرسة: '+(S.principal||''))+'</div></div>';
  const sh=g('cmSheet');autoFit(sh);fitBox('cmBox','cmSheet');if(document.fonts)document.fonts.ready.then(()=>{autoFit(sh);fitBox('cmBox','cmSheet')})}
 const dlfile=(name,mime,txt)=>{const u=URL.createObjectURL(new Blob([txt],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
@@ -6385,7 +6416,7 @@ const ACT={
  evopen:(d)=>{const e=D.committeeEvidence.find(x=>x.id===d.i);if(!e)return;if(e.link){window.open(e.link,'_blank','noopener')}else if(e.data){const w=window.open('','_blank');if(w){w.document.write('<title>'+esc(e.title)+'</title>'+(/^data:image/.test(e.data)?'<img src="'+e.data+'" style="max-width:100%">':'<iframe src="'+e.data+'" style="width:100%;height:96vh;border:0"></iframe>'))}}},
  rpv:(d)=>{const m=g('rpM');viewReport(d.k,d.i,m?m.value:'')},
  rcgo:(d)=>{V0.f.rc=Object.assign(RC(),{cid:d.i});go('rcd')},
- rcmk:()=>{const f=RC();if(f.cid!=='all'&&!CM(f.cid)){toast('اختر اللجنة');return}if(!f.docs.some(x=>x.on)){toast('اختر وثيقة واحدة على الأقل');return}const r=buildRecord(f.cid,f);openViewer({title:r.title,cvT:r.cvT,cvS:r.cvS,pages:()=>r.pages,name:r.title,right:r.title})},
+ rcmk:()=>{const f=RC();if(f.cid!=='all'&&!CM(f.cid)){toast('اختر اللجنة');return}if(!f.docs.some(x=>x.on)){toast('اختر وثيقة واحدة على الأقل');return}const fc=JSON.parse(JSON.stringify(f)),r=buildRecord(fc.cid,fc);openViewer({title:r.title,cvT:r.cvT,cvS:r.cvS,pages:()=>buildRecord(fc.cid,fc).pages,name:r.title,right:r.title})},
  rcmv:(d)=>{const f=RC(),i=+d.i,j=i+ +d.n;if(j<0||j>=f.docs.length)return;const t=f.docs[i];f.docs[i]=f.docs[j];f.docs[j]=t;redraw()},
  vback:()=>{V0.view=null;draw()},
  vpdf:()=>exportPgs(g('cmSheet'),'pdf',V0.view.name,'cmMsg'),vpng:()=>exportPgs(g('cmSheet'),'png',V0.view.name,'cmMsg'),
@@ -6432,7 +6463,7 @@ function wire(){
  r.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.f&&(t.tagName==='INPUT'&&t.type==='text'||t.tagName==='TEXTAREA')){const[co,id,fl]=t.dataset.f.split('|');if(co==='x')return;setF(co,id,fl,t.value)}});
 }
 window.cmtInit=()=>{ensureYear();wire();draw()};
-window.CMT={D:()=>D,go,ACT,readiness,cmStat,recStats,hijToG,hfmt,buildRecord,parts,pagesOf,newMeeting,V0:()=>V0,openViewer};
+window.CMT={TPL:TPL,viewReport,D:()=>D,go,ACT,readiness,cmStat,recStats,hijToG,hfmt,buildRecord,parts,pagesOf,newMeeting,V0:()=>V0,openViewer};
 
 }
 render();
