@@ -6238,6 +6238,21 @@ window.GN={conv,isF,apply,dict:()=>C.dict};
 setTimeout(apply,200);
 })();
 
+(function(){
+const K='madrasati_gc_v1',DEF=(location.hostname==='zah07x-glitch.github.io')?'https://madrasati-report.goatcounter.com/count':'';
+let U=DEF;try{const o=LS.getItem(K);if(o!==null&&o!==undefined)U=o}catch(e){}
+const ok=u=>/^https:\/\/[a-z0-9-]+\.goatcounter\.com\/count$/i.test((u||'').trim());
+function inject(){if(!ok(U)||!/^https?:$/.test(location.protocol)||document.getElementById('gcScript'))return;const s=document.createElement('script');s.id='gcScript';s.async=true;s.setAttribute('data-goatcounter',U.trim());s.src='https://gc.zgo.at/count.js';s.onerror=()=>{};document.head.appendChild(s)}
+inject();
+function panel(){const b=document.getElementById('schBody');if(!b||document.getElementById('gcPanel'))return;const d=document.createElement('div');d.className='panel';d.id='gcPanel';let skip=false;try{skip=localStorage.getItem('skipgc')==='t'}catch(e){}
+ d.innerHTML='<h2>عدّاد الزوار</h2><div class="hint">يعدّ زيارات موقعك بشكل مجهول عبر خدمة GoatCounter المجانية (بلا كوكيز ولا تتبع أشخاص). يُرسل للعدّاد عنوان الصفحة ونوع الجهاز العام فقط، ولا تُرسل أي بيانات من داخل الموقع كالأسماء والتقارير والقرارات. يُستحسن إخبار المستخدمين بوجود عدّ مجهول للزيارات.</div><div class="grid"><label>رابط العدّاد<input type="text" id="gcU" dir="ltr" placeholder="https://اسمك.goatcounter.com/count" value="'+esc(U||'')+'"></label></div><label class="as-ck" style="margin:8px 0"><input type="checkbox" id="gcSkip"'+(skip?' checked':'')+'><span>لا تحسب زياراتي من هذا الجهاز</span></label><div class="btns"><button id="gcSave">حفظ</button></div><div class="hint" id="gcM" role="status">'+(ok(U)?'العدّاد مفعّل. تشاهد الإحصاءات من لوحة حسابك في GoatCounter.':'العدّاد غير مفعّل. الصق الرابط الذي يظهر لك في حسابك ثم احفظ.')+'</div>';
+ b.appendChild(d)}
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#gcSave'))return;const v=(document.getElementById('gcU').value||'').trim(),m=document.getElementById('gcM');if(v&&!ok(v)){m.textContent='الرابط غير صحيح. الشكل المطلوب: https://اسمك.goatcounter.com/count';return}U=v;try{LS.setItem(K,v);if(document.getElementById('gcSkip').checked)localStorage.setItem('skipgc','t');else localStorage.removeItem('skipgc')}catch(x){}
+ m.textContent=v?'تم الحفظ. أعد فتح الموقع ليبدأ العدّ.':'تم إيقاف العدّاد.';if(v)inject()});
+const si=window.schInit;window.schInit=function(){const r=si&&si.apply(this,arguments);panel();return r};
+window.GC={ok,url:()=>U};
+})();
+
 render();
 </script>
 <script>/* ===== SmartForm UI v1 — طبقة نماذج موحدة (بلا تغيير في بنية الحقول أو بياناتها) ===== */
