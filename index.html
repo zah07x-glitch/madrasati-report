@@ -772,6 +772,7 @@ body.sf-sbs-on #sfBar{display:none!important}
 #v-cmt .cmx-tf{grid-column:1/-1;display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:8px}
 @media(max-width:560px){#v-cmt .cmx-tf{grid-template-columns:1fr}}
 #v-cmt .cmx-mf{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;align-items:end}
+#cmSheet .cv .tt h1{text-wrap:balance;line-height:1.35}#cmSheet .cv .tt .k1{font-size:26px;margin-bottom:8px}
 </style><style>/* ===== Adaptive Smart Navigation System ===== */
 :root{--an-top:60px;--an-h:64px;--an-hc:46px;--an-ac:#4A33B8;--an-t:240ms;--an-e:cubic-bezier(.4,0,.2,1)}
 html[data-theme=dark]{--an-ac:#CDBFFF}
@@ -1656,7 +1657,7 @@ Object.assign(IC,{home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-
 
 /* غلاف التقارير */
 {const ids={sheet:'d',wkSheet:'w',mSheet:'m',eSheet:'e',plSheet:'p',sdSheet:'sd',swSheet:'sw',smSheet:'sm',exSheet:'x',brSheet:'br',gdSheet:'gd',ltSheet:'lt',rdSheet:'rd',cnSheet:'cn',imSheet:'im',cmSheet:'cm',ptSheet:'pt',sbSheet:'sb',mgSheet:'mg'};
- const T={get cm(){const c=window.__cm||{};return[esc(c.t||'اللجان والفرق'),'اللجان والفرق المدرسية']},get im(){const c=window.__im||{};return[esc(c.t||'تقرير أثر البرنامج'),esc(c.sub||'قياس أثر البرامج')]},get cn(){const c=window.__cn||{};return[esc(c.t||'الميزانية التشغيلية'),'الميزانية التشغيلية']},get rd(){const c=window.__rd||{};return[esc(c.t||'مركز الجاهزية'),'الجاهزية للزيارات الإشرافية']},get lt(){const c=window.__lt||{};return[esc(c.t||'الخطابات والمحاضر'),'الخطابات والمحاضر الرسمية']},get gd(){const c=window.__gd||{};return[esc(c.t||'التوجيه الطلابي'),'التوجيه الطلابي']},get x(){const c=window.EXC||{};return[esc(c.t||'جداول الاختبارات')+(c.pv?'<span class="xp">'+esc(c.pv)+'</span>':''),'الاختبارات']},d:['التقرير اليومي','التعليم عن بُعد عبر منصة مدرستي'],w:['التقرير الأسبوعي','التعليم عن بُعد عبر منصة مدرستي'],m:['التقرير الشهري','التعليم عن بُعد عبر منصة مدرستي'],e:['ملف الشواهد','شواهد تنفيذ التعليم عن بُعد'],p:['خطة التحسين','خطة تحسين الأداء والحضور'],sm:['تقرير المشرف الشهري','سير الدراسة عن بعد عبر منصة مدرستي'],sd:['تقرير المشرف اليومي','سير الدراسة عن بعد عبر منصة مدرستي'],sw:['تقرير المشرف الأسبوعي','سير الدراسة عن بعد عبر منصة مدرستي'],br:['موجز الأسبوع','ملخص الأسبوع الذكي عبر منصة مدرستي'],pt:['ملف المدرسة الفصلي','التعليم عن بُعد عبر منصة مدرستي'],sb:['لوحة القطاع','سير الدراسة عن بعد عبر منصة مدرستي'],mg:['لوحة المدير','مؤشرات المدرسة في صفحة واحدة']};
+ const T={get cm(){const c=window.__cm||{};return[esc(c.t||'اللجان والفرق'),esc(c.sub||'اللجان والفرق المدرسية')]},get im(){const c=window.__im||{};return[esc(c.t||'تقرير أثر البرنامج'),esc(c.sub||'قياس أثر البرامج')]},get cn(){const c=window.__cn||{};return[esc(c.t||'الميزانية التشغيلية'),'الميزانية التشغيلية']},get rd(){const c=window.__rd||{};return[esc(c.t||'مركز الجاهزية'),'الجاهزية للزيارات الإشرافية']},get lt(){const c=window.__lt||{};return[esc(c.t||'الخطابات والمحاضر'),'الخطابات والمحاضر الرسمية']},get gd(){const c=window.__gd||{};return[esc(c.t||'التوجيه الطلابي'),'التوجيه الطلابي']},get x(){const c=window.EXC||{};return[esc(c.t||'جداول الاختبارات')+(c.pv?'<span class="xp">'+esc(c.pv)+'</span>':''),'الاختبارات']},d:['التقرير اليومي','التعليم عن بُعد عبر منصة مدرستي'],w:['التقرير الأسبوعي','التعليم عن بُعد عبر منصة مدرستي'],m:['التقرير الشهري','التعليم عن بُعد عبر منصة مدرستي'],e:['ملف الشواهد','شواهد تنفيذ التعليم عن بُعد'],p:['خطة التحسين','خطة تحسين الأداء والحضور'],sm:['تقرير المشرف الشهري','سير الدراسة عن بعد عبر منصة مدرستي'],sd:['تقرير المشرف اليومي','سير الدراسة عن بعد عبر منصة مدرستي'],sw:['تقرير المشرف الأسبوعي','سير الدراسة عن بعد عبر منصة مدرستي'],br:['موجز الأسبوع','ملخص الأسبوع الذكي عبر منصة مدرستي'],pt:['ملف المدرسة الفصلي','التعليم عن بُعد عبر منصة مدرستي'],sb:['لوحة القطاع','سير الدراسة عن بعد عبر منصة مدرستي'],mg:['لوحة المدير','مؤشرات المدرسة في صفحة واحدة']};
  const per=k=>{try{
   if(k==='gd')return window.__gd&&__gd.per||'';
   if(k==='lt')return window.__lt&&__lt.per||'';
@@ -6283,7 +6284,7 @@ const vRep2=()=>'<div class="panel"><h2>مؤشر الجاهزية لجميع ا�
 /* ---------- العارض ---------- */
 function openViewer(o){V0.view=o;draw();scrollTo(0,0)}
 function vViewer(){const v=V0.view;return'<div class="panel"><h2>'+esc(v.title)+'</h2><div class="btns" style="margin-top:0"><button class="sec2" data-a="vback">رجوع</button><button data-a="vpdf">حفظ PDF</button><button class="sec2" data-a="vpng">حفظ PNG</button><button class="sec2" data-a="vdoc">Word</button>'+(v.csv?'<button class="sec2" data-a="vcsv">Excel (CSV)</button>':'')+'</div><div class="hint" id="cmMsg" role="status"></div></div><div id="cmWrap"></div>'}
-function afterViewer(){const v=V0.view,w=g('cmWrap');if(!w)return;let pages;try{pages=v.pages()}catch(e){w.innerHTML='<div class="cmx-wn">تعذّر بناء المعاينة: '+esc(e.message)+'</div>';return}v.cur=pages;window.__cm={t:v.title,per:v.per||('العام الدراسي '+YR().label),co:D.set.user||S.prep||S.principal||'',nocv:!!v.nocv};
+function afterViewer(){const v=V0.view,w=g('cmWrap');if(!w)return;let pages;try{pages=v.pages()}catch(e){w.innerHTML='<div class="cmx-wn">تعذّر بناء المعاينة: '+esc(e.message)+'</div>';return}v.cur=pages;window.__cm={t:v.cvT||v.title,sub:v.cvS||'',per:v.per||('العام الدراسي '+YR().label),co:D.set.user||S.prep||S.principal||'',nocv:false};
  w.innerHTML='<div id="cmBox" style="position:relative;margin:0 auto"><div class="p multi" id="cmSheet" style="transform-origin:0 0">'+pgWrapG(pages,v.right||('اللجان والفرق — '+YR().label),'مدير المدرسة: '+(S.principal||''))+'</div></div>';
  const sh=g('cmSheet');autoFit(sh);fitBox('cmBox','cmSheet');if(document.fonts)document.fonts.ready.then(()=>{autoFit(sh);fitBox('cmBox','cmSheet')})}
 const dlfile=(name,mime,txt)=>{const u=URL.createObjectURL(new Blob([txt],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
@@ -6294,7 +6295,7 @@ function viewReport(k,cid,mid){
  if(k==='rc1'){V0.f.rc={cid:cid};go('rcd');return}
  if(k==='rcA'){V0.f.rc={cid:'all'};go('rcd');return}
  const p=parts(k,c,m),title=p.title;
- openViewer({title:title,pages:()=>mkPages(p,c?metaOf(c):''),name:title,csv:()=>csvOf2(p)});
+ openViewer({title:title,cvT:c?TP(c).n:'اللجان والفرق المدرسية',cvS:(RPS.find(x=>x[0]===k)||[0,title])[1]+(m&&/^(agenda|min|att|mf)$/.test(k)?' — '+m.title:''),pages:()=>mkPages(p,c?metaOf(c):''),name:title,csv:()=>csvOf2(p)});
 }
 function csvOf2(p){const rows=[];p.items.forEach(x=>{if(x.tab){if(x.tab.head)rows.push([x.tab.head]);rows.push(x.tab.cols);x.tab.rows.forEach(r=>rows.push(r));rows.push([])}else if(x.kv)x.kv.forEach(r=>rows.push(r))});return csvO(rows)}
 /* ---------- سجل اللجنة المتكامل ---------- */
@@ -6313,12 +6314,11 @@ const apprPage=c=>hdr('<span style="display:block;font-size:18px">صفحة ال�
 function buildRecord(cid,f){
  const all=cid==='all',cs=all?cmts():[CM(cid)],secs=[];
  cs.forEach(c=>{if(all)secs.push({t:TP(c).n,sep:c,p:[sepPage(c)]});recPartsOf(c,f).forEach(x=>secs.push(Object.assign({c:c},x)))});
- const tocPer=24,tocN=Math.max(1,Math.ceil(secs.length/tocPer));let pg=1+tocN+1;const rows=secs.map(s=>{const r=[s.sep?'◆ '+s.t:(all?TP(s.c).n.replace(/^(لجنة|فريق عمل|فريق) /,'')+' — ':'')+s.t,ad(pg)];pg+=s.p.length;return r});
+ const tocPer=24,tocN=Math.max(1,Math.ceil(secs.length/tocPer));let pg=tocN+1;const rows=secs.map(s=>{const r=[s.sep?'◆ '+s.t:(all?TP(s.c).n.replace(/^(لجنة|فريق عمل|فريق) /,'')+' — ':'')+s.t,ad(pg)];pg+=s.p.length;return r});
  const title=all?'السجل الشامل للجان والفرق المدرسية':'سجل '+TP(cs[0]).n;
- const cover=hdr('<span style="display:block;font-size:18px">'+esc(title)+'</span><span class="sn" style="font-size:24px">'+esc(S.school)+'</span>')+'<div style="text-align:center;margin-top:110px"><div style="font-size:34px;font-weight:900;color:#0B5A57;line-height:1.6">'+esc(title)+'</div><div style="font-size:20px;margin-top:22px">العام الدراسي '+esc(YR().label)+'</div><div style="font-size:16px;margin-top:70px;line-height:2">'+esc(S.school)+'<br>'+esc(S.dept)+'<br>مدير المدرسة: '+esc(S.principal||'')+'</div><div style="font-size:13px;margin-top:70px;color:#4F6B77">تاريخ الإصدار: '+dfm(T0())+' — '+hfmt(T0())+'</div></div>';
  const toc=[];for(let i=0;i<tocN;i++)toc.push(hdr('<span style="display:block;font-size:18px">فهرس المحتويات</span><span class="sn" style="font-size:24px">'+esc(S.school)+'</span>')+'<table class="cmx-t" style="width:100%;font-size:14px;margin-top:10px"><tr><th>المحتوى</th><th style="width:70px">الصفحة</th></tr>'+rows.slice(i*tocPer,(i+1)*tocPer).map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+r[1]+'</td></tr>').join('')+'</table>');
- const pages=[cover].concat(toc);secs.forEach(s=>s.p.forEach(x=>pages.push(x)));
- return{title:title,pages:pages};
+ const pages=[].concat(toc);secs.forEach(s=>s.p.forEach(x=>pages.push(x)));
+ return{title:title,pages:pages,cvT:all?'جميع اللجان والفرق':TP(cs[0]).n,cvS:all?'السجل الشامل':'السجل المتكامل'};
 }
 const sepPage=c=>'<div style="text-align:center;margin-top:230px"><div style="font-size:15px;color:#4F6B77">'+esc(TP(c).k)+'</div><div style="font-size:30px;font-weight:900;color:#0B5A57;margin-top:10px;line-height:1.7">'+esc(TP(c).n)+'</div></div>';
 /* ---------- الإعدادات والمراجعة ---------- */
@@ -6365,14 +6365,14 @@ const ACT={
   if(s==='معتمد'){const e=[];if(!m.date)e.push('حدّد تاريخ الاجتماع');if(!atOf(m.id).some(a=>a.att==='حاضر'))e.push('سجّل حضور عضو واحد على الأقل');if(agOf(m.id).some(a=>a.draft))e.push('أكِّد جدول الأعمال');if(!agOf(m.id).length)e.push('أضف بنداً لجدول الأعمال');if(e.length){toast('لا يمكن الاعتماد: '+e.join('، '));return}m.snap={att:atOf(m.id).map(a=>({name:a.name,t:a.t,r:a.r,att:a.att}))};m.apAt=Date.now();m.apBy=USER()}
   m.doc=s;aud('محضر: '+s,m.title,m.cid);save();redraw();toast('الحالة: '+s)},
  mver:(d)=>{const m=MT(d.i);if(!need('e'))return;if(!askC('إنشاء نسخة جديدة قابلة للتعديل؟ ستعود الحالة إلى مسودة وتحتاج لاعتماد جديد.'))return;m.doc='مسودة';m.ver=(m.ver||1)+1;m.snap=null;aud('نسخة جديدة من محضر',m.title+' (نسخة '+m.ver+')',m.cid);save();redraw()},
- mview:(d)=>{const m=MT(d.i);openViewer({title:'محضر '+m.title,pages:()=>mkPages(minPages(m),metaOf(CM(m.cid))),name:'محضر-'+m.title,csv:()=>csvOf2(minPages(m))})},
+ mview:(d)=>{const m=MT(d.i);openViewer({title:'محضر '+m.title,cvT:TP(CM(m.cid)).n,cvS:'محضر '+m.title,pages:()=>mkPages(minPages(m),metaOf(CM(m.cid))),name:'محضر-'+m.title,csv:()=>csvOf2(minPages(m))})},
  resch:(d)=>{const m=MT(d.i),nd=fv('rs_'+d.i);if(!need('e'))return;if(!/^\d{4}-\d\d-\d\d$/.test(nd)){toast('اختر موعداً صالحاً');return}if(nd===m.date)return;const w=mtgWarn(nd,m.time,m.id);m.hist=(m.hist||[]).concat([{from:m.date,to:nd,t:Date.now()}]);m.date=nd;if(m.status==='مؤجل')m.status='مجدول';aud('إعادة جدولة',m.title+' إلى '+nd,m.cid);save();redraw();toast(w?'أُعيدت الجدولة مع وجود تنبيه تعارض/تقارب':'أُعيدت الجدولة')},
  dnew:(d)=>{if(!need('e'))return;D.committeeDecisions.push({id:uid(),cid:d.i,ver:1,no:'',date:'',year:'',status:'مسودة',created:Date.now()});aud('إنشاء مسودة قرار',TP(CM(d.i)).n,d.i);save();redraw()},
  dst:(d)=>{const x=rowOf('committeeDecisions',d.i),s=d.s;if(s==='معتمد'||s==='مؤرشف'){if(!need('a','الاعتماد والأرشفة من صلاحية مدير المدرسة'))return}else if(!need('e'))return;
   if(s==='معتمد'){const e=[];if(!x.no.trim())e.push('رقم القرار');if(!x.date)e.push('تاريخ القرار');const miss=memb(x.cid).filter(m=>!(m.name||'').trim()).length;if(miss)e.push('أسماء '+ad(miss)+' أعضاء');if(e.length){toast('أكمل قبل الاعتماد: '+e.join('، '));return}x.snap=memb(x.cid).map(m=>({t:m.t,r:m.r,name:m.name,rs:roleTxt(CM(x.cid),m)}));x.apAt=Date.now();x.apBy=USER();D.committeeDecisions.filter(y=>y.cid===x.cid&&y.id!==x.id&&y.status==='معتمد').forEach(y=>y.status='مؤرشف')}
   x.status=s;aud('قرار: '+s,TP(CM(x.cid)).n+' (نسخة '+x.ver+')',x.cid);save();redraw();toast('الحالة: '+s)},
  dver:(d)=>{const x=rowOf('committeeDecisions',d.i);if(!need('e'))return;if(!askC('إنشاء نسخة جديدة من القرار؟ يبقى المعتمد محفوظاً.'))return;D.committeeDecisions.push({id:uid(),cid:x.cid,ver:x.ver+1,no:'',date:'',year:x.year,status:'مسودة',created:Date.now()});aud('نسخة جديدة من القرار','نسخة '+(x.ver+1),x.cid);save();redraw()},
- dview:(d)=>{const x=rowOf('committeeDecisions',d.i),c=CM(x.cid);openViewer({title:'قرار '+TP(c).n,pages:()=>mkPages(decParts(c,x),''),name:'قرار-'+TP(c).n})},
+ dview:(d)=>{const x=rowOf('committeeDecisions',d.i),c=CM(x.cid);openViewer({title:'قرار '+TP(c).n,cvT:TP(c).n,cvS:'قرار التشكيل',pages:()=>mkPages(decParts(c,x),''),name:'قرار-'+TP(c).n})},
  madd:(d)=>{if(!need('e'))return;D.committeeMembers.push({id:uid(),cid:d.i,t:'عضو',r:'عضو',name:'',ord:memb(d.i).length,src:0});saveL();redraw()},
  mdel:(d)=>{if(!need('e'))return;if(!askC('حذف العضو من التشكيل؟ القرارات المعتمدة تحتفظ بنسختها المجمّدة.'))return;D.committeeMembers=D.committeeMembers.filter(x=>x.id!==d.i);saveL();redraw()},
  mrst:(d)=>{if(!need('e'))return;if(!askC('استعادة التشكيل الافتراضي من القرار؟ ستُفقد الأسماء المدخلة حالياً.'))return;D.committeeMembers=D.committeeMembers.filter(x=>x.cid!==d.i);TP(CM(d.i)).mem.forEach((m,i)=>D.committeeMembers.push({id:uid(),cid:d.i,t:m.t,r:m.r,name:'',ord:i,src:1}));aud('استعادة التشكيل الافتراضي',TP(CM(d.i)).n,d.i);save();redraw()},
@@ -6385,7 +6385,7 @@ const ACT={
  evopen:(d)=>{const e=D.committeeEvidence.find(x=>x.id===d.i);if(!e)return;if(e.link){window.open(e.link,'_blank','noopener')}else if(e.data){const w=window.open('','_blank');if(w){w.document.write('<title>'+esc(e.title)+'</title>'+(/^data:image/.test(e.data)?'<img src="'+e.data+'" style="max-width:100%">':'<iframe src="'+e.data+'" style="width:100%;height:96vh;border:0"></iframe>'))}}},
  rpv:(d)=>{const m=g('rpM');viewReport(d.k,d.i,m?m.value:'')},
  rcgo:(d)=>{V0.f.rc=Object.assign(RC(),{cid:d.i});go('rcd')},
- rcmk:()=>{const f=RC();if(f.cid!=='all'&&!CM(f.cid)){toast('اختر اللجنة');return}if(!f.docs.some(x=>x.on)){toast('اختر وثيقة واحدة على الأقل');return}const r=buildRecord(f.cid,f);openViewer({title:r.title,pages:()=>r.pages,name:r.title,right:r.title,nocv:true})},
+ rcmk:()=>{const f=RC();if(f.cid!=='all'&&!CM(f.cid)){toast('اختر اللجنة');return}if(!f.docs.some(x=>x.on)){toast('اختر وثيقة واحدة على الأقل');return}const r=buildRecord(f.cid,f);openViewer({title:r.title,cvT:r.cvT,cvS:r.cvS,pages:()=>r.pages,name:r.title,right:r.title})},
  rcmv:(d)=>{const f=RC(),i=+d.i,j=i+ +d.n;if(j<0||j>=f.docs.length)return;const t=f.docs[i];f.docs[i]=f.docs[j];f.docs[j]=t;redraw()},
  vback:()=>{V0.view=null;draw()},
  vpdf:()=>exportPgs(g('cmSheet'),'pdf',V0.view.name,'cmMsg'),vpng:()=>exportPgs(g('cmSheet'),'png',V0.view.name,'cmMsg'),
