@@ -6253,6 +6253,16 @@ const si=window.schInit;window.schInit=function(){const r=si&&si.apply(this,argu
 window.GC={ok,url:()=>U};
 })();
 
+(function(){
+const seen=new WeakSet();let ro=null;
+function refit(e){const b=document.getElementById(e.id.replace(/Sheet$/,'Box'));if(b&&b.offsetParent&&typeof fitBox==='function')fitBox(b.id,e.id)}
+function scan(){document.querySelectorAll('[id$="Sheet"]').forEach(e=>{if(seen.has(e))return;if(!document.getElementById(e.id.replace(/Sheet$/,'Box')))return;seen.add(e);if(!ro&&window.ResizeObserver)ro=new ResizeObserver(es=>es.forEach(x=>refit(x.target)));if(ro)ro.observe(e);
+  if(window.MutationObserver)new MutationObserver(()=>{clearTimeout(e.__fxT);e.__fxT=setTimeout(()=>refit(e),60)}).observe(e,{childList:true,subtree:true});refit(e)})}
+let t=0;new MutationObserver(()=>{if(t)return;t=setTimeout(()=>{t=0;scan()},80)}).observe(document.body,{childList:true,subtree:true});
+addEventListener('load',()=>{scan();setTimeout(scan,600)});if(document.fonts)document.fonts.ready.then(()=>setTimeout(scan,100));
+window.__fxScan=scan;
+})();
+
 render();
 </script>
 <script>/* ===== SmartForm UI v1 — طبقة نماذج موحدة (بلا تغيير في بنية الحقول أو بياناتها) ===== */
