@@ -409,7 +409,7 @@ $('#fi').onchange=function(){var f=this.files[0];IMG='';$('#e_fi').textContent='
   var q=.78,d=c.toDataURL('image/jpeg',q);while(d.length>230000&&q>.35){q-=.08;d=c.toDataURL('image/jpeg',q)}URL.revokeObjectURL(u);if(d.length>230000){$('#e_fi').textContent='تعذّر تصغير الصورة بما يكفي.';return}IMG=d;$('#pv').src=d;$('#pv').hidden=false;$('#dropT').textContent='تم اختيار الصورة. اضغط لتغييرها'};
  im.onerror=function(){$('#e_fi').textContent='تعذّر قراءة الصورة.'};im.src=u};
 function norm(s){return String(s).replace(/[ً-ٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim().toLowerCase()}
-function shortName(n,role){n=n.trim().replace(/\s+/g,' ');if(role!=='طالب')return n;var p=n.split(' ');return p.length>1?p[0]+' '+p[p.length-1].replace(/^ال(?=.{2})/,'').charAt(0)+'.':p[0]}
+function shortName(n,role){return String(n).trim().replace(/\s+/g,' ')}
 function val(){var ok=true;['fn','fm','fc'].forEach(function(k){$('#e_'+k).textContent=''});$('#e_form').textContent='';
  var n=$('#fn').value.trim(),m=$('#fm').value.trim();
  if(n.length<2){$('#e_fn').textContent='اكتب اسمك.';ok=false}
@@ -430,8 +430,9 @@ $('#form').onsubmit=function(e){e.preventDefault();if(!val())return;
 function done(ref){$('#form').reset();IMG='';$('#pv').hidden=true;$('#dropT').textContent='اضغط لاختيار صورة (تُصغَّر تلقائيًا)';$('#mc').textContent='0';gb();$('#sRef').innerHTML='مرجع المشاركة: <bdi dir="ltr">'+esc(ref)+'</bdi>';confetti();openM('mSucc')}
 /* ---------- certificates ---------- */
 var CUR=null,CERT_NO='';
+function nmSize(n){var l=String(n||'').length;return l<=25?52:Math.max(26,Math.min(52,Math.floor(1300/l)))}
 function certHTML(c){var u=siteUrl()+'#verify='+c.no,qr='';try{qr=INI_QR.svg(u,128)}catch(e){}
- return'<div class="cert" style="background-image:url('+CERT_BG+')"><div class="t0">'+esc(CFG.dept)+(CFG.dept&&CFG.school?' · ':'')+esc(CFG.school)+'</div><div class="t1">شهادة شكر وتقدير</div><div class="t2">تتقدّم إدارة المدرسة بخالص الشكر والتقدير إلى</div><div class="nm">'+esc(c.display)+'</div><div class="t3">لمشاركتكم الكريمة في مبادرة <b>«'+esc(CFG.title)+'»</b>، تعبيرًا عن الوفاء والامتنان لجنود الوطن حفظهم الله.</div>'+
+ return'<div class="cert" style="background-image:url('+CERT_BG+')"><div class="t0">'+esc(CFG.dept)+(CFG.dept&&CFG.school?' · ':'')+esc(CFG.school)+'</div><div class="t1">شهادة شكر وتقدير</div><div class="t2">تتقدّم إدارة المدرسة بخالص الشكر والتقدير إلى</div><div class="nm" style="font-size:'+nmSize(c.display)+'px">'+esc(c.display)+'</div><div class="t3">لمشاركتكم الكريمة في مبادرة <b>«'+esc(CFG.title)+'»</b>، تعبيرًا عن الوفاء والامتنان لجنود الوطن حفظهم الله.</div>'+
  '<div class="sg">'+(CFG.principal?'مدير المدرسة<b>'+esc(CFG.principal)+'</b>':'')+'</div><div class="dt">تاريخ الإصدار<b>'+esc(c.date)+'</b>رقم الشهادة<b dir="ltr">'+esc(c.no)+'</b></div><div class="qb"><div class="q">'+qr+'</div>امسح للتحقق من الشهادة</div></div>'}
 function fit(){var st=$('#stage'),ce=$('.cert',st);if(!ce)return;var k=Math.min(1,st.clientWidth/1122);ce.style.transform='scale('+k+')';st.style.height=(793*k)+'px'}
 window.addEventListener('resize',fit);

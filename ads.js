@@ -256,7 +256,7 @@ function saveAd(a,inList){var id=a.id||('ad'+Date.now().toString(36)+Math.random
  ifb().then(function(x){return x.fs.setDoc(x.fs.doc(x.db,COL.ads,id),o)}).then(function(){o.id=id;var i=A.ads.findIndex(function(z){return z.id===id});if(i>=0)A.ads[i]=o;else A.ads.unshift(o);window.__iaRefresh();A.edit=null;say(inList?'تم تحديث الحالة':'تم حفظ الإعلان ونشره لجميع الأجهزة');shell()}).catch(function(er){var e=$('#ia_eErr');if(e)e.textContent=fbErr(er);else say(fbErr(er))})}
 /* ---------- المشاركات ---------- */
 var RL=['طالب','معلم','إداري','ولي أمر','مواطن','أخرى'];
-function shortN(n,role){n=String(n).trim().replace(/\s+/g,' ');if(role!=='طالب')return n;var p=n.split(' ');return p.length>1?p[0]+' '+p[p.length-1].replace(/^ال(?=.{2})/,'').charAt(0)+'.':p[0]}
+function shortN(n,role){return String(n).trim().replace(/\s+/g,' ')}
 function genNo(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(6));return'AW-'+new Date().getFullYear()+'-'+Array.prototype.map.call(r,function(x){return a[x%a.length]}).join('')}
 function hij(d){try{var s=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d);return/هـ/.test(s)?s:s+' هـ'}catch(e){return''}}
 function gre(d){return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})}
