@@ -4336,7 +4336,7 @@ const opts='<div class="hm-opt'+(edit?' on':'')+'" id="hmOpt"><span>تخصيص �
 let h='<div class="hm-bar"><h3>الخدمات</h3><div class="hm-tools">'+ViewSwitcher(P)+'<button type="button" class="hm-b" data-hm="edit" aria-pressed="'+!!edit+'">'+(edit?'تم':'تخصيص')+'</button></div></div>'+opts;
 const fo=order(P,'feat',fe);
 h+='<div class="hm-feat'+(edit?' hm-edit':'')+'" data-g="feat">'+fo.map((r,i)=>FeaturedCard(r,Object.assign(ov(r),{first:i===0,last:i===fo.length-1}))).join('')+'</div>';
-['rep','edu','stu','qual','adm'].forEach(g=>{const ls=order(P,g,by(g));if(!ls.length)return;
+['adm','rep','edu','stu','qual'].forEach(g=>{const ls=order(P,g,by(g));if(!ls.length)return;
 h+=Group(g,GR[g].t,'<div class="hm-grid'+(P.view==='list'?' hm-list':'')+(edit?' hm-edit':'')+'" data-g="'+g+'">'+ls.map((r,i)=>ServiceCard(r,Object.assign(ov(r),{first:i===0,last:i===ls.length-1}))).join('')+'</div>',P,ls.length)});
 const cm=order(P,'sys',L.filter(r=>r.k==='cmp'));
 h+=Group('sys',GR.sys.t,'<div class="hm-mg'+(edit?' hm-edit':'')+'" data-g="sys">'+cm.map((r,i)=>CompactCard(r,Object.assign(ov(r),{first:i===0,last:i===cm.length-1}))).join('')+'</div>',P,cm.length);
