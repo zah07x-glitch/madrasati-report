@@ -21,7 +21,7 @@
 <div class="app">
  <div id="back" hidden style="margin-bottom:10px"><button class="hbtn" data-go="home" aria-label="الصفحة الرئيسية" title="الصفحة الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7.5 9 7.5"/><path d="M5 9.8V20a1 1 0 0 0 1 1h3.5v-6h5v6H18a1 1 0 0 0 1-1V9.8"/></svg></button></div>
  <nav id="nav" hidden><button data-t="daily" class="on">التقرير اليومي</button><button data-t="log">السجل</button><button data-t="stats">الإحصائيات</button><button data-t="week">التقرير الأسبوعي</button><button data-t="month">التقرير الشهري</button><button data-t="evid">ملف الشواهد</button><button data-t="plan">خطة التحسين</button></nav>
- <section id="v-home"><h2 style="margin:6px 0 2px;color:#15445A;font-size:22px;text-align:center">الصفحة الرئيسية</h2><div id="homeSchool" style="text-align:center;color:#4F6B77;margin-bottom:4px"></div><div id="homeDash"></div><div id="homeBrief"></div><div id="homeNews"></div>
+ <section id="v-home"><h2 style="margin:6px 0 2px;color:#15445A;font-size:22px;text-align:center">الصفحة الرئيسية</h2><div id="homeSchool" style="text-align:center;color:#4F6B77;margin-bottom:4px"></div><div id="adsSlot"></div><div id="homeDash"></div><div id="homeBrief"></div><div id="homeNews"></div>
   <div class="hsec">الخدمات</div>
   <div class="cardg">
    <button class="hb" data-go="sch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-5h6v5M12 5V2M12 2h3"/><path d="M9 12h.01M15 12h.01"/></svg><i>جديد</i><b>بيانات المدرسة</b><span>تعبئة مرة واحدة وتظهر في كل التقارير</span></button>
@@ -53,7 +53,7 @@
 <section id="v-as" hidden data-sfskip="1"><div class="panel"><h2>التكاليف الإدارية</h2><div class="alf" id="asNav" style="flex-wrap:nowrap;overflow-x:auto"></div></div><div id="asBody"></div></section>
 <section id="v-lt" hidden><div class="panel"><h2>مركز الخطابات والمحاضر الرسمية</h2><div class="alf" id="ltNav" style="flex-wrap:nowrap;overflow-x:auto"></div></div><div id="ltBody"></div></section>
 <section id="v-gd" hidden><div class="panel"><h2>التوجيه الطلابي</h2><div class="alf" id="gdNav" style="flex-wrap:nowrap;overflow-x:auto"></div></div><div id="gdBody"></div></section>
-<section id="v-mnt" hidden><div class="panel" id="mntBody"></div></section><section id="v-brief" hidden>
+<section id="v-mnt" hidden><div class="panel" id="mntBody"></div></section><section id="v-ads" hidden><div class="panel" id="adsBody"></div></section><section id="v-brief" hidden>
  <div class="panel"><h2>موجز الأسبوع الذكي</h2><div class="hint">يلخّص أسبوعك من تقاريرك المحفوظة في فقرة جاهزة مع إنذارات مبكرة، بلا أي إدخال جديد.</div>
   <div class="grid" style="margin-top:10px"><label>أي يوم داخل الأسبوع<input type="date" id="brWeek"></label></div>
   <div class="btns"><button class="sec2" id="brPrev">← الأسبوع السابق</button><button class="sec2" id="brNext">الأسبوع التالي →</button></div></div>
@@ -448,13 +448,13 @@ const byId=(a,b)=>a.id.localeCompare(b.id);
 const addD=(g,n)=>{const d=new Date(g+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const sunday=g=>addD(g,-new Date(g+'T12:00:00').getDay());
 function tab(n){const SV=['sdash','sdaily','slog','sstats','sweek','smon','scl'];if(!SV.includes(n)&&n!=='supgate'){unlocked=false;try{aReset()}catch(e){}}if(SV.includes(n)&&!unlocked)n='supgate';
-for(const v of ['home','all','soon','supgate','help','im','cn','rd','lt','cmt','pe','as','mnt','gd','sch','brief','port','mgr','exam','daily','log','stats','week','month','evid','plan','set'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
+for(const v of ['home','all','soon','supgate','help','im','cn','rd','lt','cmt','pe','as','ads','mnt','gd','sch','brief','port','mgr','exam','daily','log','stats','week','month','evid','plan','set'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
 document.getElementById('nav').hidden=!['daily','log','stats','week','month','evid','plan'].includes(n);document.getElementById('snav').hidden=!SV.includes(n);
 document.getElementById('back').hidden=n==='home';window.scrollTo(0,0);
 document.querySelectorAll('#nav button,#snav button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
 document.querySelectorAll('#nav button.on,#snav button.on').forEach(b=>{const nv=b.parentNode;if(nv.scrollWidth>nv.clientWidth)nv.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-(nv.getBoundingClientRect().left+nv.clientWidth/2)});
 if(n==='daily')fit();if(n==='log')drawLog();if(n==='stats')drawStats();if(n==='week')drawWeek();if(n==='plan')plInit();if(n==='month')mInit();if(n==='evid')eInit();if(n==='set'){setInit();clInit()}if(n==='home')drawHomeDash();if(n==='exam'&&window.exInit)exInit();
-if(n==='mnt'&&window.mntInit)mntInit();if(n==='im'&&window.imInit)imInit();if(n==='cn'&&window.cnInit)cnInit();if(n==='rd'&&window.rdInit)rdInit();if(n==='lt'&&window.ltInit)ltInit();if(n==='cmt'&&window.cmtInit)cmtInit();if(n==='pe'&&window.peInit)peInit();if(n==='as'&&window.asInit)asInit();if(n==='gd'&&window.gdInit)gdInit();if(n==='sch'&&window.schInit)schInit();if(n==='brief'&&window.brInit)brInit();if(n==='mgr'&&window.mgInit)mgInit();if(n==='port'&&window.ptInit)ptInit();if(n==='sdash'&&window.sbInit)sbInit();if(n==='sdaily')sdInit();if(n==='slog')slDraw();if(n==='sstats')ssDraw();if(n==='sweek')swDraw();if(n==='smon')smInit();if(n==='scl')aInit()}
+if(n==='ads'&&window.adsInit)adsInit();if(n==='mnt'&&window.mntInit)mntInit();if(n==='im'&&window.imInit)imInit();if(n==='cn'&&window.cnInit)cnInit();if(n==='rd'&&window.rdInit)rdInit();if(n==='lt'&&window.ltInit)ltInit();if(n==='cmt'&&window.cmtInit)cmtInit();if(n==='pe'&&window.peInit)peInit();if(n==='as'&&window.asInit)asInit();if(n==='gd'&&window.gdInit)gdInit();if(n==='sch'&&window.schInit)schInit();if(n==='brief'&&window.brInit)brInit();if(n==='mgr'&&window.mgInit)mgInit();if(n==='port'&&window.ptInit)ptInit();if(n==='sdash'&&window.sbInit)sbInit();if(n==='sdaily')sdInit();if(n==='slog')slDraw();if(n==='sstats')ssDraw();if(n==='sweek')swDraw();if(n==='smon')smInit();if(n==='scl')aInit()}
 document.getElementById('snav').addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&b.dataset.t;if(t)tab(t)});
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&b.dataset.t;if(t)tab(t)});
 async function getDl(){return window.claude?await claude.use('downloads'):{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}}
@@ -1118,6 +1118,7 @@ const mX=k=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE('mTo').val
 gE('mPdf').onclick=()=>mX('pdf');gE('mPng').onclick=()=>mX('png');
 gE('shM').onclick=()=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE('mTo').value))shareRun(()=>exportPgs(gE('mSheet'),'pdf','تقرير-شهري-'+a,'mmsg'),'mmsg');else say('mmsg','لا توجد تقارير في هذه الفترة.')};
 const NEWS=[
+{id:44,d:'١٢ ديسمبر ٢٠٢٦',t:'مركز الإعلانات والمبادرات',x:'إنشاء إعلانات (بانر، منبثق، شريط علوي، بطاقة، عائم) بجدولة وجمهور وأولوية ومعاينة، وإدارة مشاركات المبادرات المدرسية واعتمادها وإصدار شهادات شكر برمز تحقق، مع إحصائيات وتقرير ختامي.',go:'ads'},
 {id:43,d:'١٢ ديسمبر ٢٠٢٦',t:'نظام نماذج إدخال ذكي',x:'بطاقات إحصاء حية للحضور والغياب والنسبة، محددات حالة، أزرار زيادة ونقصان، منطقة رفع شواهد بالسحب والإفلات، مؤشر حفظ المسودة، وتنبيه عند القيم غير المنطقية. تبدأ بالتقرير اليومي.',go:'daily'},
 {id:42,d:'١٢ ديسمبر ٢٠٢٦',t:'وضع العرض لكل التقارير',x:'زر «وضع العرض» فوق أي تقرير يعرضه صفحات بملء الشاشة للاجتماعات: تنقّل بالأسهم أو السحب، وإغلاق بـ Esc.',go:'mgr'},
 {id:41,d:'١٢ ديسمبر ٢٠٢٦',t:'ملف المدرسة الشامل',x:'في «لوحة المدير» تبويب جديد يجمع حزمة الزيارة الإشرافية والتقرير السنوي في ملف واحد بفهرس وغلاف: ملخص تنفيذي، نظرة شاملة، حقيبة الجاهزية، ملف التكاليف، تقارير اللجان وأثر البرامج، دون التقييم الفردي أو بيانات الطلاب.',go:'mgr'},
@@ -1899,6 +1900,9 @@ tips:['لا يتضمن الملف التقييم الفردي للمعلمين �
 {id:'prm',ic:'sup',c:3,v:1,t:'وضع العرض',sub:'عرض أي تقرير كشرائح بملء الشاشة',r:['*'],go:'mgr',k:'وضع العرض شرائح عرض اجتماع شاشة تقرير',
 steps:[['افتح أي تقرير','يظهر فوق كل تقرير زر «وضع العرض».'],['تنقّل','بالأسهم أو Space أو بالسحب على الجوال، أو بأزرار التالي والسابق.'],['ملء الشاشة','زر «ملء الشاشة» لعرض أوسع، وEsc أو «إغلاق» للخروج.']],
 tips:['يعرض الصفحات كما هي بالغلاف والهوية، ولا يغيّر التقرير.']},
+{id:'ads',ic:'link',c:4,v:1,t:'مركز الإعلانات والمبادرات',sub:'إعلانات المنظومة ومشاركات المبادرات المدرسية',r:['*'],go:'ads',k:'اعلان اعلانات بانر منبثق مبادرة مشاركات شهادات شكر جدار الوفاء تقرير ختامي',
+steps:[['سجّل دخول المدير','من «مركز الإعلانات والمبادرات» أدخل بريد المدير وكلمة المرور (يُجهَّز مرة واحدة من لوحة Firebase حسب التعليمات داخل القسم).'],['أنشئ إعلانًا','اختر النوع (بانر، منبثق، شريط علوي، بطاقة، عائم)، اكتب العنوان والوصف، وحدّد الرابط والجدولة والجمهور وعدد مرات الظهور، وراجع المعاينة على الجوال والكمبيوتر ثم «حفظ ونشر».'],['راجع المشاركات','في تبويب «المشاركات» اعتمد الرسائل أو ارفضها أو عدّل نصها واسم النشر، فتظهر المعتمدة في صفحة المبادرة وتُصدر لها شهادة برقم فريد.'],['الإحصائيات والتقرير','من تبويب «الإحصائيات» صدّر PDF أو Excel، ومن «التقرير الختامي» أنشئ تقريرًا بالأهداف والنتائج والشواهد.']],
+tips:['لا يُنشر أي شيء للزوار قبل اعتماده، وبيانات المشاركين الكاملة لا يراها إلا المدير.','الإعلان المنبثق لا يظهر أثناء تعبئة النماذج أو الطباعة أو الحفظ.']},
 {id:'fix',ic:'help',c:4,v:1,t:'أسئلة شائعة وحل المشكلات',sub:'إجابات سريعة، اضغط على السؤال لتظهر الإجابة',r:['*'],go:null,faq:1,k:'مشكله خطا لا يعمل حل سؤال',steps:[]}
 ];
 const FAQ=[
@@ -4271,6 +4275,7 @@ const REG=[
 {id:'lt',k:'svc',t:'الخطابات والمحاضر',d:'خطابات وتعاميم ومحاضر وصادر ووارد',g:'adm',since:'2026-12-08'},
 {id:'cn',k:'svc',d:'الميزانية والمصروفات والفواتير',g:'adm',since:'2026-12-08'},
 {id:'rd',k:'svc',t:'الجاهزية للزيارات الإشرافية',d:'معايير وشواهد وفجوات ومحاكاة',g:'adm',since:'2026-12-08'},
+{id:'ads',k:'svc',t:'مركز الإعلانات والمبادرات',ic:'link',d:'إعلانات المنظومة وإدارة مشاركات المبادرات المدرسية',g:'sys',since:'2026-12-12'},
 {id:'set',k:'cmp',d:'النسبة المستهدفة وأيام الإجازة',g:'sys'},
 {id:'backup',go:'set',ic:'x_set',k:'cmp',t:'النسخ الاحتياطي',d:'حفظ بياناتك واستعادتها',g:'sys'},
 {id:'cloud',go:'set',ic:'up',k:'cmp',t:'الربط السحابي',d:'حالة الاتصال والمزامنة',g:'sys'},
@@ -6765,7 +6770,7 @@ window.addEventListener('resize',()=>{apply()},true);
 setInterval(()=>{const v=document.getElementById('v-daily');if(!v||!v.getClientRects().length)return;mount();const on=get()&&wide();if(v.classList.contains('sf-sbs')!==on){apply();window.dispatchEvent(new Event('resize'))}},1000);
 })();
 </script>
-<style id="line-fix-v1">
+<script defer src="ads.js" onerror="void 0"></script><style id="line-fix-v1">
 /* حدود واضحة للأزرار الثانوية وبطاقات الاختيار وحقول الإدخال + توحيد ارتفاع صفوف الأزرار */
 @media screen{
 :root{--btn-line:#8A94B8;--fld-line:#C3CEDB}
