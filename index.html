@@ -253,7 +253,7 @@ function fit(oc){var pg=oc.closest('.pg');if(!pg||!pg.offsetWidth)return false;
  oc.style.transform='none';oc.style.height='';oc.style.marginBottom='';
  var ns=oc.querySelectorAll('.as-on');if(!ns.length)return true;var L=1e9,R=-1e9,i,r;
  for(i=0;i<ns.length;i++){r=ns[i].getBoundingClientRect();if(r.left<L)L=r.left;if(r.right>R)R=r.right}
- var w=R-L,s=w>av*0.97?av*0.97/w:1;if(s<0.35)s=0.35;
+ var bw=oc.getBoundingClientRect().width,k=(oc.offsetWidth&&bw)?bw/oc.offsetWidth:1;var w=(R-L)/k,s=w>av*0.97?av*0.97/w:1;if(s<0.35)s=0.35;
  if(s<1){var h=oc.offsetHeight;oc.style.transform='scale('+s+')';oc.style.transformOrigin='50% 0';oc.style.marginBottom=(-(1-s)*h)+'px'}
  oc.setAttribute('data-fit',String(av));return true}
 var tm=0,tries=0;
