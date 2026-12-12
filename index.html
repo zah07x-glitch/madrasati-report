@@ -656,8 +656,8 @@ sh.style.transform='none';sh.classList.add('exp');
 try{const dl=await getDl();if(document.fonts)await document.fonts.ready;await new Promise(r=>setTimeout(r,200));
 const pg=[...sh.querySelectorAll('.pg')],name='تقرير-مدرستي-'+(S.date||'').replace(/[^0-9\u0660-\u0669]+/g,'-');
 const LND=pg[0]&&pg[0].offsetWidth>pg[0].offsetHeight,d=kind==='pdf'?new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:LND?'l':'p'}):null;
-for(let i=0;i<pg.length;i++){msg('جارٍ تجهيز الصفحة '+ar(i+1)+' من '+ar(pg.length)+'…');
-if(window.__expP&&window.__expP(i,pg.length))throw {code:'declined'};const c=await html2canvas(pg[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});
+for(let i=0;i<pg.length;i++){
+if(window.__expP&&window.__expP(i,pg.length))throw {code:'declined'};if(window.__expP&&window.__expP(i,pg.length))throw {code:'declined'};if(window.__expP&&window.__expP(i,pg.length))throw {code:'declined'};const c=await html2canvas(pg[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});
 if(d){if(i)d.addPage('a4',LND?'l':'p');d.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,LND?297:210,LND?210:297);c.width=c.height=1}
 else await dl.save({filename:name+'-صفحة-'+(i+1)+'.png',data:await new Promise(r=>c.toBlob(r,'image/png'))})}
 if(d)await dl.save({filename:name+'.pdf',data:d.output('arraybuffer')});
@@ -793,8 +793,8 @@ async function exportPgs(root,kind,name,mid){
 say(mid,'جارٍ التجهيز…');const keep=root.style.transform;root.style.transform='none';root.classList.add('exp');autoFit(root);
 try{const dl=await getDl();if(document.fonts)await document.fonts.ready;await new Promise(r=>setTimeout(r,250));
 const pg=root.classList.contains('pg')?[root]:[...root.querySelectorAll('.pg')],LND=pg[0]&&pg[0].offsetWidth>pg[0].offsetHeight,d=kind==='pdf'?new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:LND?'l':'p'}):null;
-for(let i=0;i<pg.length;i++){say(mid,'جارٍ تجهيز الصفحة '+ar(i+1)+' من '+ar(pg.length)+'…');
-if(window.__expP&&window.__expP(i,pg.length))throw {code:'declined'};const c=await html2canvas(pg[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});
+for(let i=0;i<pg.length;i++){
+if(window.__expP&&window.__expP(i,pg.length))throw {code:'declined'};if(window.__expP&&window.__expP(i,pg.length))throw {code:'declined'};if(window.__expP&&window.__expP(i,pg.length))throw {code:'declined'};const c=await html2canvas(pg[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});
 if(d){if(i)d.addPage('a4',LND?'l':'p');d.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,LND?297:210,LND?210:297);c.width=c.height=1}
 else await dl.save({filename:name+(pg.length>1?'-صفحة-'+(i+1):'')+'.png',data:await new Promise(r=>c.toBlob(r,'image/png'))})}
 if(d)await dl.save({filename:name+'.pdf',data:d.output('arraybuffer')});
