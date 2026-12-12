@@ -233,11 +233,19 @@
 function prune(doc,t){try{var a=t;while(a&&a!==doc.body&&a.parentNode){var p=a.parentNode;Array.prototype.slice.call(p.children).forEach(function(c){if(c!==a&&!/^(STYLE|LINK)$/.test(c.tagName))p.removeChild(c)});a=p}
 Array.prototype.slice.call(doc.body.children).forEach(function(c){if(c.tagName==='SCRIPT')doc.body.removeChild(c)})}catch(e){}}
 var w=function(el,opt){opt=Object.assign({},opt||{});var now=Date.now();if(now-last>20000)n=0;n++;last=now;
-if(n>4&&opt.scale>1.5)opt.scale=1.5;
+if(opt.scale>1.6)opt.scale=1.6;opt.logging=false;
 var prev=opt.onclone;var mark=el&&el.setAttribute;if(mark)el.setAttribute('data-h2c','1');
 opt.onclone=function(doc){var t=doc.querySelector('[data-h2c="1"]');if(t)prune(doc,t);return prev?prev.apply(this,arguments):undefined};
 return new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,0)})}).then(function(){return o(el,opt)}).then(function(c){if(mark)el.removeAttribute('data-h2c');last=Date.now();return c},function(e){if(mark)el.removeAttribute('data-h2c');throw e})};
 Object.keys(o).forEach(function(k){w[k]=o[k]});w.__fast=1;window.html2canvas=w})();
+
+/* شريط تقدّم وإلغاء أثناء التصدير */
+(function(){var bar,tm,cancel=false;
+function ui(){if(bar)return bar;bar=document.createElement('div');bar.id='expOv';bar.setAttribute('role','status');bar.style.cssText='position:fixed;inset-inline:12px;bottom:84px;z-index:100000;background:#fff;border:1px solid #C3CEDB;border-radius:14px;box-shadow:0 8px 28px rgba(15,23,42,.22);padding:12px 14px;font:600 14px Tajawal,sans-serif;color:#15445A;display:none';
+bar.innerHTML='<div style="display:flex;align-items:center;gap:10px"><span id="expTx" style="flex:1">جارٍ إنشاء الملف…</span><button type="button" id="expCx" style="min-height:36px;padding:0 14px;border-radius:10px;border:1.5px solid #8A94B8;background:#fff;color:#15445A;font:600 13px Tajawal,sans-serif">إلغاء</button></div><div style="height:6px;border-radius:99px;background:#E2E8F0;margin-top:10px;overflow:hidden"><i id="expBr" style="display:block;height:100%;width:0;background:#07865F;border-radius:99px;transition:width .2s"></i></div><div style="font:500 12px Tajawal,sans-serif;color:#64748B;margin-top:6px">قد يستغرق ذلك وقتاً في التقارير الكبيرة، يمكنك الإلغاء في أي لحظة.</div>';
+document.body.appendChild(bar);bar.querySelector('#expCx').onclick=function(){cancel=true;bar.style.display='none'};return bar}
+window.__expP=function(i,n){var b=ui();if(i===0)cancel=false;if(cancel)return true;b.style.display='block';var A=function(x){return String(x).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+b.querySelector('#expTx').textContent='جارٍ تجهيز الصفحة '+A(i+1)+' من '+A(n)+'…';b.querySelector('#expBr').style.width=Math.round(i/n*100)+'%';clearTimeout(tm);tm=setTimeout(function(){b.style.display='none'},i>=n-1?6000:60000);return false}})();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -649,8 +657,8 @@ try{const dl=await getDl();if(document.fonts)await document.fonts.ready;await ne
 const pg=[...sh.querySelectorAll('.pg')],name='تقرير-مدرستي-'+(S.date||'').replace(/[^0-9\u0660-\u0669]+/g,'-');
 const LND=pg[0]&&pg[0].offsetWidth>pg[0].offsetHeight,d=kind==='pdf'?new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:LND?'l':'p'}):null;
 for(let i=0;i<pg.length;i++){msg('جارٍ تجهيز الصفحة '+ar(i+1)+' من '+ar(pg.length)+'…');
-const c=await html2canvas(pg[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});
-if(d){if(i)d.addPage('a4',LND?'l':'p');d.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,LND?297:210,LND?210:297)}
+if(window.__expP&&window.__expP(i,pg.length))throw {code:'declined'};const c=await html2canvas(pg[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});
+if(d){if(i)d.addPage('a4',LND?'l':'p');d.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,LND?297:210,LND?210:297);c.width=c.height=1}
 else await dl.save({filename:name+'-صفحة-'+(i+1)+'.png',data:await new Promise(r=>c.toBlob(r,'image/png'))})}
 if(d)await dl.save({filename:name+'.pdf',data:d.output('arraybuffer')});
 msg('تم الحفظ.');
@@ -786,8 +794,8 @@ say(mid,'جارٍ التجهيز…');const keep=root.style.transform;root.style
 try{const dl=await getDl();if(document.fonts)await document.fonts.ready;await new Promise(r=>setTimeout(r,250));
 const pg=root.classList.contains('pg')?[root]:[...root.querySelectorAll('.pg')],LND=pg[0]&&pg[0].offsetWidth>pg[0].offsetHeight,d=kind==='pdf'?new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:LND?'l':'p'}):null;
 for(let i=0;i<pg.length;i++){say(mid,'جارٍ تجهيز الصفحة '+ar(i+1)+' من '+ar(pg.length)+'…');
-const c=await html2canvas(pg[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});
-if(d){if(i)d.addPage('a4',LND?'l':'p');d.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,LND?297:210,LND?210:297)}
+if(window.__expP&&window.__expP(i,pg.length))throw {code:'declined'};const c=await html2canvas(pg[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});
+if(d){if(i)d.addPage('a4',LND?'l':'p');d.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,LND?297:210,LND?210:297);c.width=c.height=1}
 else await dl.save({filename:name+(pg.length>1?'-صفحة-'+(i+1):'')+'.png',data:await new Promise(r=>c.toBlob(r,'image/png'))})}
 if(d)await dl.save({filename:name+'.pdf',data:d.output('arraybuffer')});
 say(mid,'تم الحفظ.')}catch(e){say(mid,e&&e.code==='declined'?'تم إلغاء الحفظ.':'تعذّر الحفظ، حاول مرة أخرى.')}
