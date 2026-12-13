@@ -355,7 +355,16 @@ function reportHTML(s,full){var S=A.set,T=esc(S.title||'المبادرة'),now=n
   if(imgs.length)h+='<h3>شواهد: أعمال ورسومات مرفقة</h3><div class="im">'+imgs.map(function(p){return'<img src="'+esc(p.img)+'" alt="">'}).join('')+'</div>';
   h+='<div class="sg"><div>معدّ التقرير</div><div>مدير المدرسة<br><b>'+esc(S.principal||'')+'</b></div></div>'}
  return h+'<div class="ft">Abdullah Alzahrani · منظومة التقارير</div></body></html>'}
-function printHTML(html){var f=document.createElement('iframe');f.style.cssText='position:fixed;left:-9999px;top:0;width:900px;height:700px;border:0';document.body.appendChild(f);var d=f.contentWindow.document;d.open();d.write(html);d.close();window.__iaLastReport=html;setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){say('تعذّرت الطباعة')}setTimeout(function(){f.remove()},90000)},900)}
+function printHTML(html){window.__iaLastReport=html;
+ var bar='<div class="np" style="position:sticky;top:0;z-index:9;background:#073C30;padding:10px 12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;direction:rtl;font-family:Tajawal,Tahoma,sans-serif"><button type="button" onclick="window.print()" style="background:#C8A862;color:#14271f;border:0;border-radius:10px;padding:10px 20px;font:800 15px Tajawal,Tahoma,sans-serif;cursor:pointer">طباعة / حفظ PDF</button><span style="color:#fff;font-size:12.5px;line-height:1.6">على الجوال: اضغط الزر ثم «مشاركة» ← «طباعة» ← اختر «حفظ كـ PDF»</span></div><style>@media print{.np{display:none!important}}</style>';
+ var doc=html.replace(/<body[^>]*>/,function(m){return m+bar});
+ var w=null;try{w=window.open(URL.createObjectURL(new Blob([doc],{type:'text/html;charset=utf-8'})),'_blank')}catch(e){}
+ if(w)return;
+ var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:100000;background:#073C30;display:flex;flex-direction:column;direction:rtl';
+ ov.innerHTML='<div style="display:flex;gap:8px;padding:10px"><button class="ia-bt ia-p" id="ia_pvP" type="button">طباعة / حفظ PDF</button><button class="ia-bt ia-gr" id="ia_pvX" type="button">إغلاق</button></div><iframe id="ia_pvF" style="flex:1;border:0;background:#fff;width:100%"></iframe>';
+ document.body.appendChild(ov);var f=ov.querySelector('iframe');f.srcdoc=html;
+ ov.querySelector('#ia_pvX').onclick=function(){ov.remove()};
+ ov.querySelector('#ia_pvP').onclick=function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){say('تعذّرت الطباعة')}}}
 /* ---------- نقطة الدخول من الموقع ---------- */
 window.adsInit=function(){acss();css();crumb();setTimeout(crumb,0);setTimeout(crumb,120);var b=body();if(!b)return;
  if(location.protocol==='file:'){b.innerHTML='<div class="ia-a"><h2>مركز الإعلانات والمبادرات</h2><div class="ia-note">يعمل هذا القسم عند فتح الموقع من رابطه على الإنترنت، ولا يعمل من الملف المحلي.</div></div>';return}
