@@ -537,7 +537,7 @@ function quoteImage(o){return Promise.all([fontsReady(),logoImg()]).then(functio
 /* ---------- حدود الإرسال محليًا ---------- */
 function rate(k,max){try{var d=new Date().toISOString().slice(0,10),o=JSON.parse(localStorage.getItem('arb_rate')||'{}');if(o.d!==d)o={d:d};return(o[k]||0)>=max?'وصلت إلى الحد اليومي للإرسال من هذا الجهاز. حاول غدًا.':''}catch(e){return''}}
 function markRate(k){try{var d=new Date().toISOString().slice(0,10),o=JSON.parse(localStorage.getItem('arb_rate')||'{}');if(o.d!==d)o={d:d};o[k]=(o[k]||0)+1;localStorage.setItem('arb_rate',JSON.stringify(o))}catch(e){}}
-function shortName(n,role){var p=String(n||'').trim().split(/\s+/);if(/^طالب$/.test(role||'')&&p.length>1)return p[0]+' '+p[1][0]+'.';return p.join(' ')}
+function shortName(n,role){return String(n||'').trim().split(/\s+/).join(' ')}
 /* ---------- «اترك أثرًا» ---------- */
 var PHR=['لغتي العربية هويتي وفخري.','بالعربية نكتب المجد ونصنع المستقبل.','لغة الضاد إرثٌ عظيم وحضارة خالدة.','في حروف العربية جمال لا ينتهي.','أعتز بلغتي وأفخر بانتمائي.'];
 $('#phr').innerHTML=PHR.map(function(p){return'<button type="button" class="chip">'+esc(p)+'</button>'}).join('');
