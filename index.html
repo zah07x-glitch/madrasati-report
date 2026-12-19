@@ -6812,5 +6812,14 @@ html body .btns>button[style]:not(#upOpen):not(.p *){min-height:48px!important;m
 }
 </style>
 
+<script>
+/* تثبيت شريط التبويبات الأفقي على التبويب النشط بعد كل إعادة رسم (يشمل جميع الأقسام) */
+(function(){var SEL='.alf,.bh-nav,.pl-nav,.xtb,.xstp,.bh-steps,.pl-steps,.tb',ACT='button.on,[aria-pressed="true"],[aria-selected="true"],button.act,button.active,a.on';
+function fix(st){try{if(!st||st.clientWidth<1||st.scrollWidth<=st.clientWidth+4)return;var a=st.querySelector(ACT);if(!a)return;var r=a.getBoundingClientRect(),s=st.getBoundingClientRect(),d=(r.left+r.width/2)-(s.left+s.width/2);if(Math.abs(d)>2)st.scrollLeft+=d}catch(e){}}
+function strips(n){var o=[];if(!n||n.nodeType!==1)return o;if(n.matches&&n.matches(SEL))o.push(n);var up=n.closest&&n.closest(SEL);if(up&&o.indexOf(up)<0)o.push(up);if(n.querySelectorAll){var q=n.querySelectorAll(SEL);for(var i=0;i<q.length;i++)o.push(q[i])}return o}
+var q=[],t=0;function run(){t=0;var s=q;q=[];var seen=[];s.forEach(function(x){if(seen.indexOf(x)<0){seen.push(x);fix(x)}})}
+function add(n){var l=strips(n);if(!l.length)return;l.forEach(function(x){q.push(x)});if(!t)t=requestAnimationFrame(run)}
+try{new MutationObserver(function(m){for(var i=0;i<m.length;i++){var r=m[i];if(r.type==='childList'){add(r.target);for(var j=0;j<r.addedNodes.length;j++)add(r.addedNodes[j])}else add(r.target)}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','aria-pressed']})}catch(e){}})();
+</script>
 </body>
 </html>
