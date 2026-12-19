@@ -53,7 +53,7 @@
 <section id="v-as" hidden data-sfskip="1"><div class="panel"><h2>التكاليف الإدارية</h2><div class="alf" id="asNav" style="flex-wrap:nowrap;overflow-x:auto"></div></div><div id="asBody"></div></section>
 <section id="v-lt" hidden><div class="panel"><h2>مركز الخطابات والمحاضر الرسمية</h2><div class="alf" id="ltNav" style="flex-wrap:nowrap;overflow-x:auto"></div></div><div id="ltBody"></div></section>
 <section id="v-gd" hidden><div class="panel"><h2>التوجيه الطلابي</h2><div class="alf" id="gdNav" style="flex-wrap:nowrap;overflow-x:auto"></div></div><div id="gdBody"></div></section>
-<section id="v-mnt" hidden><div class="panel" id="mntBody"></div></section><section id="v-ads" hidden><div class="panel" id="adsBody"></div></section><section id="v-plc" hidden data-sfskip="1"><div id="plcBody"></div></section><section id="v-beh" hidden data-sfskip="1"><div id="behBody"></div></section><section id="v-arb" hidden data-sfskip="1"><div id="arbBody"></div></section><section id="v-brief" hidden>
+<section id="v-mnt" hidden><div class="panel" id="mntBody"></div></section><section id="v-ads" hidden><div class="panel" id="adsBody"></div></section><section id="v-plc" hidden data-sfskip="1"><div id="plcBody"></div></section><section id="v-beh" hidden data-sfskip="1"><div id="behBody"></div></section><section id="v-arb" hidden data-sfskip="1"><div id="arbBody"></div></section><section id="v-xm" hidden data-sfskip="1"><div id="xmBody"></div></section><section id="v-brief" hidden>
  <div class="panel"><h2>موجز الأسبوع الذكي</h2><div class="hint">يلخّص أسبوعك من تقاريرك المحفوظة في فقرة جاهزة مع إنذارات مبكرة، بلا أي إدخال جديد.</div>
   <div class="grid" style="margin-top:10px"><label>أي يوم داخل الأسبوع<input type="date" id="brWeek"></label></div>
   <div class="btns"><button class="sec2" id="brPrev">← الأسبوع السابق</button><button class="sec2" id="brNext">الأسبوع التالي →</button></div></div>
@@ -448,13 +448,13 @@ const byId=(a,b)=>a.id.localeCompare(b.id);
 const addD=(g,n)=>{const d=new Date(g+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
 const sunday=g=>addD(g,-new Date(g+'T12:00:00').getDay());
 function tab(n){const SV=['sdash','sdaily','slog','sstats','sweek','smon','scl'];if(!SV.includes(n)&&n!=='supgate'){unlocked=false;try{aReset()}catch(e){}}if(SV.includes(n)&&!unlocked)n='supgate';
-for(const v of ['home','all','soon','supgate','help','im','cn','rd','lt','cmt','pe','as','ads','plc','beh','arb','mnt','gd','sch','brief','port','mgr','exam','daily','log','stats','week','month','evid','plan','set'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
+for(const v of ['home','all','soon','supgate','help','im','cn','rd','lt','cmt','pe','as','ads','plc','beh','arb','xm','mnt','gd','sch','brief','port','mgr','exam','daily','log','stats','week','month','evid','plan','set'].concat(SV))document.getElementById('v-'+v).hidden=v!==n;
 document.getElementById('nav').hidden=!['daily','log','stats','week','month','evid','plan'].includes(n);document.getElementById('snav').hidden=!SV.includes(n);
 document.getElementById('back').hidden=n==='home';window.scrollTo(0,0);
 document.querySelectorAll('#nav button,#snav button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
 document.querySelectorAll('#nav button.on,#snav button.on').forEach(b=>{const nv=b.parentNode;if(nv.scrollWidth>nv.clientWidth)nv.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-(nv.getBoundingClientRect().left+nv.clientWidth/2)});
 if(n==='daily')fit();if(n==='log')drawLog();if(n==='stats')drawStats();if(n==='week')drawWeek();if(n==='plan')plInit();if(n==='month')mInit();if(n==='evid')eInit();if(n==='set'){setInit();clInit()}if(n==='home')drawHomeDash();if(n==='exam'&&window.exInit)exInit();
-if(n==='ads'&&window.adsInit)adsInit();if(n==='plc'&&window.plcInit)plcInit();if(n==='beh'&&window.behInit)behInit();if(n==='arb'&&window.arbInit)arbInit();if(n==='mnt'&&window.mntInit)mntInit();if(n==='im'&&window.imInit)imInit();if(n==='cn'&&window.cnInit)cnInit();if(n==='rd'&&window.rdInit)rdInit();if(n==='lt'&&window.ltInit)ltInit();if(n==='cmt'&&window.cmtInit)cmtInit();if(n==='pe'&&window.peInit)peInit();if(n==='as'&&window.asInit)asInit();if(n==='gd'&&window.gdInit)gdInit();if(n==='sch'&&window.schInit)schInit();if(n==='brief'&&window.brInit)brInit();if(n==='mgr'&&window.mgInit)mgInit();if(n==='port'&&window.ptInit)ptInit();if(n==='sdash'&&window.sbInit)sbInit();if(n==='sdaily')sdInit();if(n==='slog')slDraw();if(n==='sstats')ssDraw();if(n==='sweek')swDraw();if(n==='smon')smInit();if(n==='scl')aInit()}
+if(n==='ads'&&window.adsInit)adsInit();if(n==='plc'&&window.plcInit)plcInit();if(n==='beh'&&window.behInit)behInit();if(n==='arb'&&window.arbInit)arbInit();if(n==='xm'&&window.xmInit)xmInit();if(n==='mnt'&&window.mntInit)mntInit();if(n==='im'&&window.imInit)imInit();if(n==='cn'&&window.cnInit)cnInit();if(n==='rd'&&window.rdInit)rdInit();if(n==='lt'&&window.ltInit)ltInit();if(n==='cmt'&&window.cmtInit)cmtInit();if(n==='pe'&&window.peInit)peInit();if(n==='as'&&window.asInit)asInit();if(n==='gd'&&window.gdInit)gdInit();if(n==='sch'&&window.schInit)schInit();if(n==='brief'&&window.brInit)brInit();if(n==='mgr'&&window.mgInit)mgInit();if(n==='port'&&window.ptInit)ptInit();if(n==='sdash'&&window.sbInit)sbInit();if(n==='sdaily')sdInit();if(n==='slog')slDraw();if(n==='sstats')ssDraw();if(n==='sweek')swDraw();if(n==='smon')smInit();if(n==='scl')aInit()}
 document.getElementById('snav').addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&b.dataset.t;if(t)tab(t)});
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&b.dataset.t;if(t)tab(t)});
 async function getDl(){return window.claude?await claude.use('downloads'):{save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}}
@@ -1120,6 +1120,7 @@ const mX=k=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE('mTo').val
 gE('mPdf').onclick=()=>mX('pdf');gE('mPng').onclick=()=>mX('png');
 gE('shM').onclick=()=>{const a=gE('mFrom').value;if(R.some(r=>r.id>=a&&r.id<=gE('mTo').value))shareRun(()=>exportPgs(gE('mSheet'),'pdf','تقرير-شهري-'+a,'mmsg'),'mmsg');else say('mmsg','لا توجد تقارير في هذه الفترة.')};
 const NEWS=[
+{id:48,d:'١٩ ديسمبر ٢٠٢٦',t:'مُعد الاختبارات الذكي',x:'وحدة متكاملة لدورة الاختبار: معالج من ٧ مراحل، جدول مواصفات مستهدف وفعلي، محرر أسئلة لـ١٢ نوعًا مع معادلات ورسومات، نماذج متعددة (أ–د)، بنك أسئلة، تدقيق ومؤشر جودة، مراجعة واعتماد، رصد الدرجات وتحليلها وخطط علاجية، وتصدير PDF وWord وExcel وZIP. فكرة الأداة الأصلية: أ. حسن الزهراني.',go:'xm'},
 {id:47,d:'١٧ ديسمبر ٢٠٢٦',t:'مبادرة بالعربية نعتز',x:'صفحة مبادرة مستقلة للغة العربية (arabic.html) بجدار اعتزاز وتحدي الضاد وبطاقات وشهادات، مع قسم إدارة داخل المنظومة لاعتماد المشاركات والإحصاءات والتقرير الختامي وإعلان المبادرة.',go:'arb'},
 {id:46,d:'١٥ ديسمبر ٢٠٢٦',t:'السلوك والمواظبة',x:'قسم جديد بـ١٦ وحدة: لوحة قيادة ورسوم، ملف سلوكي لكل طالب، النماذج الإلكترونية الـ١٧ بنصوصها الأصلية، رصد المشكلات والسلوك المتميز وخطط التعديل، المواظبة ومحطات الغياب واستيراد Excel/CSV، وتنبيهات وتقارير. نسخة تجريبية آمنة: لا تُحفظ بيانات الطلاب.',go:'beh'},
 {id:45,d:'١٤ ديسمبر ٢٠٢٦',t:'مجتمعات التعلم المهنية',x:'زيارات صفية ببطاقة ملاحظة قابلة للتعديل ومؤشر محسوب، وزيارات تبادلية بتأمل مهني، ومجتمعات ولقاءات وخطة سنوية وجدول زمني، وملف مهني تلقائي لكل معلم، ولوحة توصيات وقياس أثر ومكتبة ممارسات وتقارير بهوية المنظومة.',go:'plc'},
@@ -1905,6 +1906,9 @@ tips:['لا يتضمن الملف التقييم الفردي للمعلمين �
 {id:'prm',ic:'sup',c:3,v:1,t:'وضع العرض',sub:'عرض أي تقرير كشرائح بملء الشاشة',r:['*'],go:'mgr',k:'وضع العرض شرائح عرض اجتماع شاشة تقرير',
 steps:[['افتح أي تقرير','يظهر فوق كل تقرير زر «وضع العرض».'],['تنقّل','بالأسهم أو Space أو بالسحب على الجوال، أو بأزرار التالي والسابق.'],['ملء الشاشة','زر «ملء الشاشة» لعرض أوسع، وEsc أو «إغلاق» للخروج.']],
 tips:['يعرض الصفحات كما هي بالغلاف والهوية، ولا يغيّر التقرير.']},
+{id:'xm',ic:'exam',c:5,v:1,t:'مُعد الاختبارات الذكي',sub:'إعداد الاختبارات وجدول المواصفات والمراجعة والاعتماد وتحليل النتائج',r:['*'],go:'xm',k:'مُعد الاختبارات الذكي اختبار جدول مواصفات بنك اسئلة نماذج اعتماد جودة تحليل نتائج خطة علاجية اثرائية',
+steps:[['ابدأ اختبارًا','من «لوحة القيادة» اضغط «إنشاء اختبار جديد»، أو اختر موعدًا من «جداول الاختبارات».'],['أدخل المحتوى','في خطوة «المحتوى والأوزان» أضف الدروس يدويًا أو بلصق قائمة أو باستيراد Excel/CSV/Word، فيُحسب الوزن النسبي من عدد الحصص.'],['راجع جدول المواصفات','يوزّع المعالج الأسئلة حسب الأوزان والمستويات المعرفية، ويمكنك تعديل أي خلية.'],['أعد الأسئلة','١٢ نوع سؤال مع معادلات ورسومات، ويمكنك الاستيراد من بنك الأسئلة.'],['دقّق واعتمد','يفحص التدقيق الأخطاء ويحسب مؤشر الجودة، ثم يمر الاختبار بالمراجعة والاعتماد.'],['صدّر وحلّل','PDF وWord وExcel وZIP، ثم رصد الدرجات وتحليلها وإنشاء الخطط العلاجية.']],
+tips:['فكرة الأداة الأصلية: أ. حسن الزهراني — التطوير والتكامل: أ. عبدالله الزهراني.','الصلاحيات في الوحدة واجهة فقط ولا تُحمي محتوى الاختبار قبل موعده؛ احتفظ بالملفات سرية.','درجات الطلاب لا تُحفظ بعد الإغلاق ما لم تفعّل ذلك من الإعدادات.']},
 {id:'arb',ic:'sup',c:3,v:1,t:'مبادرة بالعربية نعتز',sub:'إدارة الصفحة العامة للمبادرة واعتماد المشاركات',r:['*'],go:'arb',k:'بالعربية نعتز اللغة العربية جدار الاعتزاز تحدي الضاد شهادة مبادرة',
 steps:[['سجّل دخول المصرّح له','يتم الدخول بالبريد وكلمة المرور، وتُفرض الصلاحية من قاعدة البيانات (مدير أو مشرف مركزي بصلاحية قراءة).'],['اعتمد المشاركات','لا يظهر شيء للعامة قبل الاعتماد؛ اعتمد فرديًا أو دفعة واحدة، أو ارفض أو أخفِ.'],['الإعدادات والإعلان','افتح الاستقبال وحدّد الفترة، وفعّل إعلان المبادرة أو أوقفه من نفس الصفحة.'],['الإحصاءات والتقرير','تصدير CSV وExcel وتقرير ختامي للمدرسة أو لجميع المدارس يُبنى من البيانات الفعلية فقط.']],tips:['رابط الصفحة العامة: arabic.html — لا تنشرها رسميًا قبل اعتماد المسؤول.']},
 {id:'beh',ic:'sup',c:3,v:1,t:'السلوك والمواظبة',sub:'رصد السلوك والغياب والنماذج الـ١٧ والتقارير',r:['*'],go:'beh',k:'سلوك مواظبة غياب تأخر مشكلة سلوكية تعهد إحالة خطة تعديل سلوك لجنة التوجيه الطلابي نماذج',
@@ -4094,6 +4098,7 @@ const SV=[
 {id:'sch',t:'بيانات المدرسة',d:'تعبئة بيانات المدرسة مرة واحدة لتظهر في كل التقارير',g:'adm',ic:'x_sch',k:'مدرسة بيانات مدير وكيل موجه شعار عام دراسي فصل ادارة قطاع',nw:1},
 {id:'cmt',t:'اللجان والفرق',d:'إدارة اللجان والفرق المدرسية وإصدار قرارات التشكيل ومحاضر الاجتماعات ومتابعة التوصيات.',g:'adm',ic:'x_cmt',k:'لجنة لجان فريق فرق قرار تشكيل محضر اجتماع اجتماعات توصيات تقويم سجل لجنة تحصيل تميز توجيه امن سلامة صندوق ادارية',nw:1},
 {id:'pe',t:'تقييم الأداء الوظيفي',d:'إدارة وتقييم أداء المعلمين ومتابعة مؤشرات الأداء وإصدار مواثيق التقييم وخطط التطوير المهني.',g:'adm',ic:'x_pe',k:'تقييم اداء وظيفي معلم معلمين ميثاق مواثيق تقويم عناصر شواهد فترات متابعة خطة تطوير مهني اعتماد درجة نصف العام نهائي اولي',nw:1},
+{id:'xm',t:'مُعد الاختبارات الذكي',d:'إعداد الاختبارات بجدول مواصفات وبنك أسئلة ومراجعة واعتماد وتصدير وتحليل نتائج وخطط علاجية.',g:'adm',ic:'x_exam',k:'مُعد الاختبارات الذكي اختبار اختبارات جدول مواصفات بنك اسئلة نماذج اعتماد جودة درجات تحليل خطة علاجية اثرائية بلوم مراقبة لجنة حسن الزهراني',nw:1},
 {id:'arb',t:'مبادرة بالعربية نعتز',d:'إدارة المبادرة: اعتماد المشاركات والكلمات والأعمال، الإحصاءات، التقرير الختامي، وإعلان المبادرة.',g:'adm',ic:'x_arb',k:'بالعربية نعتز اللغة العربية مبادرة اليوم العالمي جدار الاعتزاز تحدي الضاد شهادات',nw:1},
 {id:'beh',t:'السلوك والمواظبة',d:'رصد السلوك والمواظبة والغياب وخطط تعديل السلوك والنماذج الـ١٧ ولجنة التوجيه والتقارير.',g:'adm',ic:'x_beh',k:'سلوك مواظبة غياب تأخر انضباط مشكلة سلوكية تعهد إحالة خطة تعديل سلوك لجنة التوجيه الطلابي ولي الأمر نماذج قواعد السلوك والمواظبة',nw:1},
 {id:'plc',t:'مجتمعات التعلم المهنية',d:'إدارة الزيارات الصفية وتبادل الخبرات والمجتمعات المهنية وقياس أثر التطوير المهني.',g:'adm',ic:'x_plc',k:'مجتمعات تعلم مهنية زيارات صفية تبادلية تبادل خبرات لقاءات مهنية خطة سنوية توصيات ملف مهني قياس اثر درس تطبيقي ملاحظة صفية plc',nw:1},
@@ -4116,7 +4121,7 @@ const SV=[
 const SVM={};SV.forEach(s=>SVM[s.id]=s);
 const PAGE={home:'الرئيسية',all:'جميع الخدمات',supgate:'قسم المشرف',soon:'قريباً',ads:'مركز الإعلانات والمبادرات',plc:'مجتمعات التعلم المهنية',beh:'السلوك والمواظبة'};
 const DEFFAV=['daily','log','mgr','brief'];
-const HI={sch:'x_sch',gd:'x_gd',lt:'x_lt',rd:'x_rd',cn:'x_cn',im:'x_im',mgr:'x_mgr',brief:'x_brief',port:'x_port',exam:'x_exam',set:'x_set',help:'x_help'};
+const HI={sch:'x_sch',gd:'x_gd',lt:'x_lt',rd:'x_rd',cn:'x_cn',im:'x_im',mgr:'x_mgr',brief:'x_brief',port:'x_port',exam:'x_exam',xm:'x_exam',set:'x_set',help:'x_help'};
 IC.x_cmt='<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.8 0 5 1.6 5 4.4"/>';
 IC.x_pe='<path d="M9 4h6v3H9z"/><path d="M7 5.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-1"/><path d="M8.5 14l2.2 2.2L15.5 11"/>';
 IC.x_arb='<path d="M12 3l2.4 5.6L20 9.2l-4.2 3.9L17 19l-5-3-5 3 1.2-5.9L4 9.2l5.6-.6z"/>';
@@ -4290,6 +4295,7 @@ const REG=[
 {id:'evid',k:'svc',t:'إدارة الشواهد',d:'صور الشواهد والتدريب مجمّعة',g:'qual'},
 {id:'as',k:'svc',t:'التكاليف الإدارية',get d(){const n=window.__asCount?window.__asCount():0;return 'إصدار قرارات التكليف وتوزيع المسؤوليات ومتابعة المهام الوظيفية لمنسوبي المدرسة.'+(n?' · '+String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+' تكليف نشط':'')},g:'adm',since:'2026-12-10'},
 {id:'pe',k:'svc',t:'تقييم الأداء الوظيفي',d:'إدارة وتقييم أداء المعلمين ومتابعة مؤشرات الأداء وإصدار مواثيق التقييم وخطط التطوير.',g:'adm',since:'2026-12-10'},
+{id:'xm',k:'svc',t:'مُعد الاختبارات الذكي',d:'معالج إعداد الاختبارات وجدول المواصفات وبنك الأسئلة والمراجعة والاعتماد وتحليل النتائج والخطط العلاجية.',g:'edu',since:'2026-12-19'},
 {id:'arb',k:'svc',t:'مبادرة بالعربية نعتز',d:'إدارة مبادرة اليوم العالمي للغة العربية واعتماد المشاركات والتقارير.',g:'adm',since:'2026-12-17'},
  {id:'beh',k:'svc',t:'السلوك والمواظبة',d:'رصد السلوك والمواظبة والغياب وخطط تعديل السلوك والنماذج الـ١٧ ولجنة التوجيه والتقارير.',g:'adm',since:'2026-12-15'},
  {id:'plc',k:'svc',t:'مجتمعات التعلم المهنية',d:'إدارة الزيارات الصفية وتبادل الخبرات والمجتمعات المهنية وقياس أثر التطوير المهني.',g:'adm',since:'2026-12-14'},
@@ -6792,7 +6798,7 @@ window.addEventListener('resize',()=>{apply()},true);
 setInterval(()=>{const v=document.getElementById('v-daily');if(!v||!v.getClientRects().length)return;mount();const on=get()&&wide();if(v.classList.contains('sf-sbs')!==on){apply();window.dispatchEvent(new Event('resize'))}},1000);
 })();
 </script>
-<script defer src="ads.js" onerror="void 0"></script><script defer src="plc.js" onerror="void 0"></script><script defer src="beh.js" onerror="void 0"></script><script defer src="arb.js" onerror="void 0"></script><style id="line-fix-v1">
+<script defer src="ads.js" onerror="void 0"></script><script defer src="plc.js" onerror="void 0"></script><script defer src="beh.js" onerror="void 0"></script><script defer src="arb.js" onerror="void 0"></script><script defer src="exams.js" onerror="void 0"></script><style id="line-fix-v1">
 /* حدود واضحة للأزرار الثانوية وبطاقات الاختيار وحقول الإدخال + توحيد ارتفاع صفوف الأزرار */
 @media screen{
 :root{--btn-line:#8A94B8;--fld-line:#C3CEDB}
