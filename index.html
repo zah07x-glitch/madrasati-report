@@ -389,7 +389,7 @@ trSec()+
 '<div class="row"><div class="card" style="flex:1"><div class="sec">أبرز المؤشرات</div><ul><li>حضور الطلاب '+P+'٪ ('+ar(p)+' من '+ar(t)+' طالباً)</li><li>حضور المعلمين '+TP+'٪ ('+ar(tp)+' من '+ar(tt)+')</li><li>'+ar(L)+' حصة متزامنة عبر منصة مدرستي</li><li>'+(a?'الغياب: '+ab+' ('+ar((100-pct).toFixed(1)).replace('.','٫')+'٪)':'لا يوجد غياب بين الطلاب')+'</li></ul></div>'+
 '<div class="card rec" style="flex:1"><div class="sec">أبرز التوصيات</div><ul><li>'+(a?'متابعة الطلاب الغائبين والتواصل مع أولياء أمورهم':'الحفاظ على مستوى الحضور المرتفع')+'</li><li>تعزيز التفاعل داخل الحصص المتزامنة</li><li>توثيق الشواهد أسبوعياً</li><li>استمرار المتابعة الإشرافية</li></ul></div></div>'+
 '<div class="card"><div class="sec" style="margin-bottom:4px">خلاصة التقرير</div><div style="font-size:16px;line-height:1.6">'+sum+'</div></div>'+
-'<div class="ft"><span>إعداد: '+esc(S.prep)+'</span><span>مدير المدرسة: '+esc(S.principal)+(window.sigInline?window.sigInline():'')+'</span></div>';
+'<div class="ft"><span>إعداد: '+esc(S.prep)+'</span><span>مدير المدرسة: '+esc(S.principal)+'</span></div>';
 fit();
 }
 function fit(){const w=document.getElementById('wrap'),s=document.getElementById('sheet');
@@ -695,7 +695,7 @@ if(S.evOn==='1'||S.evOn===1){
 evPage(pages);
 }
 const n=pages.length,sh=document.getElementById('sheet');sh.className='p multi';
-sh.innerHTML=pages.map((h,i)=>'<div class="pg">'+h+'<div class="pf"><span style="text-align:right">إعداد: '+esc(S.prep)+'</span><span style="text-align:center">الصفحة '+ar(i+1)+' من '+ar(n)+'</span><span style="text-align:left">مدير المدرسة: '+esc(S.principal)+(window.sigInline?window.sigInline():'')+'</span></div></div>').join('');
+sh.innerHTML=pages.map((h,i)=>'<div class="pg">'+h+'<div class="pf"><span style="text-align:right">إعداد: '+esc(S.prep)+'</span><span style="text-align:center">الصفحة '+ar(i+1)+' من '+ar(n)+'</span><span style="text-align:left">مدير المدرسة: '+esc(S.principal)+'</span></div></div>').join('');
 fit();
 }
 {const _r2=render;render=function(){_r2();drawPages()}}
@@ -4041,7 +4041,7 @@ const put=()=>{try{LS.setItem(K,JSON.stringify(D))}catch(e){toast&&toast('تعذ
 const g=id=>document.getElementById(id);
 window.sigBlock=function(){
 if(!D.on||!D.img)return '';
-return '<div class="card" style="margin-top:14px;text-align:center;break-inside:avoid"><div style="font-size:14px;opacity:.75">'+esc(D.role||'')+'</div><b style="font-size:17px">'+esc(D.name||S.principal||'')+'</b><div><img src="'+D.img+'" alt="التوقيع" style="max-height:70px;max-width:220px;margin:6px auto 0;display:block"></div><div style="font-size:11px;opacity:.6;margin-top:4px">توقيع مرئي داخلي — لا يغني عن التوقيع الإلكتروني النظامي</div></div>'};
+return '<div class="card" style="margin-top:8px;padding:6px 12px;text-align:center;break-inside:avoid"><div style="font-size:12px;opacity:.75;line-height:1.3">'+esc(D.role||'')+'</div><b style="font-size:14px;line-height:1.3">'+esc(D.name||S.principal||'')+'</b><div><img src="'+D.img+'" alt="التوقيع" style="max-height:36px;max-width:130px;margin:2px auto 0;display:block"></div><div style="font-size:9px;opacity:.6;margin-top:2px;line-height:1.3">توقيع مرئي داخلي — لا يغني عن التوقيع الإلكتروني النظامي</div></div>'};
 window.sigInline=function(){return D.on&&D.img?'<img src="'+D.img+'" alt="التوقيع" style="height:22px;vertical-align:middle;margin-inline-start:8px">':''};
 let cv,cx,drawing=false,dirty=false,ov;
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
